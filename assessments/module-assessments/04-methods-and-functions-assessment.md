@@ -1,73 +1,161 @@
-# Assessment: Module 04 — Methods and Functions
+# Assessment: Module 04 — Methods
 
-> **Type:** Module  
-> **Maps to:** Module 04 chapters 01–04  
-> **Time guide:** 60–90 minutes  
+> **Status:** Completed  
+> **Module:** 04 — Methods  
+> **Prerequisites:** Rewritten Module 04 chapters 01–10  
+> **Estimated time:** 90–120 minutes  
 > **Solutions:** [04-methods-and-functions-assessment-solutions.md](04-methods-and-functions-assessment-solutions.md)
 
-## Purpose
-
-This assessment is a **learning diagnostic**, not a measure of professional worth.
+This assessment matches the rebuild curriculum. It covers method declarations, parameters and returns, overloading, varargs, recursion, pass-by-value, stack frames, static and instance methods, contracts and Javadoc, and command-query design.
 
 ## Instructions
 
-- Attempt without looking at solutions.
-- Prefer writing small programs and predicting output before running.
+- Work without looking at solutions first.
+- Compile and run real Java on JDK 21 when a problem asks for implementation.
+- Record `java -version` and `javac -version`.
+- Use only tools from Modules 01–04.
 
-## Part A — Conceptual
+## Part A — Conceptual Questions
 
-1. What problem do methods solve that a single long `main` does not?
-2. Distinguish **parameter** from **argument**.
-3. Why can two methods share a name if their parameter lists differ, but not if only the return type differs?
-4. What does `String... parts` mean, and where must a varargs parameter appear in the list?
-5. Is Java pass-by-reference? Explain what is copied for `int` vs for an `int[]`.
-6. When is mutating an object through a method parameter visible to the caller? When is reassigning the parameter not visible?
-7. What is a **stack frame**, and how does deep recursion relate to `StackOverflowError`?
-8. Contrast a **static** method with an **instance** method (who owns it, is there `this`?).
-9. What is a **method reference**, and how does it relate to a lambda?
+1. What is a method signature, and why does the return type not distinguish two methods of the same class?
+2. Distinguish a parameter from an argument.
+3. When two overloads could match, what does "most specific" mean at a high level?
+4. Why must a varargs parameter be last?
+5. What two parts must a recursive method have?
+6. What value is copied when an `int` argument is passed? What value is copied when an `int[]` argument is passed?
+7. Why can a method change `values[0]` and have the caller see the change, while `values = new int[] {9}` leaves the caller's array unchanged?
+8. Why can a swap method not exchange two caller `int` variables?
+9. What does a stack frame hold for one invocation?
+10. In what order does `Thread.getStackTrace()` list frames?
+11. Why does this handbook refuse to name one maximum recursion depth for every Java program?
+12. How do you call a static method, and how do you call an instance method?
+13. Why is `this` illegal in a static method?
+14. Why is classic `main` declared `static`?
+15. What happens when an instance method is called on `null`?
+16. What is a precondition, and who owes it?
+17. Does `javac` reject a method whose Javadoc contradicts the body?
+18. What is the difference between a query and a command?
 
-## Part B — Predict the output
+## Part B — Coding Challenges
 
-10. After `int x = 5; bump(x);` where `static void bump(int n) { n = n + 1; }`, what is `x`?
-11. After `int[] a = {1}; touch(a);` where `static void touch(int[] arr) { arr[0] = 7; }`, what is `a[0]`?
-12. After `int[] a = {1}; replace(a);` where `static void replace(int[] arr) { arr = new int[]{9}; }`, what is `a[0]`?
-13. `max(2, 8)` with overloads `max(int,int)` and `max(double,double)` — which overload runs?
-14. `join()` with `static String join(String... parts)` returning `""` when length is 0 — what prints for empty call?
-15. `factorial(4)` recursive with base `n <= 1 → 1` — result?
+### B1. Beginner
 
-## Part C — Debugging
+Write `Rectangle.java`.
 
-16. Non-`void` method has a path with no `return`. What happens?
-17. `static int parse(String s)` and `static double parse(String s)` in the same class — why won’t it compile?
-18. Calling an instance method as `Counter.describe()` without an instance — what goes wrong?
-19. Unbounded `static int bomb() { return bomb(); }` — what runtime failure is likely?
+- Write `static int area(int width, int height)` that returns `width * height`.
+- Write `static int perimeter(int width, int height)` that returns `2 * (width + height)`.
+- In `main`, use width `5` and height `3`.
+- Print `area=` and `perimeter=` lines.
 
-## Part D — Practical coding
+### B2. Intermediate
 
-20. Write `static boolean isEven(int n)` and call it from `main` for `n = 4` and `n = 7`.
-21. Write overloaded `area(int side)` (square) and `area(int w, int h)` (rectangle); print both.
-22. Write `static int sum(int... values)` that returns 0 for no args; demonstrate `sum()`, `sum(1,2,3)`.
-23. Write iterative `static long power(int base, int exp)` for non-negative `exp` (no recursion required).
+Write `MaxAll.java`.
 
-## Part E — Advanced
+- Write `static int max(int first, int... rest)`.
+- The result is the largest value among `first` and every element of `rest`.
+- Print `max=` for `max(3, 9, 4)` and for `max(8)`.
 
-24. Explain why `String s = "hi"; append(s);` with `static void append(String t) { t = t + "!"; }` leaves `s` as `"hi"`.
-25. Given a `Counter` with static `created` and instance `ticks`, explain what `createdCount()` vs `describe()` each report after two bumps on one instance and one bump on another.
-26. Rewrite `names.stream().map(s -> s.toUpperCase())` using a method reference.
+### B3. Advanced
 
-## Scoring guide
+Write `CountDown.java`.
 
-| Band | Next |
-|------|------|
-| Strong | Module 05 OOP |
-| Partial | Re-read weak chapters; rerun Module 04 demos |
-| Weak | Redo all four demos; rework Part B predictions on paper first |
+- Write `static int sumTo(int n)` recursively: `sumTo(0)` is `0`, and `sumTo(n)` is `n + sumTo(n - 1)` for `n > 0`.
+- Write `static void bumpFirst(int[] values)` that adds `1` to `values[0]`.
+- In `main`, print `sum=` for `sumTo(4)`.
+- Create `int[] data = {7, 1}`, call `bumpFirst(data)`, and print `first=` followed by `data[0]`.
 
-## Chapter mapping
+## Part C — Debugging Exercises
 
-| Q | Ch |
-|---|-----|
-| 1–2, 16, 20 | 01 |
-| 3–4, 13–15, 17, 21–23 | 02 |
-| 5–7, 10–12, 19, 24 | 03 |
-| 8–9, 18, 25–26 | 04 |
+### C1. Duplicate signature
+
+```java
+static int twice(int n) { return n * 2; }
+static long twice(int n) { return n * 2L; }
+```
+
+Why does this fail to compile?
+
+### C2. Varargs position
+
+```java
+static void show(int... values, String label) { }
+```
+
+Why does this fail to compile?
+
+### C3. Missing recursive return
+
+```java
+static int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    factorial(n - 1);
+}
+```
+
+Why does this fail to compile?
+
+### C4. Failed swap
+
+```java
+static void swap(int a, int b) {
+    int tmp = a;
+    a = b;
+    b = tmp;
+}
+```
+
+`x` is `3` and `y` is `8`. After `swap(x, y)`, what are `x` and `y`, and why?
+
+### C5. Instance call from `main`
+
+```java
+void greet() {
+    System.out.println("hello");
+}
+
+public static void main(String[] args) {
+    greet();
+}
+```
+
+Why does this fail to compile? Give one legal fix that keeps `greet` as an instance method.
+
+### C6. Query that writes
+
+```java
+static int sumAndClear(int[] values) {
+    int total = 0;
+    for (int i = 0; i < values.length; i++) {
+        total += values[i];
+        values[i] = 0;
+    }
+    return total;
+}
+```
+
+Why is this a poor query? How would you split the jobs?
+
+## Part D — Advanced / Expert Problems
+
+1. Trace `factorial(3)` with a base case `n <= 1`. List each call's `n` and the value it returns.
+2. A class has `static void text(Object value)` and `static void text(Object... values)`. Which method does `text(null)` select, and why?
+3. `Counter missing = null;` then `missing.kind()` where `kind` is `static`. Does the call throw `NullPointerException`? What if `kind` is an instance method?
+4. A method's Javadoc says it leaves its array argument unchanged. The body writes `values[0] = 0`. What does `javac` do, and what should the author fix?
+
+## Scoring Guide
+
+| Part | Weight |
+|------|--------|
+| Conceptual | 30% |
+| Coding | 35% |
+| Debugging | 20% |
+| Advanced | 15% |
+
+## Related Materials
+
+- [Module 04 index](../../04-methods-and-functions/README.md)
+- [examples/04-methods/](../../examples/04-methods/)
+- [01-method-declarations.md](../../04-methods-and-functions/01-method-declarations.md)
+- [10-method-design.md](../../04-methods-and-functions/10-method-design.md)

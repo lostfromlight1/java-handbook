@@ -386,7 +386,7 @@ Throwable · Error · Exception · RuntimeException · checked exception · unch
 
 - [JLS 11 — Exceptions](https://docs.oracle.com/javase/specs/jls/se21/html/jls-11.html)
 - [Java Tutorial — Exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html)
-- [Module 05 Ch.02 — validation exceptions](../05-object-oriented-programming/02-encapsulation-and-abstraction.md)
+- [Module 05 Ch.05](../05-object-oriented-programming/05-encapsulation-introduction.md) — encapsulation and validation at the object boundary
 
 ## 26. Next Steps
 

@@ -346,7 +346,7 @@ Domain exception · wrapping · cause chain · exception translation · exceptio
 
 - [Java SE `Exception`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Exception.html)
 - [Effective Java — Item on exceptions](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html) (unchecked policy)
-- [Module 05 Ch.02](../05-object-oriented-programming/02-encapsulation-and-abstraction.md) · [Module 13 Ch.04](../13-generics/04-generic-api-design.md)
+- [Module 05 Ch.05](../05-object-oriented-programming/05-encapsulation-introduction.md) · [Module 13 Ch.04](../13-generics/04-generic-api-design.md)
 
 ## 26. Next Steps
 

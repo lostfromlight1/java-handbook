@@ -18,7 +18,7 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **WORA** | Write once, run anywhere: portable bytecode under compatibility caveats. | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) |
 | **Process** | OS-managed running instance of a program. | [Module 00 Ch.02](00-programming-foundations/02-how-computers-execute-programs.md) |
 | **Thread** | A sequence of execution within a process. | Module 00 Ch.02 |
-| **Call stack** | Structure tracking nested method calls for a thread. | Module 00 Ch.02 |
+| **Call stack** | The frames of invocations that have started and have not yet completed, for one thread. | [Module 04 Ch.07](04-methods-and-functions/07-stack-frames-and-call-stack.md) |
 | **Pseudocode** | Informal structured description of an algorithm. | [Module 00 Ch.03](00-programming-foundations/03-algorithms-and-problem-solving.md) |
 | **Edge case** | Unusual but valid input that often breaks naive code. | Module 00 Ch.03 |
 | **State** | The data a program (or component) holds at a moment in time. | [Module 00 Ch.04](00-programming-foundations/04-data-and-basic-structures.md) |
@@ -45,7 +45,9 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Assignment** | Store a compatible value into a variable with `=` after the variable exists; primitive assignment copies the value. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
 | **Initialization** | Give a variable its first value in the declaration, as in `int count = 42;`. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
 | **Local variable** | Variable declared inside a method or block; must be assigned before it is read. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
-| **Field** | Variable declared on a class; omitted initializers receive default values. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
+| **Field** | Variable declared on a class; omitted initializers receive default values. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md); [Module 06 Ch.02](06-classes-and-objects/02-fields-and-object-state.md) |
+| **Instance field** | Field stored separately on each object. | [Module 06 Ch.02](06-classes-and-objects/02-fields-and-object-state.md) |
+| **Invariant** | Rule that should remain true of an object's state after construction and updates. | [Module 06 Ch.02](06-classes-and-objects/02-fields-and-object-state.md) |
 | **Identifier** | Name for a program element; Java letter first, then Java letters or digits; not a reserved keyword or `true`/`false`/`null`. | [Module 02 Ch.01](02-java-fundamentals/01-identifiers-keywords-and-comments.md) |
 | **Keyword** | Reserved spelling the language owns; reserved keywords cannot be identifiers. Contextual keywords depend on position. | [Module 02 Ch.01](02-java-fundamentals/01-identifiers-keywords-and-comments.md) |
 | **Comment** | `//` or `/* ... */` source text discarded by the compiler after Unicode-escape translation. | [Module 02 Ch.01](02-java-fundamentals/01-identifiers-keywords-and-comments.md) |
@@ -58,7 +60,7 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Precedence** | Ranking that decides grouping of operators when parentheses are absent. | [Module 02 Ch.08](02-java-fundamentals/08-operators-and-expressions.md) |
 | **Short-circuit** | Skipping evaluation of the right operand when the result is already known. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md); [Module 03 Ch.01](03-control-flow/01-boolean-conditions.md) |
 | **Scope** | Region of a program where a declared name can be referred to with a simple name, unless shadowed. | [Module 02 Ch.11](02-java-fundamentals/11-scope-shadowing-and-blocks.md) |
-| **Shadowing** | A nearer declaration of the same name makes a simple name stop referring to a farther declaration. | [Module 02 Ch.11](02-java-fundamentals/11-scope-shadowing-and-blocks.md) |
+| **Shadowing** | A nearer declaration of the same name makes a simple name stop referring to a farther declaration. | [Module 02 Ch.11](02-java-fundamentals/11-scope-shadowing-and-blocks.md); [Module 06 Ch.03](06-classes-and-objects/03-instance-methods-and-this.md) |
 | **Definite assignment** | Compile-time proof that a local already has a value on every path that reads it. | [Module 02 Ch.11](02-java-fundamentals/11-scope-shadowing-and-blocks.md) |
 | **Standard streams** | `System.in`, `System.out`, and `System.err`: the process’s ordinary input, output, and error streams. | [Module 02 Ch.12](02-java-fundamentals/12-console-input-and-output.md) |
 | **PrintStream** | Output stream that prints Java values as text; `System.out` and `System.err` are `PrintStream`s. | [Module 02 Ch.12](02-java-fundamentals/12-console-input-and-output.md) |
@@ -95,19 +97,37 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Early return** | A `return` placed before the end of a method body to finish a special case immediately. | [Module 04 Ch.02](04-methods-and-functions/02-parameters-and-return-values.md) |
 | **Overloading** | Multiple methods in the same class sharing a name but differing in parameter lists. | [Module 04 Ch.03](04-methods-and-functions/03-overloading.md) |
 | **Overload resolution** | Compile-time choice of one overloaded method from the argument count and the compile-time argument types. | [Module 04 Ch.03](04-methods-and-functions/03-overloading.md) |
-| **Varargs** | Trailing `Type... name` parameter accepting zero or more arguments as an array. | Module 04 Ch.04 (`04-varargs.md`, planned) |
-| **Recursion** | A method calling itself (directly or indirectly) with a base case that stops the chain. | Module 04 Ch.05 (`05-recursion.md`, planned) |
-| **Pass-by-value** | Method argument mechanism where the callee receives a copy of each argument value. | Module 04 Ch.06 (`06-pass-by-value.md`, planned) |
-| **Stack frame** | Storage for one active method invocation on a thread’s JVM stack (locals, parameters, return linkage). | Module 00 Ch.02 / Module 04 Ch.07 (`07-stack-frames-and-call-stack.md`, planned) |
-| **Static method** | Method belonging to a class, invoked without a receiver object. | Module 04 Ch.08 (`08-static-and-instance-methods.md`, planned) |
-| **Instance method** | Method invoked on an object; implicit `this` receiver. | Module 04 Ch.08 (`08-static-and-instance-methods.md`, planned) |
+| **Varargs** | Trailing `Type... name` parameter accepting zero or more arguments as an array. | [Module 04 Ch.04](04-methods-and-functions/04-varargs.md) |
+| **Recursion** | A method calling itself (directly or indirectly) with a base case that stops the chain. | [Module 04 Ch.05](04-methods-and-functions/05-recursion.md) |
+| **Base case** | The input on which a recursive method returns without calling itself again. | [Module 04 Ch.05](04-methods-and-functions/05-recursion.md) |
+| **Pass-by-value** | Method argument mechanism where the callee receives a copy of each argument value. | [Module 04 Ch.06](04-methods-and-functions/06-pass-by-value.md) |
+| **Alias** | Two variables that refer to the same object. | [Module 04 Ch.06](04-methods-and-functions/06-pass-by-value.md) |
+| **Stack frame** | Storage for one method invocation on a thread’s JVM stack (locals, parameters, return linkage). | [Module 04 Ch.07](04-methods-and-functions/07-stack-frames-and-call-stack.md) |
+| **StackOverflowError** | Error thrown when an invocation cannot receive a new frame, often because nested calls exhausted the permitted stack. | [Module 04 Ch.07](04-methods-and-functions/07-stack-frames-and-call-stack.md) |
+| **Static method** | Method belonging to a class, invoked without a receiver object. | [Module 04 Ch.08](04-methods-and-functions/08-static-and-instance-methods.md) |
+| **Instance method** | Method invoked on an object; implicit `this` receiver. | [Module 04 Ch.08](04-methods-and-functions/08-static-and-instance-methods.md); [Module 06 Ch.03](06-classes-and-objects/03-instance-methods-and-this.md) |
+| **Method contract** | Agreement about a method’s preconditions, postconditions, and failure behavior. | [Module 04 Ch.09](04-methods-and-functions/09-method-contracts-and-javadoc.md) |
+| **Precondition** | Condition the caller must satisfy before a method call. | [Module 04 Ch.09](04-methods-and-functions/09-method-contracts-and-javadoc.md) |
+| **Postcondition** | Condition that holds after a method returns normally. | [Module 04 Ch.09](04-methods-and-functions/09-method-contracts-and-javadoc.md) |
+| **Javadoc** | `/** ... */` documentation comments published as API docs by the `javadoc` tool. | [Module 04 Ch.09](04-methods-and-functions/09-method-contracts-and-javadoc.md) |
+| **Query** | Method that returns information and leaves observable state unchanged. | [Module 04 Ch.10](04-methods-and-functions/10-method-design.md) |
+| **Command** | Method whose job is to change state. | [Module 04 Ch.10](04-methods-and-functions/10-method-design.md) |
+| **Side effect** | Effect other than the returned value, such as mutating an argument or printing. | [Module 04 Ch.10](04-methods-and-functions/10-method-design.md) |
 | **Method reference** | `Type::name` or `obj::name` shorthand for a lambda that calls an existing method. | Module 16 Ch.06 (`06-method-references.md`, planned) |
-| **Class** | Blueprint defining fields and methods for a type. | [Module 05 Ch.01](05-object-oriented-programming/01-oop-fundamentals.md) |
-| **Object** | Runtime instance of a class, typically created with `new`. | Module 05 Ch.01 |
-| **Encapsulation** | Hiding representation and controlling access so invariants can be enforced. | [Module 05 Ch.02](05-object-oriented-programming/02-encapsulation-and-abstraction.md) |
-| **Abstraction** | Exposing essential operations while hiding implementation details. | Module 05 Ch.02 |
-| **Inheritance** | `extends` relationship where a subclass is-a specialized superclass. | [Module 05 Ch.03](05-object-oriented-programming/03-inheritance-and-polymorphism-intro.md) |
-| **Polymorphism** | Same call site; runtime type decides which overridden instance method runs. | Module 05 Ch.03 |
+| **Object-oriented programming** | Modeling a program as objects that hold state and provide behavior. | [Module 05 Ch.01](05-object-oriented-programming/01-why-object-oriented-programming.md) |
+| **Class** | Blueprint defining fields and methods for a type. | [Module 05 Ch.03](05-object-oriented-programming/03-classes-as-blueprints.md); [Module 06 Ch.01](06-classes-and-objects/01-class-declarations-and-members.md) |
+| **Class member** | Field, method, member class, or member interface of a class, including inherited members. Constructors and initializers are not members. | [Module 06 Ch.01](06-classes-and-objects/01-class-declarations-and-members.md) |
+| **Compilation unit** | Source unit `javac` compiles, usually one `.java` file. | [Module 06 Ch.01](06-classes-and-objects/01-class-declarations-and-members.md) |
+| **Object** | Runtime instance of a class, typically created with `new`. | [Module 05 Ch.02](05-object-oriented-programming/02-objects-state-and-behavior.md) |
+| **State** | The data an object currently holds. | [Module 05 Ch.02](05-object-oriented-programming/02-objects-state-and-behavior.md) |
+| **Behavior** | Operations that read or change an object's state. | [Module 05 Ch.02](05-object-oriented-programming/02-objects-state-and-behavior.md) |
+| **Identity** | Which object a reference names, independent of the object's current field values. | [Module 05 Ch.02](05-object-oriented-programming/02-objects-state-and-behavior.md) |
+| **Receiver** | The object an instance method runs on; the target of a message. | [Module 05 Ch.04](05-object-oriented-programming/04-messages-and-method-calls-on-objects.md) |
+| **Message** | Informal name for an instance method call sent to a receiver. | [Module 05 Ch.04](05-object-oriented-programming/04-messages-and-method-calls-on-objects.md) |
+| **Encapsulation** | Hiding representation and controlling access so invariants can be enforced. | [Module 05 Ch.05](05-object-oriented-programming/05-encapsulation-introduction.md) |
+| **Abstraction** | Exposing essential operations while hiding implementation details. | [Module 05 Ch.06](05-object-oriented-programming/06-abstraction-introduction.md) |
+| **Inheritance** | `extends` relationship where a subclass is-a specialized superclass. | [Module 05 Ch.07](05-object-oriented-programming/07-inheritance-introduction.md) |
+| **Polymorphism** | Same call site; runtime type decides which overridden instance method runs. | [Module 05 Ch.08](05-object-oriented-programming/08-polymorphism-introduction.md) |
 | **Dynamic dispatch** | JVM selects the overridden instance method using the receiver object’s runtime class. | [Module 07 Ch.03](07-inheritance-and-polymorphism/03-dynamic-dispatch-and-lsp.md) |
 | **Liskov Substitution Principle (LSP)** | Subtypes must be replaceable for their supertypes without breaking caller expectations. | Module 07 Ch.03 |
 | **Abstract class** | Class declared `abstract`; may declare abstract methods; cannot be instantiated with `new`. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-abstract-classes.md) |
@@ -118,17 +138,27 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Record pattern** | Pattern that deconstructs record components in `switch` or `instanceof` (e.g. `case Point(var x, var y)`). | Module 15 Ch.03 |
 | **Exhaustive switch** | `switch` covering all possibilities; compiler-checked for sealed types and enum constants when complete. | Module 15 Ch.03 |
 | **`protected`** | Member visible to subclasses and same-package code; part of an inheritance extension API. | [Module 07 Ch.01](07-inheritance-and-polymorphism/01-inheritance-deep-dive.md) |
-| **Composition** | Has-a design where an object uses/owns another object as a part or collaborator. | [Module 05 Ch.04](05-object-oriented-programming/04-composition-and-object-relationships.md) |
-| **Constructor chaining** | One constructor invoking another in the same class via `this(...)` as the first statement. | [Module 06 Ch.01](06-classes-and-objects/01-initialization-and-constructors.md) |
-| **Static initializer** | `static { }` block or static field initializers run once when the class is initialized. | Module 06 Ch.01 |
-| **Static nested class** | Nested class declared `static`; no implicit reference to an enclosing instance. | [Module 06 Ch.02](06-classes-and-objects/02-nested-and-inner-classes.md) |
-| **Inner class** | Non-static nested class; each instance is tied to an enclosing outer instance. | Module 06 Ch.02 |
-| **Anonymous class** | Class without a name, declared and instantiated in one `new SuperType() { }` expression. | Module 06 Ch.02 |
-| **Immutability** | Object state is not intended to change after construction; updates modeled by new instances. | [Module 06 Ch.03](06-classes-and-objects/03-immutability-and-builders.md) |
-| **Value object** | Type defined by its field values rather than object identity; often immutable. | Module 06 Ch.03 |
-| **Builder pattern** | Mutable helper assembles optional configuration, then produces an immutable product in `build()`. | Module 06 Ch.03 |
-| **Equals contract** | Reflexive, symmetric, transitive, consistent equality; `null` yields false. | [Module 06 Ch.04](06-classes-and-objects/04-equals-hashcode-and-tostring.md) |
-| **hashCode contract** | Equal objects must share the same hash code; used by hash-based collections. | Module 06 Ch.04 |
+| **Composition** | Has-a design where an object uses/owns another object as a part or collaborator. | [Module 05 Ch.09](05-object-oriented-programming/09-composition-and-relationships-introduction.md) |
+| **Constructor** | Declaration named after its class that initializes a new instance during `new`. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md) |
+| **Default constructor** | No-argument constructor the compiler supplies when a class declares no constructors. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md) |
+| **Constructor chaining** | One constructor invoking another in the same class via `this(...)` as the first statement. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md) |
+| **Static initializer** | `static { }` block run once, in source order with static field initializers, when the class is initialized. | [Module 06 Ch.05](06-classes-and-objects/05-initialization-order.md) |
+| **Instance initializer** | Bare `{ }` block in a class body run for each new object before the constructor body. | [Module 06 Ch.05](06-classes-and-objects/05-initialization-order.md) |
+| **Static field** | Field declared `static` with one copy shared by the class; also called a class variable. | [Module 06 Ch.06](06-classes-and-objects/06-static-members.md) |
+| **Static factory method** | `static` method that returns an instance, often giving construction a descriptive name. | [Module 06 Ch.06](06-classes-and-objects/06-static-members.md) |
+| **Static nested class** | Nested class declared `static`; no implicit reference to an enclosing instance. | [Module 06 Ch.07](06-classes-and-objects/07-nested-and-inner-classes.md) |
+| **Inner class** | Non-static nested class; inner member instances are tied to an enclosing outer instance. | [Module 06 Ch.07](06-classes-and-objects/07-nested-and-inner-classes.md) |
+| **Anonymous class** | Class without a name, declared and instantiated in one `new SuperType() { }` expression. | [Module 06 Ch.08](06-classes-and-objects/08-local-and-anonymous-classes.md) |
+| **Local class** | Named class declared inside a block and scoped to that block. | [Module 06 Ch.08](06-classes-and-objects/08-local-and-anonymous-classes.md) |
+| **Immutability** | Object state is not intended to change after construction; updates modeled by new instances. | [Module 06 Ch.09](06-classes-and-objects/09-immutability.md) |
+| **Value object** | Type defined by its field values rather than object identity; often immutable. | [Module 06 Ch.09](06-classes-and-objects/09-immutability.md) |
+| **Builder pattern** | Mutable helper assembles optional configuration, then produces an immutable product in `build()`. | [Module 06 Ch.09](06-classes-and-objects/09-immutability.md) |
+| **Equals contract** | Reflexive, symmetric, transitive, consistent equality; `null` yields false. | [Module 06 Ch.10](06-classes-and-objects/10-object-identity-equals-and-hashcode.md) |
+| **hashCode contract** | Equal objects must share the same hash code; used by hash-based collections. | [Module 06 Ch.10](06-classes-and-objects/10-object-identity-equals-and-hashcode.md) |
+| **`toString`** | `Object` method that returns a text representation of an object; defaults to `ClassName@hexHash`. | [Module 06 Ch.11](06-classes-and-objects/11-tostring-and-object-methods.md) |
+| **Shallow copy** | Copy that creates a new outer object while sharing the objects its fields reference. | [Module 06 Ch.12](06-classes-and-objects/12-copying-and-defensive-copies.md) |
+| **Deep copy** | Copy that also duplicates the owned mutable objects reachable from the original. | [Module 06 Ch.12](06-classes-and-objects/12-copying-and-defensive-copies.md) |
+| **Defensive copy** | Copy taken on input or output to keep a class's mutable internal state private. | [Module 06 Ch.12](06-classes-and-objects/12-copying-and-defensive-copies.md) |
 | **Interface** | Reference type declaring operations (`implements`) that concrete classes must fulfill; enables multiple independent contracts per class. | [Module 08 Ch.01](08-interfaces-and-abstraction/01-interface-fundamentals.md) |
 | **Programming contract** | Obligations at a type boundary: syntactic signatures plus documented behavioral guarantees callers and implementors must honor. | Module 08 Ch.01 |
 | **`implements`** | Keyword declaring that a class satisfies one or more interface contracts. | Module 08 Ch.01 |

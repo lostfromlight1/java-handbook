@@ -2,7 +2,7 @@
 
 **Target Java version:** 21 LTS  
 **Validation JDK (rebuild):** Oracle JDK 21.0.9 (`javac 21.0.9`)  
-**Last updated:** 2026-12-29 (Phase 3: Module 04 chapter 03 Completed on Oracle JDK 21.0.9. Next: Module 04 chapter 04.)
+**Last updated:** 2026-12-29 (Phase 3: Module 06 chapters 01–12 and assessment Completed on Oracle JDK 21.0.9. Next: Module 07 chapter 01.)
 
 ## Status values
 
@@ -24,7 +24,7 @@ Only mark `Completed` after the depth gate, Mandatory Depth Review, presentation
 | Cursor rules | Completed | 2026-12-28 rebuild workflow |
 | Cursor agents | Completed | curriculum-architect, java-instructor, java-internals-researcher, documentation-reviewer, backend-engineer |
 | java-documentation skill | Completed | 2026-12-28 speed pipeline and rebuild plan |
-| Rebuild plan | In progress | Phase 3/4: Modules 01–03 Completed; Module 04 chapters 01–03 Completed; next Module 04 chapter 04 |
+| Rebuild plan | In progress | Phase 3/4: Modules 01–06 Completed; next Module 07 chapter 01 |
 | Pre-rebuild chapters | Historical | Delete old chapter files as rewritten replacements land. Modules 01 and 02 old chapter files removed 2026-12-28. Later modules still have old files until rewritten |
 | Diagnostic framework | Completed | README + scoring + area index (pre-rebuild; remap after rewritten chapters exist) |
 | appendix/java-version-history.md | Completed | Pre-rebuild appendix; not rewritten in phase 2 |
@@ -96,7 +96,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/01-java-getting-started-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate | — |
 
 **Module 01 status:** Completed (9 of 9 rewritten chapters + assessment)  
-**Next recommended:** Module 04 chapter 04 `04-varargs.md`
+**Next recommended:** Module 07 chapter 01 `01-extends-and-subclassing.md`
 
 ---
 
@@ -121,7 +121,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/02-java-fundamentals-assessment.md) | — | Completed | Rewritten for chapters 01–14; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 02 status:** Completed (14 of 14 rewritten chapters Completed; assessment written)  
-**Next recommended:** `04-methods-and-functions/04-varargs.md`
+**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
 
 ---
 
@@ -142,7 +142,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/03-control-flow-assessment.md) | — | Completed | Rewritten for chapters 01–10; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 03 status:** Completed (10 of 10 rewritten chapters Completed; assessment written)  
-**Next recommended:** `04-methods-and-functions/04-varargs.md`
+**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
 
 ---
 
@@ -153,17 +153,17 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [01-method-declarations.md](04-methods-and-functions/01-method-declarations.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified MethodDeclarations + javac traps | — |
 | [02-parameters-and-return-values.md](04-methods-and-functions/02-parameters-and-return-values.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified ParametersAndReturns + javac traps | — |
 | [03-overloading.md](04-methods-and-functions/03-overloading.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Overloading + javac traps | — |
-| `04-varargs.md` | Technical | Not started | — | Teach now: `...`; array view; overload pitfalls |
-| `05-recursion.md` | Technical | Not started | — | Teach now: Base case, stack growth, when a loop is better |
-| `06-pass-by-value.md` | Technical | Not started | — | Teach now: Java is pass-by-value; primitives vs references |
-| `07-stack-frames-and-call-stack.md` | Technical | Not started | — | Teach now: Call stack, frames, `StackOverflowError` |
-| `08-static-and-instance-methods.md` | Technical | Not started | — | Teach now: `static` vs instance; calling rules; `main` is static |
-| `09-method-contracts-and-javadoc.md` | Technical | Not started | — | Teach now: Preconditions, Javadoc as contract |
-| `10-method-design.md` | Technical | Not started | — | Teach now: Small methods, naming, command vs query |
-| [Module assessment](assessments/module-assessments/04-methods-and-functions-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
+| [04-varargs.md](04-methods-and-functions/04-varargs.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Varargs + javac traps + NullVarargs | — |
+| [05-recursion.md](04-methods-and-functions/05-recursion.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Recursion + overflow demos | — |
+| [06-pass-by-value.md](04-methods-and-functions/06-pass-by-value.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified PassByValue | — |
+| [07-stack-frames-and-call-stack.md](04-methods-and-functions/07-stack-frames-and-call-stack.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified CallStack + Overflow | — |
+| [08-static-and-instance-methods.md](04-methods-and-functions/08-static-and-instance-methods.md) | Technical | Completed | Reviewer pass 2026-12-29; JLS citation and NPE demo explanation patched; re-review passed. Verified StaticAndInstance + javac traps | — |
+| [09-method-contracts-and-javadoc.md](04-methods-and-functions/09-method-contracts-and-javadoc.md) | Technical | Completed | Reviewer pass 2026-12-29; unchecked-throw cost and public javadoc helpers patched; re-review passed. Verified Contracts + javadoc | — |
+| [10-method-design.md](04-methods-and-functions/10-method-design.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified MethodDesign | — |
+| [Module assessment](assessments/module-assessments/04-methods-and-functions-assessment.md) | — | Completed | Rewritten for chapters 01–10; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
-**Module 04 status:** In progress (3 of 10 rewritten chapters Completed)  
-**Next recommended:** `04-methods-and-functions/04-varargs.md`
+**Module 04 status:** Completed (10 of 10 rewritten chapters Completed; assessment written)  
+**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
 
 ---
 
@@ -171,19 +171,19 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 
 | Chapter | Profile | Status | Review | Outstanding |
 |---------|---------|--------|--------|-------------|
-| `01-why-object-oriented-programming.md` | Technical | Not started | — | Teach now: Why objects; vs only functions; Java’s OOP bias |
-| `02-objects-state-and-behavior.md` | Technical | Not started | — | Teach now: State + behavior; identity vs values |
-| `03-classes-as-blueprints.md` | Technical | Not started | — | Teach now: Class vs object; creating instances |
-| `04-messages-and-method-calls-on-objects.md` | Technical | Not started | — | Teach now: Calling behavior on a receiver; `this` preview |
-| `05-encapsulation-introduction.md` | Technical | Not started | — | Teach now: Hide internals; public surface |
-| `06-abstraction-introduction.md` | Technical | Not started | — | Teach now: What vs how; contracts |
-| `07-inheritance-introduction.md` | Technical | Not started | — | Teach now: “Is-a” idea and why it is easy to misuse |
-| `08-polymorphism-introduction.md` | Technical | Not started | — | Teach now: Same call, different runtime type |
-| `09-composition-and-relationships-introduction.md` | Technical | Not started | — | Teach now: Has-a; prefer composing objects |
-| [Module assessment](assessments/module-assessments/05-object-oriented-programming-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
+| [01-why-object-oriented-programming.md](05-object-oriented-programming/01-why-object-oriented-programming.md) | Technical | Completed | Reviewer pass 2026-12-29; in-chapter Account snippet patched; re-review passed. Verified WhyObjects | — |
+| [02-objects-state-and-behavior.md](05-object-oriented-programming/02-objects-state-and-behavior.md) | Technical | Completed | Reviewer Needs revision; in-chapter Counter snippet patched; re-review passed. Verified ObjectState | — |
+| [03-classes-as-blueprints.md](05-object-oriented-programming/03-classes-as-blueprints.md) | Technical | Completed | Reviewer Needs revision; Account snippets and local-variable semantics patched; re-review passed. Verified ClassBlueprints | — |
+| [04-messages-and-method-calls-on-objects.md](05-object-oriented-programming/04-messages-and-method-calls-on-objects.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Messages | — |
+| [05-encapsulation-introduction.md](05-object-oriented-programming/05-encapsulation-introduction.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Encapsulation + BrokenPrivateField javac | — |
+| [06-abstraction-introduction.md](05-object-oriented-programming/06-abstraction-introduction.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Abstraction | — |
+| [07-inheritance-introduction.md](05-object-oriented-programming/07-inheritance-introduction.md) | Technical | Completed | Reviewer Needs revision; TransactionLog constructor patched; re-review passed. Verified Inheritance | — |
+| [08-polymorphism-introduction.md](05-object-oriented-programming/08-polymorphism-introduction.md) | Technical | Completed | Reviewer Needs revision; teaching comments patched; re-review passed. Verified Polymorphism | — |
+| [09-composition-and-relationships-introduction.md](05-object-oriented-programming/09-composition-and-relationships-introduction.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Composition | — |
+| [Module assessment](assessments/module-assessments/05-object-oriented-programming-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
-**Module 05 status:** Not started (9 planned chapters)  
-**Next recommended:** planned after earlier modules in study order.
+**Module 05 status:** Completed (9 of 9 rewritten chapters Completed; assessment written)  
+**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
 
 ---
 
@@ -191,22 +191,22 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 
 | Chapter | Profile | Status | Review | Outstanding |
 |---------|---------|--------|--------|-------------|
-| `01-class-declarations-and-members.md` | Technical | Not started | — | Teach now: Class body, members, access preview |
-| `02-fields-and-object-state.md` | Technical | Not started | — | Teach now: Fields, defaults, invariants preview |
-| `03-instance-methods-and-this.md` | Technical | Not started | — | Teach now: Instance methods, `this`, shadowing fields |
-| `04-constructors.md` | Technical | Not started | — | Teach now: Constructors, overloading, `this()` |
-| `05-initialization-order.md` | Technical | Not started | — | Teach now: Field init, constructor, static init order |
-| `06-static-members.md` | Technical | Not started | — | Teach now: Static fields/methods; shared state risk |
-| `07-nested-and-inner-classes.md` | Technical | Not started | — | Teach now: Static nested vs inner; enclosing instance |
-| `08-local-and-anonymous-classes.md` | Technical | Not started | — | Teach now: Local/anonymous; effectively final capture preview |
-| `09-immutability.md` | Technical | Not started | — | Teach now: Immutable objects; builders intro |
-| `10-object-identity-equals-and-hashcode.md` | Technical | Not started | — | Teach now: `==` vs `equals`; `hashCode` contract |
-| `11-tostring-and-object-methods.md` | Technical | Not started | — | Teach now: `toString`; `Object` methods preview |
-| `12-copying-and-defensive-copies.md` | Technical | Not started | — | Teach now: Shallow vs deep; leaking mutable internals |
-| [Module assessment](assessments/module-assessments/06-classes-and-objects-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
+| [01-class-declarations-and-members.md](06-classes-and-objects/01-class-declarations-and-members.md) | Technical | Completed | Reviewer Needs revision; JLS §8.2 style claim and example header patched; re-review passed. Verified ClassMembers + BrokenPublicFileName javac | — |
+| [02-fields-and-object-state.md](06-classes-and-objects/02-fields-and-object-state.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified FieldState + BrokenBlankFinal javac | — |
+| [03-instance-methods-and-this.md](06-classes-and-objects/03-instance-methods-and-this.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified ThisDemo + BrokenAssignThis javac | — |
+| [04-constructors.md](06-classes-and-objects/04-constructors.md) | Technical | Completed | Reviewer Needs revision; compile-time overload selection wording patched; re-review passed. Verified Constructors + javac traps | — |
+| [05-initialization-order.md](06-classes-and-objects/05-initialization-order.md) | Technical | Completed | Reviewer Needs revision; recursive class-initialization wording patched. Verified InitOrder + BrokenForwardReference javac | — |
+| [06-static-members.md](06-classes-and-objects/06-static-members.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified StaticMembers + BrokenStaticAccess javac | — |
+| [07-nested-and-inner-classes.md](06-classes-and-objects/07-nested-and-inner-classes.md) | Technical | Completed | Reviewer Needs revision; builder example and member-class rule patched; re-review passed. Verified NestedClasses + BrokenInnerFromStatic javac | — |
+| [08-local-and-anonymous-classes.md](06-classes-and-objects/08-local-and-anonymous-classes.md) | Technical | Completed | Reviewer Needs revision; anonymous-class finality, capture trace, and example context patched; re-review passed. Verified LocalClasses + BrokenCapture javac | — |
+| [09-immutability.md](06-classes-and-objects/09-immutability.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Immutability + BrokenFinalMutation javac | — |
+| [10-object-identity-equals-and-hashcode.md](06-classes-and-objects/10-object-identity-equals-and-hashcode.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Equality + BrokenEqualsOverride javac | — |
+| [11-tostring-and-object-methods.md](06-classes-and-objects/11-tostring-and-object-methods.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified ObjectMethods + BrokenToStringAccess javac | — |
+| [12-copying-and-defensive-copies.md](06-classes-and-objects/12-copying-and-defensive-copies.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Copying + BrokenCloneCall javac | — |
+| [Module assessment](assessments/module-assessments/06-classes-and-objects-assessment.md) | — | Completed | Rewritten for chapters 01–12; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
-**Module 06 status:** Not started (12 planned chapters)  
-**Next recommended:** planned after earlier modules in study order.
+**Module 06 status:** Completed (12 of 12 rewritten chapters Completed; assessment written)  
+**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
 
 ---
 

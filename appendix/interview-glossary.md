@@ -196,7 +196,7 @@ Deadlock: threads wait circularly on locks. Livelock: threads keep changing stat
 
 Equal objects must have equal hash codes; hash-based collections rely on this. Override both together; include the same significant fields; beware mutable keys. Identity (`==`) is not logical equality.
 
-**Deeper:** [06-classes-and-objects/04-equals-hashcode-and-tostring.md](../06-classes-and-objects/04-equals-hashcode-and-tostring.md)
+**Deeper:** [Module 06 Ch.10](../06-classes-and-objects/10-object-identity-equals-and-hashcode.md)
 
 ### SPI (Service Provider Interface)
 

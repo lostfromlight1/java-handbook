@@ -382,7 +382,7 @@ Record · component · compact constructor · canonical constructor · data carr
 
 - [JLS 8.10 — Record Classes](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10)
 - [JEP 395: Records](https://openjdk.org/jeps/395)
-- [Module 06 Ch.03 — immutability](../06-classes-and-objects/03-immutability-and-builders.md)
+- [Module 06 Chapter 09](../06-classes-and-objects/09-immutability.md) — immutability
 - [Module 07 Ch.04 — sealed + records](../07-inheritance-and-polymorphism/04-sealed-classes.md)
 
 ## 26. Next Steps

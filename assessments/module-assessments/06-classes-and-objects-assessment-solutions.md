@@ -1,82 +1,274 @@
-# Solutions: Module 06 — Classes and Object Design
+# Solutions: Module 06 — Classes and Objects
 
-> **Assessment:** [06-classes-and-objects-assessment.md](06-classes-and-objects-assessment.md)
+> **Assessment:** [06-classes-and-objects-assessment.md](06-classes-and-objects-assessment.md)  
+> Attempt the assessment before reading these solutions.
 
-## Part A — Conceptual
+Verified solution programs were compiled and run on Oracle JDK 21.0.9 (`javac 21.0.9`) on 2026-12-29.
 
-1. Constructor initializes a new instance; same name as class; no return type; invoked only via `new` (or reflection). Methods have return types and are invoked by name.
-2. When any explicit constructor is declared.
-3. Calls another constructor in the same class; must be the **first** statement in that constructor if used.
-4. Class static init once (before first use); then for each instance: instance field init and instance blocks in order, then constructor body.
-5. Static nested: no implicit outer instance. Inner: non-static nested; tied to enclosing instance; can access outer instance fields.
-6. `outerInstance.new InnerClass()` (or `outer.new Inner()` in demo).
-7. Unnamed class at `new Type() { }`; lambda replaces when target is functional interface with one abstract method and no extra state/overrides needed.
-8. Sample: `final` fields for state; no setters; defensive copies for mutable components; operations return new instances instead of mutating.
-9. Many optional parameters; readable fluent assembly; single validation point in `build()`.
-10. Reflexive, symmetric, transitive, consistent (for unchanged state), `x.equals(null)` false.
-11. Hash-based collections use hash to find bucket then `equals`; equal keys must land in same bucket logic via same hash.
-12. `==` compares references; overridden `equals` compares logical field values per implementation.
+## Part A — Conceptual Questions
 
-## Part B
+1. Fields, methods, member classes, and member interfaces are members. Constructors, instance initializers, and static initializers are not.
+2. `0`, `false`, and `null`.
+3. `size` is the parameter. `this.size` is the receiver's field.
+4. When a class declares no constructors of its own.
+5. It must be the first statement, there is at most one explicit constructor call, its arguments cannot use instance state of the new object, and the chain cannot recurse.
+6. Static initialization, evaluation of constructor arguments, instance field initialization, then the constructor body.
+7. It is a constant variable. The value is substituted at compile time, so the read is not an active use of `Server`.
+8. Constants, utility methods, and static factories are good uses. A mutable static field is global state that unrelated callers can change.
+9. Each inner member instance has an enclosing outer instance. A static nested instance does not.
+10. The enclosing instance of the `Outer` class.
+11. The nested object can outlive the block and keeps a copy of the value. Keeping the variable unchanged means both stay consistent.
+12. A `final` reference field can still refer to a mutable object whose contents change.
+13. It makes construction of objects with several optional settings readable and lets each setting have a default.
+14. `equals` is reflexive, symmetric, transitive, consistent, and returns `false` for `null`. Equal objects must have equal hash codes.
+15. The class name, `@`, and the hexadecimal hash code. Overriding gives a readable view of the object's state.
+16. A shallow copy duplicates one object and shares its components. A deep copy also duplicates owned mutable components. A defensive copy protects internal state from outside references on input or output.
 
-13. `2`.
-14. `ada/ada`.
-15. `point=(3,4)` (via `System.out.println("point=" + p)` using `Point.toString()`).
-16. No — non-static nested requires enclosing instance.
-17. Four lines; third is `Hello Ada from outer-1`.
+## Part B — Coding Challenges
 
-## Part C
-
-18. `1250 USD` (same as demo’s first line for equivalent construction).
-19. `IllegalStateException` with message containing `url required` (demo exact: `url required`).
-20. `equals` true; `==` false (distinct objects).
-21. `2`.
-22. Likely `3` — broken hash contract allows distinct buckets despite `equals` true.
-
-## Part D
-
-23. Chain with `this(...)` to one validated constructor.
-24. Outer / Activity not garbage-collected (memory leak) while inner cached.
-25. No — `Set` uses `Object.equals`; overloaded `equals(Sku)` is not an override.
-26. The list’s contents (and structure if reference mutable) can be mutated by callers unless defensive copy/unmodifiable view.
-27. Security / privacy leak in logs.
-
-## Part E — Coding (representative)
-
-28.
+### B1
 
 ```java
-final class Rgb {
-    private final int r, g, b;
-    Rgb(int r, int g, int b) {
-        if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
-            throw new IllegalArgumentException("channel 0-255");
+public class SessionDemo {
+    public static void main(String[] args) {
+        Session ada = new Session("Ada");
+        ada.extend(10).extend(5);
+        System.out.println("ada=" + ada.describe());
+        Session lin = new Session("Lin", 60);
+        System.out.println("lin=" + lin.describe());
+    }
+}
+
+class Session {
+    private final String user;
+    private int minutes;
+
+    Session(String user) {
+        this(user, 30);
+    }
+
+    Session(String user, int minutes) {
+        this.user = user;
+        this.minutes = minutes;
+    }
+
+    Session extend(int extra) {
+        minutes = minutes + extra;
+        return this;
+    }
+
+    String describe() {
+        return user + ":" + minutes;
+    }
+}
+```
+
+**Verified output:**
+
+```text
+ada=Ada:45
+lin=Lin:60
+```
+
+### B2
+
+```java
+import java.util.Objects;
+
+public class MoneyDemo {
+    public static void main(String[] args) {
+        Money a = new Money(500, "USD");
+        Money b = new Money(500, "USD");
+        Money c = a.plus(250);
+        System.out.println("identity=" + (a == b));
+        System.out.println("equal=" + a.equals(b));
+        System.out.println("sameHash=" + (a.hashCode() == b.hashCode()));
+        System.out.println("a=" + a);
+        System.out.println("c=" + c);
+    }
+}
+
+final class Money {
+    private final int amount;
+    private final String currency;
+
+    Money(int amount, String currency) {
+        this.amount = amount;
+        this.currency = currency;
+    }
+
+    Money plus(int cents) {
+        return new Money(amount + cents, currency);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
         }
-        this.r = r; this.g = g; this.b = b;
+        if (!(other instanceof Money money)) {
+            return false;
+        }
+        return amount == money.amount && Objects.equals(currency, money.currency);
     }
-    @Override public String toString() { return "rgb(" + r + "," + g + "," + b + ")"; }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(amount, currency);
+    }
+
+    @Override
+    public String toString() {
+        return "Money[" + amount + " " + currency + "]";
+    }
 }
 ```
 
-29.
+**Verified output:**
+
+```text
+identity=false
+equal=true
+sameHash=true
+a=Money[500 USD]
+c=Money[750 USD]
+```
+
+### B3
 
 ```java
-final class Circle {
-    private final double radius;
-    Circle(double radius) {
-        if (radius < 0) throw new IllegalArgumentException("negative");
-        this.radius = radius;
+public class PlaylistDemo {
+    public static void main(String[] args) {
+        int[] source = {120, 180};
+        Playlist playlist = new Playlist.Builder("Mix").tracks(source).build();
+        source[0] = 0;
+        source[1] = 0;
+        System.out.println(playlist);
+        System.out.println("capped=" + longest(200, playlist));
     }
-    double area() { return Math.PI * radius * radius; }
+
+    static int longest(int max, Playlist p) {
+        class Capped {
+            int value() {
+                int total = p.total();
+                if (total > max) {
+                    return max;
+                }
+                return total;
+            }
+        }
+        return new Capped().value();
+    }
+}
+
+final class Playlist {
+    private final String title;
+    private final int[] tracks;
+
+    private Playlist(String title, int[] tracks) {
+        this.title = title;
+        this.tracks = tracks.clone();
+    }
+
+    int[] tracks() {
+        return tracks.clone();
+    }
+
+    int total() {
+        int sum = 0;
+        for (int length : tracks) {
+            sum = sum + length;
+        }
+        return sum;
+    }
+
+    @Override
+    public String toString() {
+        return "Playlist[" + title + ", " + total() + "]";
+    }
+
+    static final class Builder {
+        private final String title;
+        private int[] tracks = new int[0];
+
+        Builder(String title) {
+            this.title = title;
+        }
+
+        Builder tracks(int[] lengths) {
+            this.tracks = lengths.clone();
+            return this;
+        }
+
+        Playlist build() {
+            return new Playlist(title, tracks);
+        }
+    }
 }
 ```
 
-30. Standard `instanceof` pattern + `Objects.hash(major, minor)` + `toString` like `Version[1.2]`.
+**Verified output:**
 
-31. `EmailMessage` private constructor from builder; `Builder.to(String)` fluent; `build()` throws if `to` null/blank.
+```text
+Playlist[Mix, 300]
+capped=200
+```
 
-## Part F
+## Part C — Debugging Exercises
 
-32. `final` reference can point to mutable object (e.g. `List`); need defensive copy and no mutators.
-33. `getClass()`: strict same runtime class, no subclass equality. `instanceof`: allows subclass instances in equality if designed symmetrically.
-34. Entity equality often keyed by database id once assigned; transient fields or lazy collections may be excluded by design (document carefully).
+### C1
+
+Both occurrences of `level` name the parameter. Write `this.level = level;`.
+
+### C2
+
+`Box` declares a constructor, so it has no default constructor. Pass a size with `new Box(4)` or declare `Box()`.
+
+### C3
+
+A static method has no receiver to read `entries` from. Make `count()` an instance method or pass a `Registry` into it.
+
+### C4
+
+`Inner` needs an enclosing `Outer`. Write `new Outer().new Inner()`, or declare `static class Inner` if it does not use the outer object.
+
+### C5
+
+`equals(Code)` overloads rather than overrides `equals(Object)`, `hashCode` is missing, and `value.equals(...)` fails for a `null` value. Override `equals(Object)` with `@Override`, use `Objects.equals`, and add a matching `hashCode`.
+
+### C6
+
+`data()` returns the internal array. Return `data.clone()`.
+
+## Part D — Advanced / Expert Problems
+
+1. `S M I T1 T0 A I T1`. Invoking `main` initializes `Trace`, so `S` comes first. `new Trace()` initializes `i` once, runs `Trace(int)`, and resumes `Trace()`. For the second object, `A` is evaluated before instance initialization. This output was verified.
+2. No. `clone()` copies only the array, so the `Person` objects are shared. Copy each `Person` on input and output:
+
+```java
+final class Report {
+    private final Person[] people;
+
+    Report(Person[] people) {
+        this.people = copyAll(people);
+    }
+
+    Person[] people() {
+        return copyAll(people);
+    }
+
+    private static Person[] copyAll(Person[] source) {
+        Person[] result = new Person[source.length];
+        for (int i = 0; i < source.length; i++) {
+            result[i] = new Person(source[i]);
+        }
+        return result;
+    }
+}
+```
+
+This assumes `Person` has a `Person(Person)` copy constructor, as in Chapter 12. Making `Person` immutable is an even simpler fix.
+
+3. Changing `id` after the key is stored changes its hash code, and the collection may be unable to find it. Make `Key` immutable.
+4. Every request shares one `currentUser`, so overlapping or successive requests interfere. Pass a per-request object, such as a `RequestContext`, to the code that needs the user.
+5. `toString` recurses forever and fails with `StackOverflowError`. Print a short identifier for `next` instead of the whole object.

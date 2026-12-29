@@ -562,14 +562,14 @@ Mastery checks:
 
 | Topic | Where it is taught |
 |-------|--------------------|
-| Varargs | Chapter 04 (`04-varargs.md`) |
+| Varargs | [Chapter 04](04-varargs.md) |
 | Pass-by-value | Chapter 06 |
 | Instance methods | Chapter 08 |
 | Constructors | Module 06 |
 | Overriding | Module 07 |
 | Generic methods | Module 13 |
 
-Next: Chapter 04 (`04-varargs.md`).
+Next: [04-varargs.md](04-varargs.md)
 
 ## 20. References and Further Reading
 

@@ -1,4 +1,4 @@
-# Module 07 — Inheritance and Polymorphism
+    # Module 07 — Inheritance and Polymorphism
 
 **Status:** Not started  
 **Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  

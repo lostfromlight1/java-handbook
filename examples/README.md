@@ -10,8 +10,10 @@ Runnable programs for the rewritten handbook chapters. Compile each program from
 | `02-fundamentals/` | Module 02 — Java Fundamentals |
 | `03-control-flow/` | Module 03 — Control Flow |
 | `04-methods/` | Module 04 — Methods |
+| `05-oop/` | Module 05 — Object-Oriented Programming |
+| `06-classes/` | Module 06 — Classes and Objects |
 
-Each example folder starts with its chapter number, so the folders stay in study order. For example, `04-methods/03-overloading/` belongs to Module 04 Chapter 03.
+Each example folder starts with its chapter number, so the folders stay in study order. For example, `06-classes/01-class-declarations-and-members/` belongs to Module 06 Chapter 01.
 
 Pre-rebuild demo trees were removed on 2026-12-29. New examples are added when their rewritten chapter is written.
 

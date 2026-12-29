@@ -34,9 +34,9 @@ After completing this chapter, you should be able to:
 
 ## 2. Prerequisites
 
-- **Module 06 Ch.04** — [`equals-hashcode-and-tostring.md`](../06-classes-and-objects/04-equals-hashcode-and-tostring.md): equal objects **must** share `hashCode`; override both together for value types.
+- **Module 06** — [Object Identity, equals, and hashCode](../06-classes-and-objects/10-object-identity-equals-and-hashcode.md): equal objects **must** share `hashCode`.
 - **Module 12 Ch.03** — hash sets as hash tables; `TreeSet` comparison order.
-- **Demo reference:** [`EqualsHashCodeDemo.java`](../../examples/core-java/equals-hashcode-demo/EqualsHashCodeDemo.java).
+- **Demo reference:** [`Equality.java`](../examples/06-classes/10-object-identity-equals-and-hashcode/Equality.java).
 
 Brief refresher: **`hashCode`** narrows search to a **bucket**; **`equals`** confirms the right key among possible collisions in that bucket. Breaking the contract—two equal keys with different hash codes—can store **duplicate logical keys** or fail **`get`**.
 

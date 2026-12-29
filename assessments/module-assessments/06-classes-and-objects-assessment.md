@@ -1,85 +1,178 @@
-# Assessment: Module 06 — Classes and Object Design
+# Assessment: Module 06 — Classes and Objects
 
-> **Type:** Module  
-> **Maps to:** Module 06 chapters 01–04  
-> **Time guide:** 60–90 minutes  
+> **Status:** Completed  
+> **Module:** 06 — Classes and Objects  
+> **Prerequisites:** Rewritten Module 06 chapters 01–12  
+> **Estimated time:** 100–130 minutes  
 > **Solutions:** [06-classes-and-objects-assessment-solutions.md](06-classes-and-objects-assessment-solutions.md)
 
-## Purpose
-
-This assessment is a **learning diagnostic**, not a measure of professional worth.
+This assessment matches the rebuild curriculum. It covers class declarations, fields, `this`, constructors, initialization order, static members, nested classes, immutability, equality, `toString`, and copying.
 
 ## Instructions
 
-- Attempt without looking at solutions.
-- Prefer predicting output on paper before running code.
-- Compile demos with Temurin JDK 21 if you verify predictions.
+- Work without looking at solutions first.
+- Compile and run real Java on JDK 21 when a problem asks for implementation.
+- Record `java -version` and `javac -version`.
+- Use tools from Modules 01–06. Do not use records, interfaces, lambdas, collections, or `try`/`catch`.
 
-## Part A — Conceptual
+## Part A — Conceptual Questions
 
-1. What is a constructor, and how does it differ from an ordinary method?
-2. When does the compiler stop supplying a default no-argument constructor?
-3. What does `this(...)` do, and where must it appear in a constructor?
-4. In what order do **static** initialization, **instance** initialization, and **constructor bodies** run for a first `new` on a class?
-5. Distinguish **static nested** class vs **inner** (non-static nested) class.
-6. What syntax creates an inner class instance tied to a particular outer object?
-7. What is an **anonymous class**? When might a lambda replace it?
-8. List three rules for making a Java class **immutable** at the object level.
-9. What problem does a **builder** solve compared to many overloaded constructors?
-10. State the **equals contract** properties (reflexive, symmetric, transitive, consistent, null).
-11. Why must equal objects have the same `hashCode`?
-12. What does `==` compare for reference types? What does `equals` compare when overridden correctly?
+1. Which declarations in a class body are members, and which are not?
+2. What values do `int`, `boolean`, and `String` instance fields hold when no initializer is given?
+3. Inside `void setSize(int size)`, what is the difference between `size` and `this.size`?
+4. When does Java supply a default constructor?
+5. What rules govern `this(...)` in a Java 21 constructor?
+6. List the order of static initialization, constructor argument evaluation, instance field initialization, and the constructor body for the first `new` of a class.
+7. Why does reading `Server.VERSION`, a `static final int` initialized with a literal, not initialize `Server`?
+8. Give one good use of a `static` member and one risk of a mutable `static` field.
+9. What is the difference between a static nested class and an inner member class?
+10. What does `Outer.this` mean inside an inner class?
+11. Why must captured local variables be final or effectively final?
+12. Why does declaring every field `final` fail to guarantee immutability?
+13. What problem does a builder solve for immutable classes?
+14. State the `equals` contract and the main rule linking `equals` to `hashCode`.
+15. What does the default `toString` produce, and why override it?
+16. Compare shallow, deep, and defensive copies.
 
-## Part B — Predict (ConstructorsDemo / NestedClassesDemo)
+## Part B — Coding Challenges
 
-13. After `new User("ada")` and `new User("lin", "Lin")`, what is `User.created()`?
-14. Output of `new User("ada").describe()`?
-15. `new Point(3, 4)` printed with default `toString` if only `Point` overrides `toString` to `(x,y)` — demo output line?
-16. Can you write `new Outer.Inner()` without an `Outer` instance reference? Why?
-17. After demo `main`, how many lines print, and what is the third line?
+### B1. Beginner
 
-## Part C — Predict (Immutability / Equals)
+Write `SessionDemo.java`.
 
-18. `new Money(500, "USD").plus(new Money(750, "USD"))` printed — demo uses 1250; if you call `plus` as in demo setup, result string?
-19. `HttpRequest.builder().method("GET").build()` without `url` — exception type/message from demo?
-20. `Sku a` and `Sku b` both `("ABC", 1)` — `a.equals(b)` and `a == b`?
-21. After adding `a`, `b`, `c` to `HashSet<Sku>` as in demo — `set.size()`?
-22. If `Sku` overrides `equals` but not `hashCode`, likely `set.size()` after same three adds?
+- Write class `Session` with a `private` field for the user and a `private` field for minutes.
+- Provide `Session(String user, int minutes)` and `Session(String user)`. The shorter constructor must chain with `this(...)` and use `30` minutes.
+- Add `Session extend(int extra)` that adds `extra` minutes and returns the same session.
+- In `main`, create `Session ada = new Session("Ada");`, call `ada.extend(10).extend(5)`, and print `ada=` followed by `user:minutes`.
+- Create `Session lin = new Session("Lin", 60)` and print `lin=` the same way.
 
-## Part D — Debugging
+### B2. Intermediate
 
-23. Constructor validation duplicated in three overloaded constructors — one refactoring fix?
-24. Inner class stored in a static cache holds reference to outer Activity — symptom in Android-style apps?
-25. `public boolean equals(Sku other)` added but not `equals(Object o)` — does `set.contains` work for value match?
-26. Mutable `List` field exposed via getter from “immutable” object — what remains mutable?
-27. `toString` logs full credit card number — what category of issue?
+Write `MoneyDemo.java`.
 
-## Part E — Coding
+- Write an immutable final class `Money` holding `int amount` in cents and a `String currency`.
+- `Money plus(int cents)` returns a new `Money` in the same currency.
+- Override `equals`, `hashCode`, and `toString`. Use the text form `Money[500 USD]`.
+- In `main`:
+  - Create `a` as 500 USD and `b` as 500 USD.
+  - Create `c = a.plus(250)`.
+  - Print `identity=`, `equal=`, and `sameHash=` for `a` and `b`.
+  - Print `a=` and `c=`.
 
-28. Write `Rgb` with `final int r,g,b`, constructor 0–255, `toString` as `rgb(r,g,b)`.
-29. Write `Circle` with `final double radius`, reject negative, `area()` returning πr² (use `Math.PI`).
-30. Write `Version` with `major` and `minor` final ints; implement `equals`, `hashCode`, `toString`.
-31. Write static nested `Builder` for `EmailMessage` with `to`, `subject`, `build()` requiring non-blank `to`.
+### B3. Advanced
 
-## Part F — Advanced
+Write `PlaylistDemo.java`.
 
-32. Explain why `final` fields help immutability but do not alone make an object immutable.
-33. `getClass()` vs `instanceof` in `equals` — one trade-off sentence each.
-34. When might you **not** include all fields in `equals` for a JPA entity?
+- Write an immutable final class `Playlist` with a `String title` and an array of track lengths.
+- Build playlists with a static nested `Playlist.Builder`:
+  - The builder constructor takes the title.
+  - `tracks(int[] lengths)` stores a copy of the array and returns the builder.
+  - The default tracks are an empty array.
+  - `build()` returns a new `Playlist`.
+- `Playlist` returns a copy from `tracks()` and computes `total()`.
+- Its `toString` has the form `Playlist[title, total]`.
+- Add a static method `int longest(int max, Playlist p)` in `PlaylistDemo` that declares a local class `Capped`. `Capped.value()` returns the playlist total capped at `max`.
+- In `main`, pass `{120, 180}` to a builder for `"Mix"`, build, set both slots of the original array to `0`, and print the playlist. Then print `capped=` from `longest(200, playlist)`.
 
-## Scoring guide
+## Part C — Debugging Exercises
 
-| Band | Next |
-|------|------|
-| Strong | Module 07 — Inheritance and Polymorphism |
-| Partial | Re-read weak M06 chapters; rerun four demos |
-| Weak | Review Module 05 OOP + Module 06 Ch.01 constructors first |
+### C1. Self-assignment
 
-## Chapter mapping
+```java
+class Lamp {
+    private int level;
+    void setLevel(int level) { level = level; }
+}
+```
 
-| Q | Ch |
-|---|-----|
-| 1–4, 13–15, 23, 28–29 | 01 |
-| 5–7, 16–17, 24 | 02 |
-| 8–9, 18–19, 26, 31–32 | 03 |
-| 10–12, 20–22, 25, 27, 30, 33–34 | 04 |
+### C2. Missing constructor
+
+```java
+class Box {
+    Box(int size) { }
+}
+// elsewhere
+Box box = new Box();
+```
+
+### C3. Static from the wrong place
+
+```java
+class Registry {
+    private int entries;
+    static int count() { return entries; }
+}
+```
+
+### C4. Inner class
+
+```java
+class Outer {
+    class Inner { }
+    public static void main(String[] args) {
+        Inner inner = new Inner();
+    }
+}
+```
+
+### C5. Equality
+
+```java
+final class Code {
+    private final String value;
+    Code(String value) { this.value = value; }
+    public boolean equals(Code other) { return value.equals(other.value); }
+}
+```
+
+Name two problems.
+
+### C6. Leaky immutable holder
+
+```java
+final class Snapshot {
+    private final int[] data;
+    Snapshot(int[] data) { this.data = data.clone(); }
+    int[] data() { return data; }
+}
+```
+
+## Part D — Advanced / Expert Problems
+
+1. Predict the output:
+
+```java
+class Trace {
+    static int s = log("S");
+    int i = log("I");
+    Trace() { this(1); log("T0"); }
+    Trace(int n) { log("T1"); }
+    static int log(String text) { System.out.print(text + " "); return 0; }
+    public static void main(String[] args) {
+        log("M");
+        new Trace();
+        new Trace(log("A"));
+    }
+}
+```
+
+2. An immutable `Report` holds a `Person[]`, and `Person` is mutable. The constructor does `this.people = people.clone()`. Is `Report` safe? Fix it if not.
+3. A mutable `Key` class overrides `equals` and `hashCode` using its `id`, and has `setId`. Why is this risky for later use in hash-based collections?
+4. A service stores `static String currentUser` for request handling. Explain the design problem and propose a replacement.
+5. `Node` has a field `Node next` and `toString` returns `"Node(" + next + ")"`. Two nodes refer to each other. What happens and how do you fix it?
+
+## Scoring Guide
+
+| Part | Weight |
+|------|--------|
+| Conceptual | 30% |
+| Coding | 35% |
+| Debugging | 20% |
+| Advanced | 15% |
+
+## Related Materials
+
+- [Module 06 index](../../06-classes-and-objects/README.md)
+- [examples/06-classes/](../../examples/06-classes/)
+- [01-class-declarations-and-members.md](../../06-classes-and-objects/01-class-declarations-and-members.md)
+- [12-copying-and-defensive-copies.md](../../06-classes-and-objects/12-copying-and-defensive-copies.md)

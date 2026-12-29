@@ -195,7 +195,7 @@ These look similar but signal different stages of failure.
 - Include the same fields in both methods.
 - Do not mutate fields that participate in equality while the instance is a map key.
 
-**Depth:** [06-classes-and-objects](../06-classes-and-objects/README.md) (equality chapters), [15-enums-records-and-sealed-types/02-records.md](../15-enums-records-and-sealed-types/02-records.md)
+**Depth:** [Module 06 Ch.10](../06-classes-and-objects/10-object-identity-equals-and-hashcode.md) (equality), [15-enums-records-and-sealed-types/02-records.md](../15-enums-records-and-sealed-types/02-records.md)
 
 ---
 

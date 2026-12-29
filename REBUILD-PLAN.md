@@ -53,8 +53,10 @@ When the user says `continue` or opens a new chat:
 - Module 01 rewritten chapters 01–09 are Completed (user exception: finish the basic module without stopping).
 - Module 02 chapters 01–14 and the Module 02 assessment are Completed.
 - Module 03 chapters 01–10 and the Module 03 assessment are Completed. Pre-rebuild Module 03 chapter files were removed when rewriting began.
-- Module 04 chapters 01–03 are Completed. Pre-rebuild Module 04 chapter files were removed when rewriting began.
-- Next file: `04-methods-and-functions/04-varargs.md`.
+- Module 04 chapters 01–10 and the Module 04 assessment are Completed. Pre-rebuild Module 04 chapter files were removed when rewriting began.
+- Module 05 chapters 01–09 and the Module 05 assessment are Completed. Pre-rebuild Module 05 chapter files were removed when rewriting began.
+- Module 06 chapters 01–12 and the Module 06 assessment are Completed. Pre-rebuild Module 06 chapter files were removed when rewriting began.
+- Next file: `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`.
 - Module 00 remains planned and `Not started`; rewrite it later unless the user asks sooner.
 - Pipeline per chapter: self-scope → draft → one Verified example on JDK 21 → one documentation-reviewer pass → patch blockers → `Completed` → update `PROGRESS.md`.
 - From Module 02 onward: one chapter at a time. No empty stubs.

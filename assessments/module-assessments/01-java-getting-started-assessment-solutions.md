@@ -1,56 +1,105 @@
-# Solutions: Module 01 — Introduction to Java Assessment
+# Solutions: Module 01 — Introduction to Java
 
-## Part A
+> **Assessment:** [01-java-getting-started-assessment.md](01-java-getting-started-assessment.md)  
+> Attempt the assessment before reading these solutions.
 
-1. **JVM** executes bytecode. **JDK** includes compiler/tools + runtime for development. **JRE** historically meant runtime-focused packaging; install a JDK for this handbook.
-2. `JAVA_HOME` = JDK root (contains `bin`). `PATH` should include `JAVA_HOME/bin` (or equivalent).
-3. Examples: `javac` compile; `java` run; `javap` disassemble; `jshell` REPL; `jar` archives; `jcmd` diagnostics.
-4. CI/servers/scripts use CLI; CLI teaches classpath/compile mechanics IDEs hide.
-5. `public` accessible; `static` no instance needed; `void` no return value; `main` name; `String[] args` CLI tokens.
-6. Usage/errors on stderr; nonzero exit tells scripts/orchestrators the process failed.
-7. Package = namespace; directories mirror package segments.
-8. `import` shortens names at compile time; it does not by itself put classes on the classpath.
+## Part A — Conceptual Questions
 
-## Part B
+1. The language (syntax and meaning) and the platform (runtime, libraries, and tools).
+2. Any two of: compatible JVM for the class-file version; Java SE APIs available on that runtime; no accidental dependence on native or OS-specific behavior.
+3. Java 21 is the stable LTS teaching baseline. Newer releases exist; they are version notes, not silent defaults.
+4. Examples: Go — expecting a native binary from `javac`; C# — assuming JVM and CLR details match because the syntax looks similar; Python — expecting to run `.java` like a script.
+5. JVM executes class-file bytecode. JRE is runtime + libraries to run programs. JDK is development tools, including `javac`, plus a runtime.
+6. `JAVA_HOME` is the JDK root. `PATH` needs the JDK `bin` directory.
+7. `javac` compiles source to class files. `java` launches a JVM and runs a class.
+8. `public` — launcher can call it; `static` — no object construction required; `void` — no return value to the launcher; `main` — entry-point name; `String[] args` — command-line strings.
+9. `import` shortens a name from another package. It does not copy code or download a library.
+10. Read file, line, message, source line, and caret. Fix the first error and recompile.
 
-9. The first matching executable on `PATH`. Check with `where java` (Windows) / `which -a java` (Unix).
-10. Typically 2 args: `a` and `b c` when quotes group—shell-dependent; verify on your shell.
-11. Wrong classpath/working directory—need `java -cp out app.App` (or run from `out` correctly).
+## Part B — Coding Challenges
 
-## Part C
-
-12. Wrong directory; wrong class name/package; missing `-cp`; stale/wrong `.class`; casing issues.
-13. Exited 0 after printing help—should `System.exit` nonzero and prefer `System.err`.
-
-## Part D
-
-14. Example shape (with parsing):
+### B1
 
 ```java
-public class SumTwo {
+public class HelloMain {
     public static void main(String[] args) {
-        if (args.length != 2) {
-            System.err.println("Usage: java SumTwo <a> <b>");
-            System.exit(1);
-            return;
-        }
-        int a = Integer.parseInt(args[0]);
-        int b = Integer.parseInt(args[1]);
-        System.out.println(a + b);
+        System.out.println("Hello, Java!");
     }
 }
 ```
 
-(If you only concatenate strings, say so—parsing is Module 02 territory but acceptable here.)
-
-15. Example commands:
-
 ```bash
-javac -d out lab/Main.java lab/util/Hi.java
-java -cp out lab.Main
+javac HelloMain.java
+java HelloMain
 ```
 
-## Part E
+The public class name matches the file name. `java` uses the class name, not `HelloMain.java`.
 
-16. Good: tiny experiments. Wrong: shipping apps, multi-file design, tests as substitute.
-17. Class shadowing / malicious classes loaded instead of trusted ones.
+### B2
+
+```java
+public class ArgsShow {
+    public static void main(String[] args) {
+        System.out.println("argCount=" + args.length);
+        if (args.length > 0) {
+            System.out.println("firstArg=" + args[0]);
+        }
+    }
+}
+```
+
+The `if` prevents reading `args[0]` when the array is empty.
+
+### B3
+
+`lib/Banner.java`:
+
+```java
+package lib;
+
+public class Banner {
+    public static String text() {
+        return "ready";
+    }
+}
+```
+
+`cli/Main.java`:
+
+```java
+package cli;
+
+import lib.Banner;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(Banner.text());
+    }
+}
+```
+
+```bash
+javac -d out lib/Banner.java cli/Main.java
+java -cp out cli.Main
+```
+
+Expected output: `ready`. The launch name is the fully qualified class name.
+
+## Part C — Debugging Exercises
+
+### C1
+
+`javac` reports `';' expected` with a caret near the missing semicolon. Exact spacing can vary; the message and line number are the check.
+
+### C2
+
+The class files are under `out`. Without `-cp out`, the JVM searches the default classpath and cannot find `cli.Main`. Typical message: `Could not find or load main class cli.Main`.
+
+## Part D — Advanced / Expert Problems
+
+1. You can run already compiled compatible class files if `java` is a 21 runtime. You cannot compile new `.java` files without `javac`. Install or select a full JDK 21.
+2. `freeMemory()` is a snapshot that changes as the program runs. GC reclaims unreachable objects; a single byte count does not teach that mechanism.
+
+## Scoring notes
+
+Award reasoning, not only matching output. A correct classpath explanation is worth more than a memorized error string.

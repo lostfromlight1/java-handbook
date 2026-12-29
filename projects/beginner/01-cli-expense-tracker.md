@@ -56,7 +56,7 @@ No frameworks; single module under `src/` or handbook `examples/`-style layout.
 
 - Store cents: `long cents = Math.round(Double.parseDouble(dollars) * 100);` — validate range.
 - `DateTimeFormatter.ISO_LOCAL_DATE` for parsing dates.
-- Start from [args-echo](../../examples/beginner/args-echo/) for CLI patterns.
+- Command-line arguments are introduced in [Module 01](../../01-java-getting-started/07-first-program-and-main.md).
 
 ## Verification steps
 

@@ -1,17 +1,28 @@
 # Module 17 — Stream API
 
-**Status:** Completed — template pilot retrofit 2026-11-10 (Temurin JDK 21.0.12.1).  
-**Standards:** Master chapter template + Mandatory Depth Review (Levels 1–4); example verification labels.
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Profile | Status |
-|---|---------|---------|--------|
-| 01 | [Stream Fundamentals](01-stream-fundamentals.md) | Technical (Level 3) | Completed |
-| 02 | [Intermediate and Terminal Operations](02-intermediate-and-terminal-operations.md) | Technical (Level 3) | Completed |
-| 03 | [Collectors and Grouping](03-collectors-and-grouping.md) | Technical (Level 3) | Completed |
-| 04 | [Parallel Streams and Pitfalls](04-parallel-streams-and-pitfalls.md) | Deep-dive (Levels 3–4) | Completed |
+**Prerequisites:** M12, M16.  
+**Planned chapters:** 8  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** Module 16 (lambdas), Module 12 collections.
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Examples:** `examples/core-java/stream-fundamentals-demo`, `stream-operations-demo`, `collectors-grouping-demo`, `parallel-streams-demo` (all **Verified** on Temurin 21.0.12.1).
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-stream-model.md` | Stream Model | Technical | Levels 2–3 | Pipeline; lazy; not a collection | Parallel (ch 08) | Not started |
+| 02 | `02-creating-streams.md` | Creating Streams | Technical | Levels 2–3 | From collections, arrays, `of`, generate | I/O streams (M21) | Not started |
+| 03 | `03-intermediate-operations.md` | Intermediate Operations | Technical | Levels 2–3 | `map`/`filter`/`sorted`/`distinct`/`limit` | — | Not started |
+| 04 | `04-terminal-operations.md` | Terminal Operations | Technical | Levels 2–3 | `collect`/`reduce`/`forEach`/`find`/`match` | — | Not started |
+| 05 | `05-collectors.md` | Collectors | Technical | Levels 2–3 | `toList`/`toMap`; collector contract intro | — | Not started |
+| 06 | `06-grouping-and-partitioning.md` | Grouping and Partitioning | Technical | Levels 2–3 | `groupingBy`/`partitioningBy`/`mapping` | SQL GROUP BY (M34) | Not started |
+| 07 | `07-primitive-streams.md` | Primitive Streams | Technical | Levels 2–3 | `IntStream` etc.; boxing cost | JMH (M28) | Not started |
+| 08 | `08-parallel-streams-and-pitfalls.md` | Parallel Streams and Pitfalls | Deep-dive | Levels 3–4 | When parallel hurts; shared mutation; ordering | Full concurrency (M24) | Not started |
 
-**Assessment:** [17-stream-api-assessment.md](../assessments/module-assessments/17-stream-api-assessment.md) (solutions separate).
+**Assessment:** write after all planned chapters in this module are `Completed`: [17-stream-api-assessment.md](../assessments/module-assessments/17-stream-api-assessment.md)
+
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
+
+**Next module in study order:** [18-optional-and-null-handling](../18-optional-and-null-handling/README.md)

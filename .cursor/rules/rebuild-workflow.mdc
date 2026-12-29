@@ -1,0 +1,15 @@
+---
+description: Active rebuild — read REBUILD-PLAN.md and do not continue the old shallow curriculum
+alwaysApply: true
+---
+
+# Rebuild workflow
+
+- This repository is being rebuilt to the same chapter depth and module density as the Go handbook.
+- Before any curriculum, chapter, roadmap, or progress write: read `REBUILD-PLAN.md` and follow its current phase.
+- Do **not** treat historical `Completed` rows in `PROGRESS.md` as finished under the new standards.
+- Do **not** start rewriting chapters until the current phase in `REBUILD-PLAN.md` says chapter writing has started.
+- Current phase is recorded in `REBUILD-PLAN.md`. If the user says `continue`, resume that phase—do not restart planning from scratch and do not ask them to restate the rebuild goal.
+- Write one chapter at a time. No empty chapter stubs.
+- Delete pre-rebuild chapter files as rewritten replacements land. When rewriting a module begins, remove that module’s old chapter files and retarget live links.
+- Target Java **21**. Record real `java -version` / `javac -version` with Verified examples.

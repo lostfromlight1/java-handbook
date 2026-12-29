@@ -1,24 +1,29 @@
 # Module 09 — Encapsulation and Design
 
-**Status:** Completed (2026-11-11)  
-**Standards alignment:** 2026-11-11 pass — Technical profile **L2–3**, §5 Mechanism and Execution Flow, master checklist + verification labels, demos re-verified on **Temurin JDK 21.0.12.1**.
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Status |
-|---|---------|--------|
-| 01 | [Access Control and API Boundaries](01-access-control-and-api-boundaries.md) | Completed |
-| 02 | [Coupling and Cohesion](02-coupling-and-cohesion.md) | Completed |
-| 03 | [Composition versus Inheritance](03-composition-versus-inheritance.md) | Completed |
+**Prerequisites:** M05–M08.  
+**Job of this module:** Design rules. Not a second SOLID textbook (that is M42).  
+**Planned chapters:** 8  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** Module 05 (encapsulation), Module 07–08 (inheritance, interfaces, DIP).
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Examples (Temurin JDK 21.0.12.1):**
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-access-modifiers.md` | Access Modifiers | Technical | Levels 2–3 | `private`/`package`/`protected`/`public` | JPMS (M29) | Not started |
+| 02 | `02-packages-and-visibility.md` | Packages and Visibility | Technical | Levels 2–3 | Package as boundary; package-private design | Modules (M29) | Not started |
+| 03 | `03-invariants-and-encapsulation.md` | Invariants and Encapsulation | Technical | Levels 2–3 | Protect invariants in constructors/methods | Exceptions (M14) | Not started |
+| 04 | `04-immutability-and-api-boundaries.md` | Immutability and Api Boundaries | Technical | Levels 2–3 | Don’t leak mutable state | Records (M15) | Not started |
+| 05 | `05-coupling-and-cohesion.md` | Coupling and Cohesion | Technical | Levels 2–3 | Coupling/cohesion with Java examples | Architecture (M40) | Not started |
+| 06 | `06-composition-versus-inheritance.md` | Composition versus Inheritance | Technical | Levels 2–3 | Prefer composition; when inheritance is honest | Patterns (M41) | Not started |
+| 07 | `07-information-hiding-and-law-of-demeter.md` | Information Hiding and Law of Demeter | Technical | Levels 2–3 | Don’t train-wreck; hide collaborators | — | Not started |
+| 08 | `08-package-design.md` | Package Design | Technical | Levels 2–3 | Package by feature; cyclic deps | Modular monolith (M40) | Not started |
 
-| Demo | Chapter |
-|------|---------|
-| [access-control-demo](../examples/core-java/access-control-demo/) | 01 |
-| [coupling-cohesion-demo](../examples/core-java/coupling-cohesion-demo/) | 02 |
-| [composition-vs-inheritance-demo](../examples/core-java/composition-vs-inheritance-demo/) | 03 |
+**Assessment:** write after all planned chapters in this module are `Completed`: [09-encapsulation-and-design-assessment.md](../assessments/module-assessments/09-encapsulation-and-design-assessment.md)
 
-**Assessment:** [09-encapsulation-and-design-assessment.md](../assessments/module-assessments/09-encapsulation-and-design-assessment.md)
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
 
-**Next recommended module:** [10-java-type-system](../10-java-type-system/README.md)
+**Next module in study order:** [10-java-type-system](../10-java-type-system/README.md)

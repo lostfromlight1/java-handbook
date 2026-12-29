@@ -29,7 +29,7 @@ After completing this chapter, you should be able to:
 - **Deepen** sealed-type design from [Module 07 Ch.04](../07-inheritance-and-polymorphism/04-sealed-classes.md) with **algebraic data types** and production patterns.
 - Combine **`sealed`**, **`record`**, and **`switch` type patterns** for exhaustive, refactor-safe dispatch.
 - Apply **record patterns** and **nested patterns** in `switch` and `instanceof` (Java 21).
-- Connect to [Module 03 Ch.04](../03-control-flow/04-branching-and-pattern-matching.md) pattern control flow.
+- Connect to Module 03 Ch.10 pattern matching in `switch` ([control-flow index](../03-control-flow/README.md)).
 - Choose **enum**, **sealed + records**, or **open inheritance** for a closed domain.
 - Use **`when` guards** where patterns need extra conditions (M03 refresher).
 
@@ -379,7 +379,7 @@ Sealed type · permits · exhaustiveness · type pattern · record pattern · AD
 - [JEP 409: Sealed Classes](https://openjdk.org/jeps/409)
 - [JEP 441: Pattern Matching for switch](https://openjdk.org/jeps/441)
 - [Module 07 Ch.04 — sealed classes](../07-inheritance-and-polymorphism/04-sealed-classes.md)
-- [Module 03 Ch.04 — patterns](../03-control-flow/04-branching-and-pattern-matching.md)
+- [Module 03 control-flow index](../03-control-flow/README.md)
 
 ## 26. Next Steps
 

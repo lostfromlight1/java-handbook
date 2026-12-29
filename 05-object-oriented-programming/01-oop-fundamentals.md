@@ -379,7 +379,7 @@ bob == alice: false
 
 **Language (JLS):** Class instance creation evaluates arguments, allocates storage, initializes the new instance (constructor chain and field initializers—details in Module 06), then the reference is assigned (JLS §15.13, §12.5).
 
-**JVM (JVMS §2):** Objects live in the **heap**. References in local variables or fields are copied **by value** when passed to methods (Module 04 Ch.03): the method receives a copy of the reference, but that copy still points at the same object—so instance methods can mutate object state.
+**JVM (JVMS §2):** Objects live in the **heap**. References in local variables or fields are copied **by value** when passed to methods ([Module 04 Ch.06](../04-methods-and-functions/README.md)): the method receives a copy of the reference, but that copy still points at the same object—so instance methods can mutate object state.
 
 **HotSpot (implementation note):** Object allocation is fast-path optimized (often **TLAB**—thread-local allocation buffers). This is not a language guarantee; it explains why creating many small short-lived objects is often acceptable until profiling says otherwise.
 

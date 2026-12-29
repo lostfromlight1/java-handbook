@@ -36,7 +36,7 @@ Names are references to objects; type checks largely happen when code runs (or w
 
 ### Transfer tips
 
-- Java’s `var` is **local type inference**, not dynamic typing ([Module 02](../02-java-fundamentals/04-type-conversion-and-inference.md)).
+- Java’s `var` is **local type inference**, not dynamic typing ([Module 02](../02-java-fundamentals/README.md); rewritten `var` chapter planned).
 - Reflection and `Object` erode static guarantees—use them deliberately ([Module 50](../50-advanced-java/01-reflection-proxies-and-annotations.md)).
 - Do not expect Python’s “add a field at runtime” flexibility on ordinary Java classes; design with interfaces, records, and sealed types instead.
 

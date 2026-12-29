@@ -1,18 +1,18 @@
 ---
-description: Java 21 technical accuracy for handbook prose and examples
-globs:
-  - "**/*.md"
-  - "**/*.java"
+description: Idiomatic Java 21 standards for handbook example code
+globs: "**/*.java"
 alwaysApply: false
 ---
 
 # Java technical standards
 
-- Primary language level: **Java 21 LTS**. Prefer stable, production-ready APIs.
-- Use idiomatic Java: clear names, explicit imports, consistent formatting.
-- Avoid outdated APIs unless teaching legacy Java; label legacy material clearly.
-- Never invent API behavior, compiler messages, or JVM guarantees.
-- For post-21 features, state version introduced and status (final / preview / incubator / deprecated / removed).
-- Distinguish JLS, Java SE API, JVMS, HotSpot, and framework behavior.
-- When documenting results, record the real JDK version used; do not silently mix unverified outputs across distributions.
-- Correct inaccurate explanations when evidence supports the correction; prefer official docs over folklore.
+- Target Java 21 LTS. Do not invent language, API, or JVM semantics.
+- Keep examples idiomatic: clear names, explicit imports, small focused types.
+- Prefer the JDK standard library unless a later project explicitly justifies a dependency.
+- Place runnable examples under `examples/<module>/...` and keep them self-contained when practical.
+- **Teaching comments required** on new or rewritten `examples/**/*.java`: explain type purpose, imports, important calls, and demo-vs-production shortcuts. Follow `.cursor/rules/example-teaching-comments.mdc`.
+- Compile and run examples before documenting output. Record `java -version` / `javac -version`.
+- Label examples **Verified** / **Compile-verified** / **Illustrative** per `DOCUMENTATION-STANDARDS.md`; never invent Verified output.
+- Distinguish JLS / JVMS guarantees from HotSpot and framework details.
+- Label preview, incubator, deprecated, and removed APIs. Prefer stable APIs in teaching examples.
+- Never commit secrets, tokens, production credentials, or `.class` files.

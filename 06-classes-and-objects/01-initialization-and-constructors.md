@@ -37,7 +37,7 @@ After completing this chapter, you should be able to:
 
 - **Module 05 Ch.01** — classes, objects, `new`, fields, instance methods, basic constructor syntax.
 - **Module 05 Ch.02** — `private` fields, invariants, `IllegalArgumentException`.
-- **Module 04 Ch.02** — method **overloading** (same name, different parameter lists).
+- [Module 04 Ch.03](../04-methods-and-functions/03-overloading.md) — method **overloading** (same name, different parameter lists).
 - **Module 04 Ch.04** — **`static`** members vs instance members (static fields belong to the class, not to each object).
 
 Brief refresher: when you write `new User("ada")`, the JVM allocates storage for a new `User` object, then runs the matching **constructor** before your code can use the reference. If no constructor is written and none is inherited in a way that blocks it, the compiler may supply a **default no-argument constructor**—but only while you have not declared any other constructors.

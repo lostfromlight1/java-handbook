@@ -1,16 +1,28 @@
 # Module 21 — File I/O and Serialization
 
-**Status:** Completed — master-template align 2026-11-11 (Temurin JDK 21.0.12.1).  
-**Standards:** Technical I/O chapters + Deep-dive serialization; Verified demos.
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Profile | Status |
-|---|---------|---------|--------|
-| 01 | [Files and Streams](01-files-and-streams.md) | Technical (Level 3) | Completed |
-| 02 | [NIO.2](02-nio2.md) | Technical (Level 3) | Completed |
-| 03 | [Serialization and Data Formats](03-serialization-and-data-formats.md) | Deep-dive (Levels 3–4) | Completed |
+**Prerequisites:** M14, M20.  
+**Planned chapters:** 8  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** Module 14 (try-with-resources), Module 20 Ch.02 (I/O survey).
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Examples:** `files-streams-demo`, `nio2-demo`, `serialization-formats-demo` (**Verified** on Temurin 21.0.12.1).
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-io-streams-model.md` | Io Streams Model | Technical | Levels 2–3 | Byte vs character streams; decorator idea | — | Not started |
+| 02 | `02-byte-and-character-streams.md` | Byte and Character Streams | Technical | Levels 2–3 | `InputStream`/`Reader`; encoding | Charsets (M11) | Not started |
+| 03 | `03-path-and-files.md` | Path and Files | Technical | Levels 2–3 | `Path`/`Files` read/write | — | Not started |
+| 04 | `04-directories-and-walking.md` | Directories and Walking | Technical | Levels 2–3 | List, walk, copy, delete | — | Not started |
+| 05 | `05-buffering-and-resource-closing.md` | Buffering and Resource Closing | Technical | Levels 2–3 | Buffered I/O; try-with-resources | — | Not started |
+| 06 | `06-nio-channels-and-buffers.md` | NIO channels and buffers | Technical | Levels 2–3 | Channels/buffers overview | Networking (M32) | Not started |
+| 07 | `07-java-serialization.md` | Java Serialization | Deep-dive | Levels 3–4 | `Serializable`; why it is dangerous | Security (M43) | Not started |
+| 08 | `08-data-formats-and-io-security.md` | Data Formats and Io Security | Technical | Levels 2–3 | CSV/JSON as formats; path traversal | REST JSON (M38) | Not started |
 
-**Assessment:** [21-file-io-serialization-assessment.md](../assessments/module-assessments/21-file-io-serialization-assessment.md) (solutions separate).
+**Assessment:** write after all planned chapters in this module are `Completed`: [21-file-io-and-serialization-assessment.md](../assessments/module-assessments/21-file-io-and-serialization-assessment.md)
+
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
+
+**Next module in study order:** [22-date-time-and-internationalization](../22-date-time-and-internationalization/README.md)

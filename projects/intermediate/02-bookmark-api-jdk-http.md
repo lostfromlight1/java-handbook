@@ -17,7 +17,7 @@ Expose bookmarks over HTTP using `com.sun.net.httpserver.HttpServer` — no Spri
 
 ## Architecture
 
-Mirror [rest-httpserver-demo](../../examples/backend/rest-httpserver-demo/): one class registers contexts; DTO record for `Bookmark`.
+One class registers the HTTP contexts. Use a record for the `Bookmark` data.
 
 ## API design
 

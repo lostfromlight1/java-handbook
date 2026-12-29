@@ -407,7 +407,7 @@ Enum · enum constant · ordinal · `valueOf` · `EnumSet` · exhaustiveness
 
 - [JLS 8.9 — Enum Types](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.9)
 - [Java Tutorial — Enum Types](https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html)
-- [Module 03 — switch](../03-control-flow/02-switch-statements.md)
+- [Module 03 control-flow index](../03-control-flow/README.md)
 
 ## 26. Next Steps
 

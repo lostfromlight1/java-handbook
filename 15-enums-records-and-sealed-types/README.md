@@ -1,19 +1,28 @@
 # Module 15 — Enums, Records, and Sealed Types
 
-**Status:** Completed — standards alignment 2026-11-11 (Technical **L2–3**, §5 Mechanism, master checklist; Temurin JDK 21.0.12.1)
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Status |
-|---|---------|--------|
-| 01 | [Enums](01-enums.md) | Completed |
-| 02 | [Records](02-records.md) | Completed |
-| 03 | [Sealed Types and Patterns](03-sealed-types-and-patterns.md) | Completed |
+**Prerequisites:** M03, M06–M07, M10, M14.  
+**Planned chapters:** 8  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** Module 05–07 (OOP, inheritance), Module 03 Ch.04 (patterns), Module 06 Ch.03–04 (immutability, equality), Module 10 Ch.02 (instanceof patterns), Module 14 (validation exceptions).
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Deepens:** [Module 07 Ch.04](../07-inheritance-and-polymorphism/04-sealed-classes.md) sealing; [Module 03 Ch.04](../03-control-flow/04-branching-and-pattern-matching.md) pattern control flow.
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-enum-basics.md` | Enum Basics | Technical | Levels 2–3 | Enum constants; `switch`; `values` | — | Not started |
+| 02 | `02-enum-fields-methods-and-design.md` | Enum Fields Methods and Design | Technical | Levels 2–3 | Fields, methods, constant-specific bodies | — | Not started |
+| 03 | `03-records.md` | Records | Technical | Levels 2–3 | Record components; accessors; equality | — | Not started |
+| 04 | `04-record-constructors-and-design.md` | Record Constructors and Design | Technical | Levels 2–3 | Compact constructors; when not to use records | JPA entities (M35) | Not started |
+| 05 | `05-sealed-classes.md` | Sealed Classes | Technical | Levels 2–3 | Deepen M07 intro; permitted subclasses | — | Not started |
+| 06 | `06-sealed-interfaces.md` | Sealed Interfaces | Technical | Levels 2–3 | Sealed interfaces + records | — | Not started |
+| 07 | `07-pattern-matching-for-switch.md` | Pattern Matching for Switch | Technical | Levels 2–3 | Record/type patterns; guards; exhaustiveness | Future pattern features (M19) | Not started |
+| 08 | `08-algebraic-data-modeling.md` | Algebraic Data Modeling | Technical | Levels 2–3 | Enums/records/sealed as domain model | DDD (M40) | Not started |
 
-**Examples:** `examples/core-java/{enums-demo,records-demo,sealed-patterns-demo}/`
+**Assessment:** write after all planned chapters in this module are `Completed`: [15-enums-records-and-sealed-types-assessment.md](../assessments/module-assessments/15-enums-records-and-sealed-types-assessment.md)
 
-**Assessment:** [15-enums-records-sealed-assessment.md](../assessments/module-assessments/15-enums-records-sealed-assessment.md) · [solutions](../assessments/module-assessments/15-enums-records-sealed-assessment-solutions.md)
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
 
-**Next module:** [16 — Lambdas and Functional Programming](../16-lambdas-and-functional-programming/README.md)
+**Next module in study order:** [16-lambdas-and-functional-programming](../16-lambdas-and-functional-programming/README.md)

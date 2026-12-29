@@ -1,19 +1,23 @@
 ---
-description: Incremental handbook workflow — one real chapter at a time; never fake COMPLETE
+description: Incremental handbook workflow — one real chapter at a time; never fake Completed
 alwaysApply: true
 ---
 
 # Documentation workflow
 
-- Inspect existing files before writing. Do not overwrite correct completed work without cause.
+- Read `REBUILD-PLAN.md` before writing curriculum. This is a rebuild: old `Completed` statuses are historical, not the new depth bar.
+- Inspect existing files before writing. Do not overwrite correct completed work without cause. During the rebuild, prefer rewrite-to-standard over shallow deepen-in-place of thin chapters.
 - Write one chapter at a time at full textbook depth. Prefer one finished chapter over many shallow drafts.
 - Never create empty chapter placeholders or empty module assessments marked complete.
 - Status values: `Not started`, `In progress`, `Drafted`, `Needs review`, `Needs revision`, `Completed`.
-- Mark `Completed` only after the depth gate, **Mandatory Depth Review (Levels 1–4)**, chapter profile fit, and review checklist in `DOCUMENTATION-STANDARDS.md` pass.
-- Follow `.cursor/skills/java-documentation/SKILL.md` and `templates/chapter-template.md` (conditional sections; verification labels).
+- Mark `Completed` only after the depth gate, **Mandatory Depth Review (Levels 1–4)**, chapter profile fit, valid markdown presentation, and review checklist in `DOCUMENTATION-STANDARDS.md` pass.
+- Follow `.cursor/skills/java-documentation/SKILL.md` and `templates/chapter-template.md` (conditional sections; verification labels; ATX headings; fenced code; GFM tables; valid mermaid).
+- **Default speed pipeline:** self-scope → draft → one Verified example → one blocker-focused review → patch in place. Do not launch curriculum/internals/backend agents on every chapter; see the skill’s “When to launch subagents” table. Full multi-agent fan-out is for Deep-dive / JVM–JMM modules / explicit max-care requests.
 - Attribute a subagent review only if that agent was actually invoked or its review was genuinely performed.
 - After a full module's chapters are `Completed`, create its assessment under `assessments/module-assessments/` with solutions in a separate file.
 - Update `PROGRESS.md` only to match reality; never mark complete merely because content was edited or skimmed.
-- Target Java **21**. Verify version-sensitive claims against official docs. Record real `javac`/`java` results. Never invent Verified output.
-- When improving existing chapters: preserve useful explanations; expand shallow definitions; fix deferred-without-explanation gaps; do not regenerate whole chapters without cause.
-- Prefer understanding and technical depth over finishing chapters quickly. Do not begin handbook-wide retrofits without an explicit scoped pass.
+- Target Java **21 LTS**. Verify version-sensitive claims against official docs. Record real `javac` / `java` results. Never invent Verified output. Re-run examples only when the program or claimed output changes.
+- When improving existing chapters after the rebuild starts: preserve useful explanations; expand shallow definitions; fix deferred-without-explanation gaps and broken markdown; prefer format-and-deepen over regenerating whole chapters without cause.
+- Prefer understanding and technical depth over finishing chapters quickly—but do not spend cycles on nit-only review loops. Do not begin handbook-wide retrofits of the old curriculum without an explicit scoped pass in `REBUILD-PLAN.md`.
+- Conceptual orientation exemplars: until rewritten Module 00–01 chapters exist, match the presentation spirit of the Go handbook Module 00 chapters—do not treat current thin Java chapters as the depth bar.
+- New or rewritten `examples/**/*.java` must include detailed teaching comments per `.cursor/rules/example-teaching-comments.mdc`. Retrofit existing examples only when explicitly requested or when that example is rewritten for a new chapter.

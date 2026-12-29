@@ -4,12 +4,14 @@ These standards govern every chapter, appendix section, assessment, and example 
 
 **Target Java version:** 21 LTS (examples validated on the JDK recorded in `PROGRESS.md`)
 
+**Rebuild note:** Chapters written before `REBUILD-PLAN.md` are not exemplars. Match this document, not the old thin chapters. Until rewritten Module 00–01 chapters exist, use these presentation rules rather than copying old files.
+
 ## Audiences
 
 - **Track A:** Absolute beginners—define every term before using it; no unexplained jargon.
-- **Track B:** Experienced developers—every major chapter includes a **Revision and Mastery** section.
+- **Track B:** Experienced developers—every major / Technical / Deep-dive chapter includes a **Revision and Mastery** section.
 
-Serve both audiences in the same document. Beginner explanations must remain accessible. Advanced sections must remain technically meaningful. Do not assume that professional experience implies mastery of equality/hashing, generics erasure, collections internals, memory management, the JMM, class loading, GC, JIT, or concurrency.
+Serve both in the same document. Beginner explanations must remain accessible. Advanced sections must remain technically meaningful.
 
 ## Core teaching principles
 
@@ -25,11 +27,11 @@ Forbidden as a replacement for explanation:
 - “This is beyond the scope of this chapter.”
 - “See the next chapter for an explanation.”
 
-Allowed: a short current explanation, then a link for deeper study.
+Allowed: a short current explanation, then a link for deeper study. Orientation chapters may include an honest **Topics deferred** / **Recommended study order** list after the local explanation is complete—never instead of it.
 
 ### Standalone readability
 
-Every completed chapter should work as a useful learning and revision resource on its own. A reader should not need to constantly open other chapters just to understand the current one.
+Every completed chapter should work as a useful learning and revision resource on its own.
 
 When depending on another concept:
 
@@ -42,7 +44,7 @@ Cross-links **supplement** explanations; they never replace them.
 
 ### Progressive depth across the curriculum
 
-Important concepts appear more than once. Do not copy-paste the same paragraph into every chapter. Deepen intentionally:
+Important concepts appear more than once. Do not copy-paste the same paragraph. Deepen intentionally:
 
 | Stage | What to teach |
 |-------|----------------|
@@ -51,21 +53,17 @@ Important concepts appear more than once. Do not copy-paste the same paragraph i
 | Advanced | Internals, design, performance, edge cases, trade-offs |
 | Specialized deep dive | JVM mechanisms, implementation details, advanced engineering |
 
-Example path: JVM appears in Module 00 (purpose), Module 01 (tooling), Module 26 (internals), then again with GC and performance.
-
 ### Detailed definitions for major concepts
 
-Do not stop at dictionary-style one-liners for important ideas. For each major concept, cover when applicable:
+Do not stop at dictionary-style one-liners. For each major concept, cover when applicable: what it is, why it exists, how it works, how it is used in Java, when developers use it, internal behavior when relevant, limitations and trade-offs.
 
-- What it is and what it means
-- Why it exists and what problem it solves
-- What it does and how it works
-- How it is used in Java
-- When and why developers use it
-- Internal behavior when relevant (labeled carefully)
-- Limitations and trade-offs
+### Claim qualification
 
-Example: do not define an interface only as “a contract.” Explain what a contract means in programming, why interfaces exist, how classes implement them, how they differ from abstract classes, and where they help in real systems.
+Prefer precise, qualified language. Distinguish educational examples from production designs. Do not claim “always” or “never” for JVM, GC, or framework behavior without a labeled caveat.
+
+### Mental models and takeaways
+
+When a concept is easy to misread, state the useful mental model. Prefer false-friend tables over vague warnings.
 
 ## Depth gate (non-negotiable)
 
@@ -74,139 +72,102 @@ A major concept is **incomplete** if it only has a short definition and one code
 For every major concept, include when applicable:
 
 1. Detailed conceptual explanation
-2. Multiple progressively complex code examples (minimal → realistic → advanced)
+2. Multiple progressively complex code examples
 3. Real-world use cases
 4. Edge cases and limitations
 5. Incorrect implementations and why they fail
-6. Internal / runtime behavior when relevant (labeled carefully)
+6. Internal / runtime behavior when relevant (labeled)
 7. Practical and advanced applications
 8. Clear design trade-offs
 
-Chapters that fail this gate stay `Needs revision`, never `Completed`.
-
-Length is not the goal. **Complete explanations** are the goal. Add detail when it improves understanding; do not add filler sections.
+Chapters that fail this gate stay `Needs revision`, never `Completed`. Length is not the goal. Complete explanations are the goal.
 
 ## Mandatory Depth Review (Levels 1–4)
 
-**Do not confuse topic coverage with topic understanding.** Mentioning a concept is not the same as teaching it. A chapter must not be marked `Completed` merely because it has expected headings, short definitions, and a few code samples.
-
-### Quality levels
+**Do not confuse topic coverage with topic understanding.**
 
 | Level | Name | What the reader gains |
 |-------|------|------------------------|
-| **1** | Introduction | Basic definitions and awareness that the topic exists |
+| **1** | Introduction | Basic definitions and awareness |
 | **2** | Understanding | Clear purpose, behavior, and explained examples |
-| **3** | Practical mastery | Real-world usage, common problems, limitations, and trade-offs |
-| **4** | Technical depth | Internal mechanisms, implementation details, performance/security implications, and advanced edge cases where relevant |
+| **3** | Practical mastery | Real-world usage, common problems, limitations, trade-offs |
+| **4** | Technical depth | Internal mechanisms, implementation details, performance/security, advanced edge cases |
 
 ### Required level by topic
 
-- Simple orientation topics may stop at Level 2 if they are genuinely introductory.
+- Simple orientation topics may stop at Level 2 if genuinely introductory.
 - Core language topics (types, OOP, collections, generics, exceptions) normally require **at least Level 3**.
-- JVM, concurrency, memory/GC, class loading, Spring lifecycle, AOP/proxies, transactions, Boot autoconfiguration, and similar mechanism-heavy topics require **Level 3 with Level 4 on the critical mechanisms**.
-- When unsure, aim higher: prefer teaching understanding over finishing quickly.
+- JVM, concurrency, memory/GC, class loading, JMM, Spring lifecycle, AOP/proxies, transactions, and Boot autoconfiguration require **Level 3 with Level 4 on the critical mechanisms**.
+- When unsure, aim higher.
 
 ### Ten-question teaching review
 
-Before marking any chapter `Completed`, answer these for every important concept in the chapter:
+Before `Completed`, answer for every important concept:
 
-1. Is the concept properly defined (not a one-liner dictionary entry)?
-2. Is its purpose and motivation explained?
-3. Does the reader understand **why** it exists?
-4. Is the underlying mechanism explained at the level this topic requires?
-5. Are important terms and related concepts introduced **before** they are used?
-6. Are there enough examples to show how it works (progressive when warranted)?
-7. Are the examples **explained**, not merely presented?
-8. Are practical use cases, limitations, and common mistakes covered?
-9. Can a beginner understand the explanation without relying on a future chapter as a substitute?
-10. Does the chapter provide enough technical depth to be useful to an experienced Java developer (Revision and Mastery / internals where appropriate)?
+1. Is the concept properly defined?
+2. Is its purpose explained?
+3. Does the reader understand why it exists?
+4. Is the mechanism explained at the level this topic requires?
+5. Are terms introduced before they are used?
+6. Are there enough progressive examples?
+7. Are the examples explained?
+8. Are use cases, limitations, and common mistakes covered?
+9. Can a beginner understand this without a future chapter as a substitute?
+10. Is there enough depth for revision?
 
 If important answers are **no**, the chapter stays `Needs revision` or `In progress`.
 
-### How authors and agents achieve the required depth
+### Writing order per major concept
 
-Do not “pad” to hit a line count. For each major concept, write in this order:
+1. Motivation
+2. Definition
+3. Mechanism
+4. Contrast
+5. Progressive examples
+6. Limits and trade-offs
+7. Revision
 
-1. **Motivation** — what breaks or hurts without this idea (concrete scenario).
-2. **Definition** — what it is, in full sentences, with a concrete collaborator/example.
-3. **Mechanism** — how it works step by step (control flow, object graph, runtime, framework pipeline).
-4. **Contrast** — wrong or tightly coupled alternative; what changes when you swap implementations.
-5. **Progressive examples** — minimal → realistic → advanced; explain important lines.
-6. **Limits and trade-offs** — when not to use it; production pitfalls; version/framework caveats labeled.
-7. **Revision** — Track B gaps, interview-style checks, and links that deepen rather than replace.
-
-Anti-patterns that fail this review:
-
-- Tables of terms with one-sentence definitions and no walkthrough
-- Annotation recipes without the Java mechanism underneath (interfaces, reflection, proxies, class loading)
-- “See Module N” used instead of a complete-enough current explanation
-- Diagrams with no prose explaining each stage
-- Marking `Completed` because the template headings exist
-
-### Relationship to the depth gate
-
-The depth gate lists **content ingredients**. This Mandatory Depth Review judges whether those ingredients actually produce **understanding** at the required Level. Both must pass.
+Anti-patterns: term tables with no walkthrough; annotation recipes without the Java mechanism; “See Module N” as a substitute; diagrams with no prose; `Completed` because headings exist.
 
 ## Chapter profiles
 
-All profiles share the same teaching philosophy. They differ in **expected depth and weight**, not in whether understanding is required.
-
 | Profile | Suitable topics | Expected depth |
 |---------|-----------------|----------------|
-| **Conceptual** | Variables, operators, basic syntax, simple enums, orientation | Levels **1–2** (Level 2 preferred when the topic still needs clear purpose + examples) |
-| **Technical** | Collections, generics, streams, I/O, JDBC usage, most API modules | Levels **2–3** (normally **≥ Level 3** for core library topics) |
-| **Deep-dive** | JVM, concurrency, class loading, GC, Spring lifecycle/AOP/transactions, Boot autoconfig | Levels **3–4** with Level 4 on critical mechanisms |
+| **Conceptual** | Orientation, history, basic syntax, tooling tours | Levels **1–2** |
+| **Technical** | Types, OOP, collections, generics, I/O, JDBC usage, stdlib APIs | Levels **2–3** (normally **≥ 3** for core topics) |
+| **Deep-dive** | JVM, concurrency, JMM, GC, class loading, Spring lifecycle/AOP/transactions | Levels **3–4** |
 
-Record the profile in the chapter header. Deep-dive chapters spend more space on **Mechanism and Execution Flow**, diagrams, internals, edge cases, and trade-offs. Conceptual chapters must not pad with empty Security/Performance/Internals sections.
+Record the profile in the chapter header. Topic-driven section titles are preferred over forcing every chapter into identical labels.
 
-**Editorial judgment:** The template is not a substitute for judgment. A chapter about operators and a chapter about garbage collection should not have the same structure or depth merely because they use the same template.
-
-**Guiding standard:** Explain every important concept when it first appears. Show how it works. Demonstrate how to use it. Explain where it breaks down. Then deepen the technical understanding according to the topic’s complexity and profile.
+A module with only two or three overview chapters cannot carry this depth. Split modules so each chapter has one teachable job.
 
 ## Mechanism and Execution Flow
 
-Between **conceptual understanding** and **internal/implementation behavior**, most Technical and Deep-dive chapters need an explicit **mechanism** layer:
+Most Technical and Deep-dive chapters need:
 
-1. **Conceptual** — what the idea is and why it exists
-2. **Mechanism and execution flow** — sequence of events, responsibilities, interactions (pipelines, object graphs, call order)
-3. **Internal behavior** — JLS/JVMS/HotSpot/framework details, labeled carefully
+1. Conceptual — what and why
+2. Mechanism and execution flow — sequence of events
+3. Internal behavior — JLS/JVMS vs HotSpot/framework, labeled
 
-Use diagrams or step traces when they improve understanding (stream pipelines, DI graphs, bean lifecycle, AOP proxies, GC, threads). If no meaningful separate mechanism exists, merge a short execution note into the conceptual section and record the merge in the review checklist.
+If no separate mechanism exists, merge a short execution note and record the merge.
 
-## Five explanation levels (writing dimensions)
+## Five explanation levels
 
-Use these dimensions while drafting; they complement Levels 1–4 above (quality outcome):
-
-1. **Conceptual** — what it is and why it exists
-2. **Language-level** — syntax, types, rules, semantics
-3. **Practical** — complete runnable examples
-4. **Internal** — JVM / library / framework behavior (spec vs HotSpot / framework labeled)
-5. **Professional** — production use, performance, security, maintainability
+1. Conceptual
+2. Language-level
+3. Practical
+4. Internal (spec vs implementation labeled)
+5. Professional
 
 ## Explain before using
 
-Do not introduce unfamiliar terminology, syntax, APIs, classes, methods, annotations, patterns, or JVM mechanisms in an example without explaining their purpose.
-
-When introducing unfamiliar syntax:
-
-- Explain what it means
-- Explain what each important part does
-- Explain why it is needed
-- Show how it behaves
-- Note common variations when useful
+Do not introduce unfamiliar terminology, syntax, APIs, or JVM mechanisms without explaining their purpose first.
 
 ## Progressive examples
 
-Where appropriate, move from:
+Move from minimal → practical → realistic → advanced when warranted. For each substantial example: filename, imports, compile/run commands, actual output, important lines, why this shape, and an incorrect variation when useful.
 
-1. Minimal example introducing the concept
-2. Practical example showing normal usage
-3. Realistic example closer to real development
-4. Advanced example showing extra behavior or complexity
-
-For each substantial example, when applicable: state filename/package; include imports/config; show compile/run commands; record actual output; explain important lines; explain why the example is written this way; show an incorrect variation when that teaches something useful.
-
-Prefer in-chapter snippets plus links to `examples/` over “see the demo” alone when the demo is required to understand the point.
+Prefer in-chapter snippets plus `examples/` links.
 
 ### Example verification levels
 
@@ -214,28 +175,33 @@ Prefer in-chapter snippets plus links to `examples/` over “see the demo” alo
 |-------|---------|
 | **Verified** | Compiled **and** executed on the documented JDK; output recorded from that run |
 | **Compile-verified** | Compiled successfully; not executed |
-| **Illustrative** | Conceptual snippet; not independently runnable |
+| **Illustrative** | Conceptual snippet; not independently runnable or not re-executed |
 
-Never invent output. Never label an example **Verified** because the output merely looks plausible.
+Never invent output. Record `java -version` and `javac -version` for Verified results.
 
-## Reasoning and trade-offs
+## Reasoning, trade-offs, and practical context
 
-Explain not only how to write code, but:
+Explain why an approach is used, why an alternative may be worse, and what trade-offs matter. Connect to real development when it adds value. Do not force strained examples.
 
-- Why this approach is used
-- Why an alternative may be worse
-- What happens if a different approach is chosen
-- What trade-offs matter in real projects
+## Markdown presentation (required)
 
-## Practical context
+| Element | Rule |
+|---------|------|
+| Title | Single `#` H1 |
+| Sections | ATX `##` / `###`; never bare `1. Title` lines |
+| Header metadata | Blockquote: Status, Module, Chapter, Audience, profile, depth, Java version, review date, verification note |
+| Java code | Fenced with ` ```java ` |
+| Shell | Fenced with ` ```bash ` or ` ```powershell ` |
+| Tables | GFM pipe tables |
+| Diagrams | ` ```mermaid ` only; explain every diagram |
+| Links | Markdown links |
+| Checklists | `- [ ]` / `- [x]` under Review Checklist |
 
-Connect concepts to real development when it adds value: backend apps, REST APIs, databases, enterprise systems, concurrency, distributed systems, production operations, performance-sensitive code. Do not force strained examples.
+Broken presentation fails review even if prose is strong.
 
 ## Chapter format
 
-Use [templates/chapter-template.md](templates/chapter-template.md) as the **master template**.
-
-**Sections are conditional unless marked mandatory.** Include a section when it adds meaningful learning value. Do not manufacture content to fill headings. For omitted sections, record the reason in the chapter review checklist.
+Use [templates/chapter-template.md](templates/chapter-template.md). Sections are conditional unless mandatory. Record omissions.
 
 | Mandatory for most chapters | Conditional |
 | --------------------------- | ----------- |
@@ -245,98 +211,78 @@ Use [templates/chapter-template.md](templates/chapter-template.md) as the **mast
 | Conceptual explanation | Language comparisons |
 | Mechanism and execution flow (or merge note) | Advanced examples |
 | Terminology | Real-world use cases |
-| Examples | Design trade-offs (strongly encouraged for Technical / Deep-dive) |
-| Common mistakes | Compatibility details |
-| Summary and references | — |
+| Examples with honest labels | Design trade-offs |
+| Common mistakes | Compatibility / version notes |
+| Summary and references | Interview questions; Revision and Mastery |
+| Review checklist | Deferred topics after local teaching |
 
-Required spirit remains in force:
-
-- Learning objectives, prerequisites, why the concept exists
-- Beginner-friendly explanation; Revision and Mastery for major / Technical / Deep-dive chapters
-- Progressive examples with accurate verification labels
-- Common mistakes; references that support important claims
-
-### Visual explanations
-
-Require diagrams when they genuinely improve understanding—especially for JVM memory and execution, GC, thread synchronization, class loading, Spring bean lifecycle, DI, AOP proxies, transactions, Boot autoconfiguration, and stream pipelines/parallelism. Do not require diagrams for simple topics merely to satisfy a checklist. Explain every diagram in prose.
+**Exercise pattern:** tiered exercises, then solutions that explain reasoning. Keep solutions out of the exercise list.
 
 ## Code examples
 
-- Compile and run on the documented JDK (primary: Java 21) when claiming **Verified**
-- Meaningful names; necessary imports; consistent formatting
-- Prefer self-contained programs under `examples/<area>/...`
-- Label verification status accurately; never invent output
-- Record `java -version` / `javac -version` when documenting Verified results
-- Identify simplified examples; never present insecure code as production-ready
-- Show incorrect implementations with corrections when teaching pitfalls
+- Idiomatic Java 21
+- Fence with `java`
+- Self-contained programs under `examples/`
+- Teaching comments required for new or rewritten `examples/**/*.java`
+- Honest verification labels
+- Record JDK version
+- Do not present insecure demos as production-ready
+- Do not commit `.class` files
 
 ## Guarantees vs implementation
 
-- Distinguish Java Language Specification (JLS) from Java SE APIs
-- Distinguish JVM Specification requirements from HotSpot details
-- Distinguish framework behavior from language/runtime guarantees
+- Distinguish JLS from Java SE APIs
+- Distinguish JVMS from HotSpot
+- Distinguish framework behavior from language rules
 - Label preview, incubator, deprecated, and removed features
-- Never present HotSpot behavior as a universal JVM guarantee
-- Never present a Spring (or other framework) implementation detail as a Java language rule
+- Never present HotSpot or Spring internals as universal Java law
 
 ## Version policy
 
-- Primary learning path: **stable Java 21** features
-- Document newer LTS (25) and feature releases (e.g. 27) in version notes / Module 19
-- For each version-sensitive claim: version introduced, status (final / preview / incubator / deprecated / removed), production notes
+- Primary path: **Java 21 LTS**
+- Newer LTS and feature releases may appear in version notes; do not silently change the baseline
+- For version-sensitive claims: version introduced, status, production notes
 
 ## Curriculum philosophy
 
-- Preserve core Java and foundations before Spring Boot and heavy frameworks
-- Spring Boot is an important practical section, not a replacement for understanding Java
-- Keep exercises, assessments, and projects separate from main explanatory chapters where the architecture supports that
-- Main documentation must serve as both textbook and revision reference
+- Foundations and core Java before Spring Boot
+- Split modules finely enough for textbook depth
+- Exercises, assessments, and projects stay separate from explanatory chapters where practical
+- Main documentation is both textbook and revision reference
 
-## Citations and technical source hierarchy
+## Citations
 
-Prefer sources in this order for technical claims:
+1. JLS
+2. JVMS
+3. Official Java API documentation
+4. OpenJDK source and documentation
+5. Framework documentation
+6. Authoritative books and articles
 
-1. **JLS** — Java language semantics and rules
-2. **JVMS** — JVM specification and runtime contracts
-3. **Official Java API documentation** — API behavior
-4. **OpenJDK source and documentation** — implementation details
-5. **Framework documentation and source** — framework behavior (Spring, etc.)
-6. **Authoritative books and technical articles** — explanations and supplementary context
+Never fabricate citations or results.
 
-Maintain [REFERENCES.md](REFERENCES.md); cite in chapters when claims are version-sensitive or easy to get wrong. Never fabricate citations, API behavior, or test results. References should support important claims throughout the chapter—not only the Internal Behavior section.
-
-## Status vocabulary (`PROGRESS.md`)
+## Status vocabulary
 
 | Status | Meaning |
 |--------|---------|
 | Not started | Planned only |
 | In progress | Actively being written |
-| Drafted | Full draft exists; not yet reviewed |
-| Needs review | Awaiting technical/editorial review |
+| Drafted | Full draft; not yet reviewed |
+| Needs review | Awaiting review |
 | Needs revision | Review found gaps |
-| Completed | Passed quality checklist |
+| Completed | Passed depth gate + Mandatory Depth Review + checklist + valid markdown |
 
-Never mark a module `Completed` because one chapter is finished.  
-Never mark a chapter `Completed` merely because it was reviewed or lightly edited—the **depth gate**, **Mandatory Depth Review (Levels 1–4)**, and review checklist must all pass.  
-Never mark a chapter `Completed` at Level 1 awareness when the topic requires Level 3 or 4.
+Never mark `Completed` for a light edit, Level-1 awareness on a Level-3 topic, or broken markdown.
+
+Pre-rebuild `Completed` rows remain visible as history until that chapter is rewritten. They do not satisfy this standard.
 
 ## Assessments and solutions
 
-- Keep solutions in separate `*-solutions.md` files
-- Do not place answers immediately after every exercise if that spoils practice
-- Map diagnostic questions to handbook chapters
-- After all chapters in a module are `Completed`, create the module assessment
-- Solutions must explain **reasoning**, not only final code: intended concept, step-by-step explanation, complete code where applicable, expected output, why it works, and useful alternatives/trade-offs
+- Solutions in separate `*-solutions.md` files
+- After all chapters in a rewritten module are `Completed`, create the module assessment
+- Do not create empty placeholders
+- Solutions explain reasoning, not only code
 
-## Pilot lessons (Module 17 Streams)
+## Incremental writing
 
-Validated by the Module 17 Streams pilot (2026-11-10) under these standards:
-
-- **Technical** profile chapters need a real **Mechanism and Execution Flow** section (pipeline stages, laziness, short-circuit, collector stages) even when API tables already exist.
-- **Deep-dive** chapters (parallel streams) must label Fork/Join and common-pool sizing as **JDK/HotSpot implementation** context, not language or JVMS law.
-- Conditional omission works: Stream chapters omitted Security and language-comparison sections with checklist notes—no filler.
-- Example **Verified** labels must come from real runs; parallel demos must warn that lucky correct sizes (`badSize=5`) are not safety proofs.
-- Profile assignment matters: Ch.01–03 as Technical (~430–490 lines of teaching) vs Ch.04 as Deep-dive (~700 lines) with heavier internals—do not force identical depth.
-- Learning objectives can stay stable during expand-preserve retrofits; structure and mechanism prose are what change.
-
-Refine this subsection when later pilots change durable rules. **Do not** retrofit other modules without an explicit scoped pass.
+Work module-by-module, chapter-by-chapter, following `REBUILD-PLAN.md`. Report incomplete work honestly in `PROGRESS.md`.

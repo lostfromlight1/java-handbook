@@ -3,31 +3,33 @@
 A comprehensive, technically accurate Java textbook and professional reference—from absolute beginner programming foundations through advanced JVM internals, Spring Boot, and production backend engineering.
 
 **Primary curriculum version:** Java 21 LTS  
-**Local validation JDK (Phase 1):** Oracle JDK 21.0.9  
-**Modules 46–53 examples / depth pass:** Eclipse Temurin **21.0.12.1** (see `PROGRESS.md` Verified tables)  
+**Local validation JDK (rebuild):** Oracle JDK 21.0.9  
 **Latest LTS (documented, not primary):** Java 25  
 **Latest feature release (awareness):** Java 27 (non-LTS)
+
+This repository is being rebuilt to textbook depth. Old `Completed` rows are historical. Old chapter files are deleted as rewritten replacements land.
 
 ## Who this is for
 
 | Track | Audience | How to use |
 |-------|----------|------------|
-| **Track A — Complete beginner** | Never programmed before | Follow [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) linearly from Module 00 |
-| **Track B — Revision and mastery** | Existing Java developers | Take the [diagnostic](assessments/diagnostic/README.md), then revise gap chapters; use **Revision and Mastery** sections |
+| **Track A — Complete beginner** | Never programmed before | Follow [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) from Module 00 in study order |
+| **Track B — Revision and mastery** | Existing Java developers | Take the [diagnostic](assessments/diagnostic/README.md), then revise gap chapters once rewritten modules exist |
 
 ## How to navigate
 
-1. Read [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) for prerequisites and both learning tracks.
-2. Check [PROGRESS.md](PROGRESS.md) for what is actually written (planned ≠ complete). **Curriculum through Module 53** (chapters + project specs); **next recommended:** [projects/](projects/) practice, module assessments, and appendix/diagnostic expansion.
-3. Follow [DOCUMENTATION-STANDARDS.md](DOCUMENTATION-STANDARDS.md) if you contribute content.
-4. Use [GLOSSARY.md](GLOSSARY.md) for shared terminology.
-5. Prefer official sources listed in [REFERENCES.md](REFERENCES.md).
+1. Read [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) for prerequisites, study order, and both learning tracks.
+2. Read [REBUILD-PLAN.md](REBUILD-PLAN.md). Phase 2 is the new curriculum map; chapter writing starts only after that map is accepted.
+3. Check [PROGRESS.md](PROGRESS.md) for rebuild status (planned ≠ complete).
+4. Follow [DOCUMENTATION-STANDARDS.md](DOCUMENTATION-STANDARDS.md) if you contribute content.
+5. Use [GLOSSARY.md](GLOSSARY.md) for shared terminology.
+6. Prefer official sources listed in [REFERENCES.md](REFERENCES.md).
 
 ## Repository map
 
 | Path | Purpose |
 |------|---------|
-| `00-…`–`53-…` | Curriculum modules (indexes first; chapters when written) |
+| `00-…`–`53-…` | Curriculum modules (indexes list planned chapters; write chapters one at a time) |
 | `examples/` | Runnable Java examples validated on JDK 21 |
 | `assessments/` | Diagnostics, module assessments, challenges |
 | `projects/` | Progressive project specifications |
@@ -46,7 +48,7 @@ A comprehensive, technically accurate Java textbook and professional reference�
 
 ## Start here
 
-- Beginners: [00-programming-foundations/01-what-is-programming-and-what-is-java.md](00-programming-foundations/01-what-is-programming-and-what-is-java.md)
+- Beginners: Module 00 remains the Track A prerequisite in the roadmap, but Module 00 was skipped for now. Start reading at [What Is Java?](01-java-getting-started/01-what-is-java.md). Module 01 is rewritten.
 - Experienced developers: [assessments/diagnostic/README.md](assessments/diagnostic/README.md)
 
 ## Contributing

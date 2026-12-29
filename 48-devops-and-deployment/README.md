@@ -1,18 +1,27 @@
 # Module 48 — DevOps and Deployment
 
-**Status:** Completed — fourth EXPAND-PRESERVE deepen pass 2026-11-11 (Technical Levels 2–3).  
-**Last reviewed:** 2026-11-11  
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Status |
-|---|---------|--------|
-| 01 | [Containers and the JVM](01-containers-and-the-jvm.md) | Completed |
-| 02 | [CI/CD for Java](02-ci-cd.md) | Completed |
-| 03 | [Deployment Strategies](03-deployment-strategies.md) | Completed |
+**Prerequisites:** M26–M30, M37–M38.  
+**Planned chapters:** 7  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** Modules 26–27, 29–30, 37–38; Modules 46–47 helpful for capacity and SLO-gated canaries.
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Assessment:** [48-devops-deployment-assessment.md](../assessments/module-assessments/48-devops-deployment-assessment.md)
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-packaging-the-jvm.md` | Packaging the JVM | Technical | Levels 2–3 | JRE images; flags | Native (M49) | Not started |
+| 02 | `02-containers-and-the-jvm.md` | Containers and the JVM | Technical | Levels 2–3 | cgroups; heap vs container memory | K8s (M49) | Not started |
+| 03 | `03-continuous-integration.md` | Continuous Integration | Technical | Levels 2–3 | Build/test gates | M30 CI intro | Not started |
+| 04 | `04-continuous-delivery.md` | Continuous Delivery | Technical | Levels 2–3 | Artifacts; environments | — | Not started |
+| 05 | `05-deployment-strategies.md` | Deployment Strategies | Technical | Levels 2–3 | Rolling, blue/green, canary | — | Not started |
+| 06 | `06-config-and-secrets-in-deploy.md` | Config and Secrets in Deploy | Technical | Levels 2–3 | 12-factor config | M43, M49 | Not started |
+| 07 | `07-rollback.md` | Rollback | Technical | Levels 2–3 | Forward fix vs rollback | — | Not started |
 
-**Examples:** [diagnostics-awareness-demo](../examples/debugging/diagnostics-awareness-demo/) — Verified on Oracle JDK 21.0.9 (2026-11-11): `jvmName=Java HotSpot(TM) 64-Bit Server VM`; `note=Use jcmd/jfr...`. Live Docker smoke remains optional (no fabricated container output).
+**Assessment:** write after all planned chapters in this module are `Completed`: [48-devops-and-deployment-assessment.md](../assessments/module-assessments/48-devops-and-deployment-assessment.md)
 
-**Depth note (fourth deepen 2026-11-11):** Textbook-depth expansions of cgroup/JVM packaging, CI/CD immutability & gates, and rollout/canary/migration mechanisms.
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
+
+**Next module in study order:** [49-cloud-and-containerization](../49-cloud-and-containerization/README.md)

@@ -40,7 +40,7 @@ Integer boxed = count;      // autoboxing
 int unboxed = boxed;        // unboxing — NPE if boxed is null
 ```
 
-**Depth:** [02-java-fundamentals/01-variables-and-types.md](../02-java-fundamentals/01-variables-and-types.md), [04-type-conversion-and-inference.md](../02-java-fundamentals/04-type-conversion-and-inference.md)
+**Depth:** [02-java-fundamentals/02-primitive-types.md](../02-java-fundamentals/02-primitive-types.md). Conversion and `var` chapters are planned later in Module 02.
 
 ## Operators (precedence pointer)
 
@@ -66,7 +66,7 @@ Higher rows bind more tightly. When unsure, use parentheses—clarity beats memo
 - `==` on references compares identity; use `equals` for value equality on objects.
 - Integer division truncates toward zero (`5 / 2 == 2`).
 
-**Depth:** [02-java-fundamentals/02-operators-and-expressions.md](../02-java-fundamentals/02-operators-and-expressions.md)
+**Depth:** planned [02-java-fundamentals/08-operators-and-expressions.md](../02-java-fundamentals/README.md)
 
 ## Control flow
 

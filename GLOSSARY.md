@@ -7,13 +7,15 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Programming** | Writing precise instructions that a computer can execute to solve a problem or perform a task. | [Module 00 Ch.01](00-programming-foundations/01-what-is-programming-and-what-is-java.md) |
 | **Source code** | Human-readable program text written in a programming language. | Module 00 Ch.01 |
 | **Compiler** | A program that translates source code into another form (for Java: into bytecode). | Module 00 Ch.01 |
-| **Bytecode** | Platform-neutral instructions stored in `.class` files; executed by a JVM. | Module 00 Ch.01 |
-| **JDK** | Java Development Kit — tools and libraries for developing Java programs (includes compiler). | Module 00 Ch.01 |
-| **JRE** | Java Runtime Environment — components needed to run Java applications. | Module 00 Ch.01 |
-| **JVM** | Java Virtual Machine — runtime that loads bytecode and executes it. | Module 00 Ch.01 |
+| **Bytecode** | Platform-neutral instructions stored in `.class` files; executed by a JVM. | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) |
+| **JDK** | Java Development Kit — tools and libraries for developing Java programs (includes compiler). | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) |
+| **JRE** | Java Runtime Environment — components needed to run Java applications. | Module 00 Ch.01 (historical); deepen in Module 01 Ch.04 |
+| **JVM** | Java Virtual Machine — runtime that loads bytecode and executes it. | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) |
 | **Algorithm** | A finite, unambiguous sequence of steps to solve a problem. | Module 00 Ch.01 |
-| **HotSpot** | Oracle’s widely used JVM implementation (implementation detail, not the language itself). | Module 00 Ch.01 |
-| **LTS** | Long-Term Support Java release (e.g. 8, 11, 17, 21, 25). | [Version history](appendix/java-version-history.md) |
+| **HotSpot** | Widely used OpenJDK JVM implementation (implementation detail, not the language itself). | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) |
+| **LTS** | Long-Term Support Java release (e.g. 8, 11, 17, 21, 25). | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) / [Version history](appendix/java-version-history.md) |
+| **Java SE** | Java Platform, Standard Edition: language, JVM specification, and standard libraries. | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) |
+| **WORA** | Write once, run anywhere: portable bytecode under compatibility caveats. | [Module 01 Ch.01](01-java-getting-started/01-what-is-java.md) |
 | **Process** | OS-managed running instance of a program. | [Module 00 Ch.02](00-programming-foundations/02-how-computers-execute-programs.md) |
 | **Thread** | A sequence of execution within a process. | Module 00 Ch.02 |
 | **Call stack** | Structure tracking nested method calls for a thread. | Module 00 Ch.02 |
@@ -22,41 +24,84 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **State** | The data a program (or component) holds at a moment in time. | [Module 00 Ch.04](00-programming-foundations/04-data-and-basic-structures.md) |
 | **Array** | Fixed-length indexed sequence of elements of one type. | Module 00 Ch.04 |
 | **Big-O** | Notation classifying how cost grows as input size grows. | [Module 00 Ch.05](00-programming-foundations/05-complexity-and-debugging-mindset.md) |
-| **Off-by-one** | Boundary error in loops or indexes (wrong by a single step). | Module 00 Ch.05 |
+| **Off-by-one** | Boundary error in loops or indexes (wrong by a single step). | Module 00 Ch.05; [Module 03 Ch.06](03-control-flow/06-while-and-do-while.md) |
 | **Logic bug** | Program runs without crashing but produces incorrect results. | Module 00 Ch.05 |
-| **PATH** | OS list of directories searched for executables. | [Module 01 Ch.02](01-java-getting-started/02-installing-java-and-environment.md) |
-| **JAVA_HOME** | Environment variable pointing at the JDK root directory. | Module 01 Ch.02 |
-| **IDE** | Integrated Development Environment (editor + project + run/debug). | [Module 01 Ch.03](01-java-getting-started/03-ide-and-command-line-workflow.md) |
-| **Exit code** | Integer status a process returns to the OS (0 often means success). | [Module 01 Ch.04](01-java-getting-started/04-first-java-program-deep-dive.md) |
-| **Package** | Namespace for Java types; usually mirrors directories. | [Module 01 Ch.05](01-java-getting-started/05-project-structure-and-jshell.md) |
-| **Classpath** | Locations where the JVM and `javac` search for user classes (directories and JARs). | [Module 01 Ch.01](01-java-getting-started/01-jdk-jre-jvm-and-tooling.md) / Ch.05 |
-| **Garbage collection (GC)** | JVM automatic reclaiming of unreachable objects from the heap. | Module 00 Ch.01 / Module 01 Ch.01 |
+| **PATH** | OS list of directories searched for executables. | [Module 01 Ch.05](01-java-getting-started/05-installing-jdk-21.md) |
+| **JAVA_HOME** | Environment variable pointing at the JDK root directory. | [Module 01 Ch.05](01-java-getting-started/05-installing-jdk-21.md) |
+| **IDE** | Integrated Development Environment (editor + project + run/debug). | Optional; Module 01 teaches the CLI first |
+| **Exit code** | Integer status a process returns to the OS (0 often means success). | Mentioned in Module 01 Ch.07; deepened later |
+| **Package** | Namespace for Java types; usually mirrors directories. | [Module 01 Ch.08](01-java-getting-started/08-packages-classpath-and-project-layout.md) |
+| **Classpath** | Locations where the JVM and `javac` search for user classes (directories and JARs). | [Module 01 Ch.06](01-java-getting-started/06-javac-java-and-jshell.md) / Ch.08 |
+| **Garbage collection (GC)** | JVM automatic reclaiming of unreachable objects from the heap. | [Module 01 Ch.04](01-java-getting-started/04-jdk-jre-and-jvm.md) |
 | **Heap** | JVM-managed memory region for objects. | Module 00 Ch.02 |
-| **JShell** | Official Java REPL included with the JDK. | Module 01 Ch.05 |
-| **Reference type** | Type whose values are references to objects (or `null`), not inline primitive bits. | Module 02 Ch.01 |
-| **Autoboxing** | Automatic conversion between a primitive and its wrapper type (e.g. `int` ↔ `Integer`). | Module 02 Ch.01 |
-| **Primitive type** | One of Java’s eight built-in non-reference value types. | [Module 02 Ch.01](02-java-fundamentals/01-variables-and-types.md) |
-| **Literal** | Source-code representation of a fixed value (e.g. `42`, `"hi"`). | Module 02 Ch.01 |
-| **Expression** | Code that produces a value. | [Module 02 Ch.02](02-java-fundamentals/02-operators-and-expressions.md) |
-| **Short-circuit** | Skipping evaluation of the right operand when the result is already known. | Module 02 Ch.02 |
-| **Scope** | Region of a program where a declared name is visible. | [Module 02 Ch.03](02-java-fundamentals/03-scope-naming-and-comments.md) |
-| **Widening** | Numeric conversion to a wider type without a cast. | [Module 02 Ch.04](02-java-fundamentals/04-type-conversion-and-inference.md) |
-| **Narrowing** | Numeric conversion that may lose information; requires a cast. | Module 02 Ch.04 |
-| **var** | Local-variable type inference (Java 10+); still statically typed. | Module 02 Ch.04 |
-| **Fall-through** | Classic switch continuing into the next case without `break`. | [Module 03 Ch.02](03-control-flow/02-switch-and-switch-expressions.md) |
-| **Switch expression** | A `switch` that produces a value (arrow form common). | Module 03 Ch.02 |
-| **Enhanced for** | For-each loop over an array or `Iterable`. | [Module 03 Ch.03](03-control-flow/03-loops.md) |
-| **Pattern matching** | Type test that binds a typed variable when it succeeds. | [Module 03 Ch.04](03-control-flow/04-branching-and-pattern-matching.md) |
-| **Exhaustiveness** | All possible values/types of a switch selector are handled. | Module 03 Ch.04 |
-| **Method** | Named block of code on a class that can take parameters and optionally return a value. | [Module 04 Ch.01](04-methods-and-functions/01-methods-basics.md) |
-| **Overloading** | Multiple methods in the same class sharing a name but differing in parameter lists. | [Module 04 Ch.02](04-methods-and-functions/02-overloading-varargs-and-recursion.md) |
-| **Varargs** | Trailing `Type... name` parameter accepting zero or more arguments as an array. | Module 04 Ch.02 |
-| **Recursion** | A method calling itself (directly or indirectly) with a base case that stops the chain. | Module 04 Ch.02 |
-| **Pass-by-value** | Method argument mechanism where the callee receives a copy of each argument value. | [Module 04 Ch.03](04-methods-and-functions/03-pass-by-value-and-stack-frames.md) |
-| **Stack frame** | Storage for one active method invocation on a thread’s JVM stack (locals, parameters, return linkage). | Module 00 Ch.02 / Module 04 Ch.03 |
-| **Static method** | Method belonging to a class, invoked without a receiver object. | [Module 04 Ch.04](04-methods-and-functions/04-static-instance-and-method-references.md) |
-| **Instance method** | Method invoked on an object; implicit `this` receiver. | Module 04 Ch.04 |
-| **Method reference** | `Type::name` or `obj::name` shorthand for a lambda that calls an existing method. | Module 04 Ch.04 |
+| **JShell** | Official Java REPL included with the JDK. | [Module 01 Ch.06](01-java-getting-started/06-javac-java-and-jshell.md) |
+| **Reference type** | Type whose values are references to objects (or `null`), not inline primitive bits. | [Module 02 Ch.02](02-java-fundamentals/02-primitive-types.md) |
+| **Autoboxing** | Automatic conversion between a primitive and its wrapper type (e.g. `int` ↔ `Integer`). | [Module 02 Ch.13](02-java-fundamentals/13-wrapper-types-and-boxing.md) |
+| **Wrapper class** | Class that holds one primitive value in an object, such as `Integer` for `int`. | [Module 02 Ch.13](02-java-fundamentals/13-wrapper-types-and-boxing.md) |
+| **Boxing** | Conversion from a primitive value to its wrapper object. | [Module 02 Ch.13](02-java-fundamentals/13-wrapper-types-and-boxing.md) |
+| **Unboxing** | Conversion from a wrapper object to its primitive value; unboxing `null` throws `NullPointerException`. | [Module 02 Ch.13](02-java-fundamentals/13-wrapper-types-and-boxing.md) |
+| **Primitive type** | One of Java’s eight built-in non-reference value types. | [Module 02 Ch.02](02-java-fundamentals/02-primitive-types.md) |
+| **Statically typed** | Every variable and expression has a type known at compile time. | [Module 02 Ch.02](02-java-fundamentals/02-primitive-types.md) |
+| **Assignment** | Store a compatible value into a variable with `=` after the variable exists; primitive assignment copies the value. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
+| **Initialization** | Give a variable its first value in the declaration, as in `int count = 42;`. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
+| **Local variable** | Variable declared inside a method or block; must be assigned before it is read. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
+| **Field** | Variable declared on a class; omitted initializers receive default values. | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
+| **Identifier** | Name for a program element; Java letter first, then Java letters or digits; not a reserved keyword or `true`/`false`/`null`. | [Module 02 Ch.01](02-java-fundamentals/01-identifiers-keywords-and-comments.md) |
+| **Keyword** | Reserved spelling the language owns; reserved keywords cannot be identifiers. Contextual keywords depend on position. | [Module 02 Ch.01](02-java-fundamentals/01-identifiers-keywords-and-comments.md) |
+| **Comment** | `//` or `/* ... */` source text discarded by the compiler after Unicode-escape translation. | [Module 02 Ch.01](02-java-fundamentals/01-identifiers-keywords-and-comments.md) |
+| **Literal** | Source-code representation of a fixed value (e.g. `42`, `"hi"`, `true`). | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
+| **Expression** | Code that produces a value. | [Module 02 Ch.02](02-java-fundamentals/02-primitive-types.md); deepened in [Module 02 Ch.08](02-java-fundamentals/08-operators-and-expressions.md) and [Module 02 Ch.14](02-java-fundamentals/14-statements-expressions-and-blocks.md) |
+| **Statement** | Code executed for its effect; statements do not have values of their own. | [Module 02 Ch.14](02-java-fundamentals/14-statements-expressions-and-blocks.md) |
+| **Empty statement** | A lone `;` that does nothing and completes normally. | [Module 02 Ch.14](02-java-fundamentals/14-statements-expressions-and-blocks.md) |
+| **Unreachable statement** | A statement with no possible execution path from the start of the method; a compile-time error. | [Module 02 Ch.14](02-java-fundamentals/14-statements-expressions-and-blocks.md) |
+| **Operator** | Symbol that computes a value from one or more operands. | [Module 02 Ch.08](02-java-fundamentals/08-operators-and-expressions.md) |
+| **Precedence** | Ranking that decides grouping of operators when parentheses are absent. | [Module 02 Ch.08](02-java-fundamentals/08-operators-and-expressions.md) |
+| **Short-circuit** | Skipping evaluation of the right operand when the result is already known. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md); [Module 03 Ch.01](03-control-flow/01-boolean-conditions.md) |
+| **Scope** | Region of a program where a declared name can be referred to with a simple name, unless shadowed. | [Module 02 Ch.11](02-java-fundamentals/11-scope-shadowing-and-blocks.md) |
+| **Shadowing** | A nearer declaration of the same name makes a simple name stop referring to a farther declaration. | [Module 02 Ch.11](02-java-fundamentals/11-scope-shadowing-and-blocks.md) |
+| **Definite assignment** | Compile-time proof that a local already has a value on every path that reads it. | [Module 02 Ch.11](02-java-fundamentals/11-scope-shadowing-and-blocks.md) |
+| **Standard streams** | `System.in`, `System.out`, and `System.err`: the process’s ordinary input, output, and error streams. | [Module 02 Ch.12](02-java-fundamentals/12-console-input-and-output.md) |
+| **PrintStream** | Output stream that prints Java values as text; `System.out` and `System.err` are `PrintStream`s. | [Module 02 Ch.12](02-java-fundamentals/12-console-input-and-output.md) |
+| **Scanner** | Text parser that splits input into tokens with a delimiter and converts tokens with `next` methods. | [Module 02 Ch.12](02-java-fundamentals/12-console-input-and-output.md) |
+| **Token** | One delimiter-separated piece of scanner input. Default `Scanner` delimiters are whitespace. | [Module 02 Ch.12](02-java-fundamentals/12-console-input-and-output.md) |
+| **printf format string** | Text with ordinary characters and `%` specifiers such as `%s`, `%d`, `%.2f`, and `%n`. | [Module 02 Ch.12](02-java-fundamentals/12-console-input-and-output.md) |
+| **Widening** | Numeric conversion to a type that can hold every source value’s magnitude; some widenings such as `int` to `float` can still lose precision. | [Module 02 Ch.02](02-java-fundamentals/02-primitive-types.md); deepened in [Module 02 Ch.07](02-java-fundamentals/07-type-conversion-and-casting.md) |
+| **Narrowing** | Numeric conversion that may lose information; usually requires a cast except for a fitting constant assigned to `byte`, `short`, or `char`. | [Module 02 Ch.02](02-java-fundamentals/02-primitive-types.md); deepened in [Module 02 Ch.07](02-java-fundamentals/07-type-conversion-and-casting.md) |
+| **Cast** | Explicit conversion written `(TargetType) value`. Primitive narrowing casts never throw; they may change the value. | [Module 02 Ch.07](02-java-fundamentals/07-type-conversion-and-casting.md) |
+| **Numeric promotion** | Widening numeric operands to a common type before an operator runs; `byte` and `short` arithmetic promotes to `int`. | [Module 02 Ch.07](02-java-fundamentals/07-type-conversion-and-casting.md) |
+| **var** | Local-variable type inference (Java 10+); still statically typed. | [Module 02 Ch.09](02-java-fundamentals/09-var-and-type-inference.md) |
+| **Local-variable type inference** | Compiler computation of a local’s type from its initializer; requested with `var`. | [Module 02 Ch.09](02-java-fundamentals/09-var-and-type-inference.md) |
+| **final variable** | Variable that may be assigned only once; after that assignment it always holds the same value. | [Module 02 Ch.10](02-java-fundamentals/10-final-and-constants.md) |
+| **Blank final** | `final` variable whose declaration has no initializer; it must still be assigned once before use. | [Module 02 Ch.10](02-java-fundamentals/10-final-and-constants.md) |
+| **Constant variable** | `final` primitive or `String` initialized with a constant expression. | [Module 02 Ch.10](02-java-fundamentals/10-final-and-constants.md) |
+| **Fall-through** | Classic switch continuing into the next case without `break`. | [Module 03 Ch.04](03-control-flow/04-switch-statements.md) |
+| **Switch expression** | A `switch` that produces a value (arrow form common). | [Module 03 Ch.05](03-control-flow/05-switch-expressions.md) |
+| **yield** | Statement that supplies the value of the enclosing `switch` expression. | [Module 03 Ch.05](03-control-flow/05-switch-expressions.md) |
+| **Loop** | A statement that repeats a body; each repetition is an iteration. | [Module 03 Ch.06](03-control-flow/06-while-and-do-while.md) |
+| **Infinite loop** | A loop whose condition never becomes `false` and whose body never exits. | [Module 03 Ch.06](03-control-flow/06-while-and-do-while.md) |
+| **Loop variable** | The variable a loop uses to count or to hold the current element. | [Module 03 Ch.07](03-control-flow/07-for-loops.md) |
+| **Enhanced for** | For-each loop over an array or `Iterable`. | [Module 03 Ch.08](03-control-flow/08-enhanced-for.md) |
+| **break** | Statement that ends an enclosing loop or `switch` statement, or a labeled enclosing statement. | [Module 03 Ch.09](03-control-flow/09-break-continue-and-labels.md) |
+| **continue** | Statement that ends the current iteration of a loop. | [Module 03 Ch.09](03-control-flow/09-break-continue-and-labels.md) |
+| **Label** | A name attached to a statement so a `break` or `continue` inside it can target it. | [Module 03 Ch.09](03-control-flow/09-break-continue-and-labels.md) |
+| **Pattern matching** | Testing a value against a pattern and binding pattern variables when it succeeds. | [Module 03 Ch.10](03-control-flow/10-pattern-matching-in-switch-intro.md) |
+| **Dominance** | A `switch` label that can never apply because an earlier label always matches first. | [Module 03 Ch.10](03-control-flow/10-pattern-matching-in-switch-intro.md) |
+| **Exhaustiveness** | All possible values/types of a switch selector are handled. | [Module 03 Ch.05](03-control-flow/05-switch-expressions.md); classic statements may omit `default` ([Ch.04](03-control-flow/04-switch-statements.md)) |
+| **Method** | Named block of code on a class that can take parameters and optionally return a value. | [Module 04 Ch.01](04-methods-and-functions/01-method-declarations.md) |
+| **Method signature** | A method's name together with its parameter types. | [Module 04 Ch.01](04-methods-and-functions/01-method-declarations.md) |
+| **void** | Marks a method that returns no value. | [Module 04 Ch.01](04-methods-and-functions/01-method-declarations.md) |
+| **Parameter** | Named variable declared in a method header that receives a value from the caller. | [Module 04 Ch.02](04-methods-and-functions/02-parameters-and-return-values.md) |
+| **Argument** | Value supplied at a method call and matched to a parameter by position. | [Module 04 Ch.02](04-methods-and-functions/02-parameters-and-return-values.md) |
+| **Early return** | A `return` placed before the end of a method body to finish a special case immediately. | [Module 04 Ch.02](04-methods-and-functions/02-parameters-and-return-values.md) |
+| **Overloading** | Multiple methods in the same class sharing a name but differing in parameter lists. | [Module 04 Ch.03](04-methods-and-functions/03-overloading.md) |
+| **Overload resolution** | Compile-time choice of one overloaded method from the argument count and the compile-time argument types. | [Module 04 Ch.03](04-methods-and-functions/03-overloading.md) |
+| **Varargs** | Trailing `Type... name` parameter accepting zero or more arguments as an array. | Module 04 Ch.04 (`04-varargs.md`, planned) |
+| **Recursion** | A method calling itself (directly or indirectly) with a base case that stops the chain. | Module 04 Ch.05 (`05-recursion.md`, planned) |
+| **Pass-by-value** | Method argument mechanism where the callee receives a copy of each argument value. | Module 04 Ch.06 (`06-pass-by-value.md`, planned) |
+| **Stack frame** | Storage for one active method invocation on a thread’s JVM stack (locals, parameters, return linkage). | Module 00 Ch.02 / Module 04 Ch.07 (`07-stack-frames-and-call-stack.md`, planned) |
+| **Static method** | Method belonging to a class, invoked without a receiver object. | Module 04 Ch.08 (`08-static-and-instance-methods.md`, planned) |
+| **Instance method** | Method invoked on an object; implicit `this` receiver. | Module 04 Ch.08 (`08-static-and-instance-methods.md`, planned) |
+| **Method reference** | `Type::name` or `obj::name` shorthand for a lambda that calls an existing method. | Module 16 Ch.06 (`06-method-references.md`, planned) |
 | **Class** | Blueprint defining fields and methods for a type. | [Module 05 Ch.01](05-object-oriented-programming/01-oop-fundamentals.md) |
 | **Object** | Runtime instance of a class, typically created with `new`. | Module 05 Ch.01 |
 | **Encapsulation** | Hiding representation and controlling access so invariants can be enforced. | [Module 05 Ch.02](05-object-oriented-programming/02-encapsulation-and-abstraction.md) |
@@ -118,12 +163,25 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Heap pollution** | Illegal element types present at runtime in a generically typed collection due to arrays, raw types, or unsafe casts. | Module 13 Ch.03 |
 | **Wildcard capture** | Compiler technique introducing a fresh type variable so code operating on wildcard parameters type-checks. | Module 13 Ch.02 |
 | **Array** | Fixed-length, indexed sequence of elements of one type; length set at creation and exposed via `length` field. | [Module 11 Ch.01](11-arrays-and-strings/01-arrays.md) |
-| **String immutability** | After construction, a `String`'s character sequence cannot change; mutating APIs return new strings. | [Module 11 Ch.02](11-arrays-and-strings/02-strings-and-immutability.md) |
-| **String pool** | JVM-managed set of canonical string literals and interned strings that may share identity for equal content. | Module 11 Ch.02 |
+| **String** | Immutable reference type for text; `length()` and indexes count UTF-16 code units. Content equality uses `equals`, not `==`. | [Module 02 Ch.06](02-java-fundamentals/06-strings-introduction.md) |
+| **String immutability** | After construction, a `String`'s character sequence cannot change; mutating APIs return new strings. | [Module 02 Ch.06](02-java-fundamentals/06-strings-introduction.md); deepen in [Module 11 Ch.02](11-arrays-and-strings/02-strings-and-immutability.md) |
+| **String pool** | JVM-managed set of canonical string literals and interned strings that may share identity for equal content. | Interned literals introduced in [Module 02 Ch.06](02-java-fundamentals/06-strings-introduction.md); pool mechanics in Module 11 Ch.02 |
 | **StringBuilder** | Mutable, growable character buffer for efficient string assembly; not thread-safe (unlike `StringBuffer`). | [Module 11 Ch.03](11-arrays-and-strings/03-stringbuilder-and-text-blocks.md) |
-| **Text block** | Multiline string literal delimited by `"""` with compiler rules for incidental indentation stripping (JEP 378). | Module 11 Ch.03 |
-| **Code unit (UTF-16)** | 16-bit `char` value stored in a `String`; one code point may use one or two code units. | [Module 11 Ch.04](11-arrays-and-strings/04-encoding-and-string-performance.md) |
-| **Code point** | Unicode scalar value (U+XXXX); may span one or two UTF-16 code units in a `String`. | Module 11 Ch.04 |
+| **Text block** | Multiline string literal delimited by `"""` with compiler rules for incidental indentation stripping (JEP 378). | [Module 02 Ch.03](02-java-fundamentals/03-literals-and-variables.md) |
+| **Overflow** | A numeric result outside the representable range of its type. Integer operators wrap; they do not throw. | [Module 02 Ch.04](02-java-fundamentals/04-numeric-types-and-overflow.md) |
+| **Integer division** | `/` when both operands are integers; the fractional part is discarded toward zero. | [Module 02 Ch.04](02-java-fundamentals/04-numeric-types-and-overflow.md) |
+| **BigDecimal** | Decimal numeric class for exact base-10 arithmetic; prefer construction from strings, not `double`. | [Module 02 Ch.04](02-java-fundamentals/04-numeric-types-and-overflow.md) |
+| **Boolean** | Logical primitive type with exactly two values, `true` and `false`; not a number. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md) |
+| **Condition** | `boolean` or `Boolean` expression that decides a control-flow choice. | [Module 03 Ch.01](03-control-flow/01-boolean-conditions.md) |
+| **Dangling else** | Ambiguity about which nested `if` owns an `else`; Java binds `else` to the innermost unmatched `if`. | [Module 03 Ch.02](03-control-flow/02-if-else.md) |
+| **else if chain** | Ordered `if` / `else if` / `else` choice; the first true condition wins and later tests are skipped. | [Module 03 Ch.03](03-control-flow/03-nested-and-else-if.md) |
+| **Nested if** | An `if` statement inside the body of another `if` or `else`. | [Module 03 Ch.03](03-control-flow/03-nested-and-else-if.md) |
+| **Guard clause** | Early handling of a special case, often with `return`, so later code can assume that case is gone. | [Module 03 Ch.03](03-control-flow/03-nested-and-else-if.md) |
+| **char** | Primitive type holding one UTF-16 code unit, an unsigned 16-bit value from 0 to 65535. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md) |
+| **UTF-16** | Unicode encoding that stores text as 16-bit code units; Java `char` and `String` storage. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md); deepen in Module 11 Ch.04 |
+| **Code unit (UTF-16)** | 16-bit `char` value stored in a `String`; one code point may use one or two code units. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md); deepen in [Module 11 Ch.04](11-arrays-and-strings/04-encoding-and-string-performance.md) |
+| **Code point** | Unicode scalar value (U+XXXX); may span one or two UTF-16 code units in a `String`. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md); deepen in Module 11 Ch.04 |
+| **Surrogate pair** | Two UTF-16 code units that together encode one supplementary Unicode character. | [Module 02 Ch.05](02-java-fundamentals/05-booleans-chars-and-unicode.md) |
 | **Charset** | Named mapping between sequences of bytes and characters; e.g. `UTF-8` for interchange. | Module 11 Ch.04 |
 | **Collection (framework)** | Standard `java.util` interfaces and implementations for grouped data (`List`, `Set`, `Map`, …). | [Module 12 Ch.01](12-collections-framework/01-collection-hierarchy.md) |
 | **List** | Ordered `Collection` with positional access, duplicates allowed (`get`, `add`, indexed insert). | Module 12 Ch.02 |
@@ -143,7 +201,7 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Stack trace** | Ordered list of call frames captured when a throwable is created, used for debugging. | Module 14 Ch.01 |
 | **Lambda expression** | Concise syntax implementing a functional interface's SAM without a named class. | [Module 16 Ch.01](16-lambdas-and-functional-programming/01-functional-fundamentals.md) |
 | **Target typing** | Context (assignment, argument, cast) that determines which functional interface a lambda implements. | Module 16 Ch.02 |
-| **Effectively final** | Local variable never reassigned after initialization; may be captured by lambdas. | Module 16 Ch.01 |
+| **Effectively final** | Local variable never reassigned after initialization; may be captured by local classes and lambdas. | [Module 02 Ch.10](02-java-fundamentals/10-final-and-constants.md); deepen in [Module 16 Ch.05](16-lambdas-and-functional-programming/05-effectively-final-and-capture.md) |
 | **Predicate** | `java.util.function` SAM `test(T) -> boolean`; used for filtering and validation. | [Module 16 Ch.02](16-lambdas-and-functional-programming/02-lambdas-and-functional-interfaces.md) |
 | **Function composition** | Chaining `Function` stages with `andThen` / `compose` or `Comparator`/`Predicate` combinators. | [Module 16 Ch.03](16-lambdas-and-functional-programming/03-method-references-and-composition.md) |
 | **Stream** | Lazy sequence of elements from a source, processed via intermediate and terminal operations (not a `Collection`). | [Module 17 Ch.01](17-stream-api/01-stream-fundamentals.md) |

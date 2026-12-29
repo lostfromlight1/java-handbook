@@ -1,0 +1,13 @@
+---
+description: When and how to compare Java with other languages in handbook chapters
+globs: "**/*.md"
+alwaysApply: false
+---
+
+# Language comparisons
+
+- Comparisons with Go, C#, or Python are **conditional**: include when the comparison teaches; omit with a review-checklist note when it does not.
+- Do not force another language into every paragraph. Use a short table when the contrast prevents a false friend.
+- A comparison must never replace a complete-enough Java explanation in the current chapter.
+- Link long comparisons to the appendix (`appendix/java-vs-go.md`, `java-vs-csharp.md`, `java-vs-python.md`) and keep chapter notes focused.
+- Prefer side-by-side code only when both snippets are correct for their language.

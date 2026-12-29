@@ -54,7 +54,7 @@ A `record` is a nominal, shallowly immutable data carrier: components in the hea
 
 Java always passes arguments by value. For reference types the value is a copy of the reference, not a deep copy of the object. Reassigning a parameter does not change the caller’s variable; mutating a shared object through that reference does.
 
-**Deeper:** [04-methods-and-functions/03-pass-by-value-and-stack-frames.md](../04-methods-and-functions/03-pass-by-value-and-stack-frames.md)
+**Deeper:** [Module 04 index](../04-methods-and-functions/README.md) (planned `06-pass-by-value.md`)
 
 ### Checked vs unchecked exceptions
 

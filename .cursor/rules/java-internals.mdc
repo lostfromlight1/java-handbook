@@ -1,22 +1,20 @@
 ---
 description: Spec vs HotSpot labeling for JVM, memory, GC, bytecode, and JMM topics
 globs:
-  - "**/25*/**"
-  - "**/26*/**"
-  - "**/27*/**"
-  - "**/28*/**"
-  - "**/jvm*/**"
-  - "**/concurrency*/**"
+  - "**/*jvm*"
   - "**/*memory*"
   - "**/*garbage*"
   - "**/*bytecode*"
+  - "**/*concurren*"
+  - "**/java-memory-model/**"
 alwaysApply: false
 ---
 
 # Java internals
 
 - Label every claim as JLS, JVMS requirement, HotSpot implementation detail, or general engineering advice.
-- Prefer practical experiments (javap, jcmd, GC logs, JFR) with recorded real output.
+- Prefer practical experiments (`javap`, `jcmd`, GC logs, JFR) with recorded real output.
 - Do not present HotSpot-specific behavior as universal JVM guarantees.
-- For concurrency and JMM: teach happens-before and visibility carefully; avoid folk theorems.
+- For concurrency and the JMM: teach happens-before and visibility carefully; avoid folk theorems.
 - Never invent benchmark numbers or diagnostic output.
+- Launch `java-internals-researcher` for Deep-dive / JVM / JMM / GC claims; skip it for pure syntax chapters.

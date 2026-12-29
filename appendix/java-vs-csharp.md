@@ -184,7 +184,7 @@ Learn Spring’s **IoC, proxies, bean lifecycle, and transactions** as Java-ecos
 1. **Properties vs getters:** Java uses methods (`getX`/`setX` or records’ accessors); fields are not C# properties.
 2. **`==` on references:** Reference identity unless operators overloaded (Java does not overload `==` for arbitrary types); use `equals` for logical equality ([Module 06](../06-classes-and-objects/04-equals-hashcode-and-tostring.md)).
 3. **Generics erasure:** CLR reification intuition fails for Java runtime casts and `new T()` restrictions ([Module 13](../13-generics/03-type-erasure-and-restrictions.md)).
-4. **`var`:** Local-variable type inference exists in both; Java `var` is still static typing ([Module 02](../02-java-fundamentals/04-type-conversion-and-inference.md)).
+4. **`var`:** Local-variable type inference exists in both; Java `var` is still static typing ([Module 02](../02-java-fundamentals/README.md); rewritten `var` chapter planned).
 5. **Nullable reference types:** C#’s compiler feature is stronger than Java’s historical model; Java relies on discipline, annotations, Optional, and analysis tools ([Module 18](../18-optional-and-null-handling/README.md)).
 
 ---

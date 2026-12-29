@@ -245,7 +245,7 @@ int next = total + 1;   // NPE on unboxing
 - Null-check wrappers before unboxing.
 - Be careful with generic collections of wrappers (`List<Integer>` can hold `null`).
 
-**Depth:** [02-java-fundamentals/04-type-conversion-and-inference.md](../02-java-fundamentals/04-type-conversion-and-inference.md), [common-errors.md](common-errors.md) §1
+**Depth:** [02-java-fundamentals/02-primitive-types.md](../02-java-fundamentals/02-primitive-types.md); conversion chapter planned as Module 02 Chapter 07. See also [common-errors.md](common-errors.md) §1
 
 ---
 

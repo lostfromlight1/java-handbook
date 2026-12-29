@@ -37,9 +37,9 @@ After completing this chapter, you should be able to:
 
 ## 2. Prerequisites
 
-- **Classes and objects** — fields, constructors, methods, `final` references ([Module 04 Ch.04](../04-methods-and-functions/04-static-instance-and-method-references.md)).
+- **Classes and objects** — fields, constructors, methods, `final` references ([Module 04](../04-methods-and-functions/README.md)).
 - **Inheritance intro** — [03-inheritance-and-polymorphism-intro.md](03-inheritance-and-polymorphism-intro.md) for is-a contrast.
-- **References** — a variable holds a reference to an object; assignment copies the reference ([03-pass-by-value-and-stack-frames.md](../04-methods-and-functions/03-pass-by-value-and-stack-frames.md)).
+- **References** — a variable holds a reference to an object; assignment copies the reference ([Module 04](../04-methods-and-functions/README.md)).
 - **Arrays** — fixed-size `OrderLine[]` buffer in the demo (resizable collections in Module 12).
 
 ## 3. Why This Concept Exists

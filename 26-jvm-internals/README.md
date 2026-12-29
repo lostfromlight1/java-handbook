@@ -1,21 +1,28 @@
 # Module 26 — JVM Internals
 
-**Status:** Completed — **Deep-dive expansion** 2026-11-11 (EXPAND-PRESERVE; Temurin 21.0.12.1 demos re-verified)
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-**Chapter profile:** Deep-dive (Levels 3–4) — JVMS vs HotSpot labeling, Mechanism sections, Verified `examples/jvm/*` demos.
+**Prerequisites:** M01, M25. Label JVMS vs HotSpot.  
+**Planned chapters:** 8  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-| # | Chapter | Status | ~Lines (after) |
-|---|---------|--------|----------------|
-| 01 | [JVM Architecture](01-jvm-architecture.md) | Completed | 347 |
-| 02 | [Class Loading and Linking](02-class-loading-and-linking.md) | Completed | 332 |
-| 03 | [Bytecode and Execution](03-bytecode-and-execution.md) | Completed | 342 |
-| 04 | [Runtime Data Areas](04-runtime-data-areas.md) | Completed | 318 |
-| 05 | [Diagnostics and Agents](05-diagnostics-and-agents.md) | Completed | 329 |
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Before expansion (2026-11-10):** chapters were ~48–85 lines each.
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-jvm-architecture.md` | JVM architecture | Deep-dive | Levels 3–4 | Spec machine vs HotSpot | — | Not started |
+| 02 | `02-compilation-to-bytecode.md` | Compilation to Bytecode | Deep-dive | Levels 3–4 | `javac` → class file | JIT (M28) | Not started |
+| 03 | `03-class-loading.md` | Class Loading | Deep-dive | Levels 3–4 | Loaders; parent delegation | JPMS loaders (M29) | Not started |
+| 04 | `04-linking-and-initialization.md` | Linking and Initialization | Deep-dive | Levels 3–4 | Verify, prepare, resolve, `<clinit>` | — | Not started |
+| 05 | `05-bytecode-and-execution.md` | Bytecode and Execution | Deep-dive | Levels 3–4 | Stack machine; common opcodes | Agents (M50) | Not started |
+| 06 | `06-runtime-data-areas.md` | Runtime Data Areas | Deep-dive | Levels 3–4 | Heap, stacks, metaspace, PC | GC (M27) | Not started |
+| 07 | `07-native-methods-and-jni-overview.md` | Native methods and JNI overview | Deep-dive | Levels 3–4 | Native boundary; why FFM exists | FFM (M50) | Not started |
+| 08 | `08-jvm-diagnostics-introduction.md` | JVM diagnostics introduction | Deep-dive | Levels 3–4 | `jcmd`, thread dumps intro | Full debugging (M31) | Not started |
 
-**Prerequisites:** Modules 01, 25; bytecode intro from Module 01.
+**Assessment:** write after all planned chapters in this module are `Completed`: [26-jvm-internals-assessment.md](../assessments/module-assessments/26-jvm-internals-assessment.md)
 
-**Examples:** `examples/jvm/jvm-architecture-demo`, `class-loading-demo`, `bytecode-demo`, `runtime-data-areas-demo`, `diagnostics-demo` — compile/run verified 2026-11-11.
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
 
-**Assessment:** [26-jvm-internals-assessment.md](../assessments/module-assessments/26-jvm-internals-assessment.md)
+**Next module in study order:** [27-garbage-collection](../27-garbage-collection/README.md)

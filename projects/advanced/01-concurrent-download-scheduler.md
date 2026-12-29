@@ -36,8 +36,8 @@ Schedule N URL fetches with bounded parallelism using `ExecutorService`, report 
 
 ## Starter hints
 
-- [http-client-demo](../../examples/networking/http-client-demo/) for client builder.
-- [executors-futures-demo](../../examples/core-java/executors-futures-demo/).
+- Build the HTTP client with `HttpClient.newBuilder()`.
+- Run downloads with an executor and collect each result as a future.
 
 ## Verification steps
 
@@ -50,4 +50,4 @@ Compare `-Dvirtual=true` vs platform threads on I/O-heavy list (document observa
 
 ## Extension
 
-Circuit breaker from [circuit-breaker-demo](../../examples/resilience/circuit-breaker-demo/).
+Add a circuit breaker that stops calling a host after repeated failures.

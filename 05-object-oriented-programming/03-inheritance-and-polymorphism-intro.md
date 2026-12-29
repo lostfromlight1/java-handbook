@@ -39,9 +39,9 @@ After completing this chapter, you should be able to:
 
 ## 2. Prerequisites
 
-- **Classes and objects** — fields, constructors, `this`, instance methods ([01-oop-fundamentals.md](01-oop-fundamentals.md), [02-encapsulation-and-abstraction.md](02-encapsulation-and-abstraction.md); also [Module 04 Ch.04](../04-methods-and-functions/04-static-instance-and-method-references.md)).
-- **Methods** — declarations, `return`, calling conventions ([01-methods-basics.md](../04-methods-and-functions/01-methods-basics.md)).
-- **Overloading** — same class, different parameter lists ([02-overloading-varargs-and-recursion.md](../04-methods-and-functions/02-overloading-varargs-and-recursion.md)); contrast with overriding here.
+- **Classes and objects** — fields, constructors, `this`, instance methods ([01-oop-fundamentals.md](01-oop-fundamentals.md), [02-encapsulation-and-abstraction.md](02-encapsulation-and-abstraction.md); also [Module 04](../04-methods-and-functions/README.md)).
+- **Methods** — declarations, `return`, calling conventions ([01-method-declarations.md](../04-methods-and-functions/01-method-declarations.md)).
+- **Overloading** — same class, different parameter lists ([Module 04](../04-methods-and-functions/README.md)); contrast with overriding here.
 - **Arrays** — `Employee[] team` in the demo (Module 02+ array basics).
 
 Brief refresher: an **object** is a value of a class type created with `new`. A **reference** variable (`Employee e`) holds a pointer to an object. That reference has a **compile-time type** (what the variable is declared as) and a **runtime type** (what `new` actually constructed)—polymorphism lives in that gap.

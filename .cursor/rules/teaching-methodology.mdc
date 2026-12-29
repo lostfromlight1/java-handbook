@@ -1,26 +1,21 @@
 ---
-description: Beginner accessibility, progressive teaching, and Revision and Mastery for dual-track handbook chapters
-globs:
-  - "0*/**/*.md"
-  - "1*/**/*.md"
-  - "2*/**/*.md"
-  - "3*/**/*.md"
-  - "4*/**/*.md"
-  - "5*/**/*.md"
+description: Depth profiles, progressive teaching, and dual-track pedagogy for curriculum chapters
+globs: "{0,1,2,3,4,5}*/**/*.md"
 alwaysApply: false
 ---
 
 # Teaching methodology
 
-- Track A: explain every prerequisite concept before depending on it; no unexplained jargon.
+- Primary audience is dual-track: beginners need every term defined; experienced developers need Revision and Mastery and real mechanism. Teach Java on its own terms.
 - Track B: major / Technical / Deep-dive chapters include a **Revision and Mastery** section with common gaps and advanced questions.
-- Use simple examples first, then realistic engineering scenarios; explain important lines and why the example is written that way.
-- When a related idea first appears (JVM, GC, thread, generics, DI, streams, etc.), give a minimum viable explanation immediately, even if a later chapter goes deeper.
-- Teach Mechanism and Execution Flow between concept and internals when the topic has a real pipeline or object graph.
+- Use writing dimensions when warranted: Conceptual → Language-level → Practical → Internal → Professional (complements Levels 1–4 quality outcomes).
+- Use simple examples first, then realistic scenarios; explain important lines and why the example is written that way.
+- When a related idea first appears (JVM, class, interface, exception, thread, generic, etc.), give a minimum viable explanation immediately, even if a later chapter goes deeper.
+- Teach Mechanism and Execution Flow between concept and internals when the topic has a real pipeline, object graph, or runtime interaction.
 - Separate exercises from solutions; solutions must include reasoning, not code-only answers.
-- Core Java and foundations before Spring Boot and heavy framework material.
-- When teaching frameworks, explain underlying Java mechanisms (interfaces, reflection, proxies, etc.) before annotation recipes.
+- Core Java and foundations before Spring Boot and heavy framework stacks.
 - Apply chapter profiles and Mandatory Depth Review Levels 1–4: do not leave mechanism-heavy topics at awareness-only Level 1.
 - Preserve dual-audience value: accessible for beginners, technically meaningful for experienced developers.
-- Expand existing useful content rather than rewriting whole chapters without cause.
+- Expand or rewrite to the depth bar; do not pad thin chapters with filler sections.
 - Editorial judgment: do not force identical structure/depth for simple vs deep-dive topics.
+- Modules must be split finely enough that each chapter can reach its depth target. Do not compress a module into two or three overview chapters.

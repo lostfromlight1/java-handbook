@@ -34,7 +34,7 @@ Manage students and assignment scores from the terminal; compute averages and le
 
 ## Starter hints
 
-- Reuse [scoreboard](../../examples/beginner/scoreboard/) averaging pattern.
+- Compute the average from the stored scores.
 - `Collections.max` with `Comparator` for top student.
 
 ## Verification steps

@@ -1,18 +1,27 @@
 # Module 47 — Observability and Monitoring
 
-**Status:** Completed — fourth EXPAND-PRESERVE deepen pass 2026-11-11 (Technical Levels 2–3).  
-**Last reviewed:** 2026-11-11  
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Status |
-|---|---------|--------|
-| 01 | [Logging, Metrics, and Tracing](01-logging-metrics-and-tracing.md) | Completed |
-| 02 | [OpenTelemetry and Prometheus](02-opentelemetry-and-prometheus.md) | Completed |
-| 03 | [SLOs and Incidents](03-slos-and-incidents.md) | Completed |
+**Prerequisites:** M31, M37, M44.  
+**Planned chapters:** 7  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** Modules 31, 37, 44–45 helpful; Module 46 for load-test/SLO linkage.
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Assessment:** [47-observability-assessment.md](../assessments/module-assessments/47-observability-assessment.md)
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-logging.md` | Logging | Technical | Levels 2–3 | Structured logs; levels; PII | — | Not started |
+| 02 | `02-metrics.md` | Metrics | Technical | Levels 2–3 | Counters/gauges/histograms | — | Not started |
+| 03 | `03-tracing.md` | Tracing | Technical | Levels 2–3 | Spans; context propagation | M44 intro | Not started |
+| 04 | `04-correlation.md` | Correlation | Technical | Levels 2–3 | Request ids across logs/metrics/traces | — | Not started |
+| 05 | `05-opentelemetry.md` | OpenTelemetry | Technical | Levels 2–3 | OTel model for Java | Vendor APM products | Not started |
+| 06 | `06-prometheus.md` | Prometheus | Technical | Levels 2–3 | Pull metrics; Boot/Micrometer | — | Not started |
+| 07 | `07-slos-and-incidents.md` | Slos and Incidents | Technical | Levels 2–3 | SLI/SLO; error budgets | Incident command depth | Not started |
 
-**Examples:** [structured-logging-demo](../examples/observability/structured-logging-demo/) — Verified on Oracle JDK 21.0.9 (2026-11-11; matches prior Temurin baseline fields): `event=order.placed`; `structured-logging=ok` (timestamps/`Map.of` order may vary).
+**Assessment:** write after all planned chapters in this module are `Completed`: [47-observability-and-monitoring-assessment.md](../assessments/module-assessments/47-observability-and-monitoring-assessment.md)
 
-**Depth note (fourth deepen 2026-11-11):** Textbook-depth expansions of pillars, OTel/Prometheus architecture, and SLO/incident mechanisms. OTel collector lab remains optional; no fabricated scrape/OTLP Verified output.
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
+
+**Next module in study order:** [48-devops-and-deployment](../48-devops-and-deployment/README.md)

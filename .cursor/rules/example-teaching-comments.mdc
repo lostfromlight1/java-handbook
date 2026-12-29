@@ -1,0 +1,30 @@
+---
+description: Require detailed teaching comments in handbook examples under examples/
+globs: "examples/**/*.java"
+alwaysApply: false
+---
+
+# Example teaching comments
+
+Handbook Java under `examples/` is a **textbook artifact**, not production-minimal code. Readers often open the file without the chapter prose.
+
+## Required style
+
+- Add **detailed `//` teaching comments** that explain what each important construct is, why it is there, and how it behaves.
+- Comment **type purpose**, **each import’s role**, **fields and constructors**, **non-obvious APIs**, **control-flow wiring**, and **demo shortcuts vs production** (swallowed exceptions, missing timeouts, no resource close, hardcoded ports).
+- Prefer short comment blocks above a construct over unexplained dense code.
+- Explain unfamiliar Java ideas on first use in that file (checked exceptions, autoboxing, `equals`/`hashCode`, try-with-resources, etc.).
+- Keep comments accurate for **Java 21**. Do not invent APIs or semantics.
+- After commenting, code must still compile and run when presented as a Verified example.
+
+## Do not
+
+- Leave new or substantially rewritten `examples/**/*.java` as uncommented “clean production” snippets.
+- Write noise comments that only restate the code (`// increment i`, `// return result`).
+- Put secrets, long chapter essays, or broken markdown inside `.java` files.
+- Quietly change teaching behavior without updating the chapter’s Verified output / labels.
+- Commit `.class` files or `target/` output as teaching artifacts.
+
+## In-chapter snippets
+
+Short fenced snippets inside `.md` chapters may stay lightly commented when the surrounding prose already explains them. Prefer full teaching comments in the linked `examples/` programs.

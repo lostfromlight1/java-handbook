@@ -1,16 +1,14 @@
 # Progress Tracker
 
 **Target Java version:** 21 LTS  
-**Validation JDK (Phase 1):** Oracle JDK 21.0.9 (`javac 21.0.9`)  
-**Module 04 validation JDK:** Temurin 21.0.12.1 (`javac 21.0.12.1`)  
-**Quality-pass JDK check (2026-11-10):** Temurin 21.0.12.1 (language-level rechecks; Phase 1 example outputs remain those recorded on 21.0.9)  
-**Last updated:** 2026-11-11 (Appendix Completed; Modules 46–52 fourth EXPAND-PRESERVE deepen; curriculum through M53)
+**Validation JDK (rebuild):** Oracle JDK 21.0.9 (`javac 21.0.9`)  
+**Last updated:** 2026-12-29 (Phase 3: Module 04 chapter 03 Completed on Oracle JDK 21.0.9. Next: Module 04 chapter 04.)
 
 ## Status values
 
 `Not started` · `In progress` · `Drafted` · `Needs review` · `Needs revision` · `Completed`
 
-Only mark `Completed` after the quality checklist in `DOCUMENTATION-STANDARDS.md` passes.
+Only mark `Completed` after the depth gate, Mandatory Depth Review, presentation quality, and checklist in `DOCUMENTATION-STANDARDS.md` pass.
 
 ---
 
@@ -19,1167 +17,1098 @@ Only mark `Completed` after the quality checklist in `DOCUMENTATION-STANDARDS.md
 | Item | Status | Notes |
 |------|--------|-------|
 | Repository structure | Completed | Modules 00–53 indexes; examples; assessments; projects |
-| DOCUMENTATION-STANDARDS.md | Completed | Profiles, Mechanism flow, verification labels, source hierarchy, M17 pilot lessons (2026-11-10) |
-| README / CONTRIBUTING / GLOSSARY / REFERENCES | Completed | Glossary seeded from Ch.01; README/CONTRIBUTING aligned to teaching standards |
-| LEARNING-ROADMAP.md | Completed | Dual tracks + dependency map + progressive-explanation table |
-| Templates | Completed | chapter template updated for standalone / progressive teaching |
-| Cursor rules | Completed | 6 rules updated for depth / standalone / progressive teaching |
-| Cursor agents | Completed | 7 agents updated to match new standards |
-| java-documentation skill | Completed | SKILL + review-checklist expanded |
-| Diagnostic framework | Completed | README + scoring + area index |
-| appendix/java-version-history.md | Completed | LTS narrative + policy 2026-11-11 |
+| DOCUMENTATION-STANDARDS.md | Completed | Phase 1 rebuild 2026-12-28 |
+| README / CONTRIBUTING / GLOSSARY / REFERENCES | In progress | README start-here updated for the new map; CONTRIBUTING still describes the pre-rebuild deepen workflow |
+| LEARNING-ROADMAP.md | Completed | Phase 2 dense map accepted 2026-12-28; Module 00 skipped for now |
+| Templates | Completed | Chapter template updated in phase 1 |
+| Cursor rules | Completed | 2026-12-28 rebuild workflow |
+| Cursor agents | Completed | curriculum-architect, java-instructor, java-internals-researcher, documentation-reviewer, backend-engineer |
+| java-documentation skill | Completed | 2026-12-28 speed pipeline and rebuild plan |
+| Rebuild plan | In progress | Phase 3/4: Modules 01–03 Completed; Module 04 chapters 01–03 Completed; next Module 04 chapter 04 |
+| Pre-rebuild chapters | Historical | Delete old chapter files as rewritten replacements land. Modules 01 and 02 old chapter files removed 2026-12-28. Later modules still have old files until rewritten |
+| Diagnostic framework | Completed | README + scoring + area index (pre-rebuild; remap after rewritten chapters exist) |
+| appendix/java-version-history.md | Completed | Pre-rebuild appendix; not rewritten in phase 2 |
 | Git initialized | Completed | Local only; no remote required |
 
 ---
 
 ## Appendix
 
+Appendix files are out of scope for the rebuild until a later pass. Status below is historical, not a claim that comparisons already match the new chapter map.
+
 | Document | Status | Review | Outstanding |
 |----------|--------|--------|-------------|
-| java-version-history.md | Completed | Expanded 2026-11-11 (policy + LTS 8/11/17/21/25 highlights; preview policy; validation JDK) | — |
-| java-quick-reference.md | Completed | Created 2026-11-11 (Java 21 syntax/API cheat sheet; links to chapters) | — |
-| jvm-reference.md | Completed | EXPAND-PRESERVE 2026-11-11 (GC comparison, `-XX` warnings, jcmd recipes; HotSpot vs JVMS) | — |
-| common-errors.md | Completed | Created 2026-11-11 (NPE, CME, classloading, OOME/SOE, equals/hashCode, checked, autobox, switch) | — |
-| interview-glossary.md | Completed | EXPAND-PRESERVE 2026-11-11 (false sharing, biased locking historical, pools, N+1, idempotency, circuit breaker) | — |
-| java-vs-go.md | Completed | EXPAND-PRESERVE 2026-11-11 (Illustrative snippets, migration mistakes, tooling depth) | — |
-| java-vs-csharp.md | Completed | EXPAND-PRESERVE 2026-11-11 (Illustrative snippets, migration mistakes, tooling depth) | — |
-| java-vs-python.md | Completed | EXPAND-PRESERVE 2026-11-11 (Illustrative snippets, migration mistakes; CPython GIL labels) | — |
+| java-version-history.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+| java-quick-reference.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+| jvm-reference.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+| common-errors.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+| interview-glossary.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+| java-vs-go.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+| java-vs-csharp.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+| java-vs-python.md | Completed | Historical pre-rebuild 2026-11-11 | Remap links after new chapters exist |
+
+---
+
+## Pre-rebuild archive
+
+Before 2026-12-28, `PROGRESS.md` listed Modules 00–53 as `Completed` under the old thin curriculum (typically 2–5 chapters per module). Those old `Completed` rows are **historical**. Old chapter files are deleted as each rewritten replacement lands. Modules 00 and 03–53 still keep old files until that module is rewritten.
+
+Do not copy old Completed rows forward. Rewrite each module one chapter at a time after the map is accepted.
+
+**New map:** 455 planned chapters across 54 modules. All rows below are `Not started`.
 
 ---
 
 ## Module 00 — Programming Foundations
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-what-is-programming-and-what-is-java.md](00-programming-foundations/01-what-is-programming-and-what-is-java.md) | Completed | Standards-alignment pass 2026-11-10 (Temurin re-verify) | — |
-| [02-how-computers-execute-programs.md](00-programming-foundations/02-how-computers-execute-programs.md) | Completed | Standards-alignment pass 2026-11-10 (Temurin re-verify) | — |
-| [03-algorithms-and-problem-solving.md](00-programming-foundations/03-algorithms-and-problem-solving.md) | Completed | Standards-alignment pass 2026-11-10 (Temurin re-verify) | — |
-| [04-data-and-basic-structures.md](00-programming-foundations/04-data-and-basic-structures.md) | Completed | Standards-alignment pass 2026-11-10 (Temurin re-verify) | — |
-| [05-complexity-and-debugging-mindset.md](00-programming-foundations/05-complexity-and-debugging-mindset.md) | Completed | Standards-alignment pass 2026-11-10 (Temurin re-verify) | — |
-| [Module assessment](assessments/module-assessments/00-programming-foundations-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-what-is-programming.md` | Conceptual | Not started | — | Teach now: Programs, instructions, input/process/output, what a developer does |
+| `02-how-computers-execute-programs.md` | Conceptual | Not started | — | Teach now: CPU, memory, fetch/execute, compiled vs interpreted at orientation level |
+| `03-source-compilation-and-runtime.md` | Conceptual | Not started | — | Teach now: Source → compiler → runnable artifact → runtime; errors vs crashes |
+| `04-command-line-and-files.md` | Conceptual | Not started | — | Teach now: Terminal, paths, files vs folders, running a command |
+| `05-algorithms-and-problem-solving.md` | Conceptual | Not started | — | Teach now: Steps, decomposition, correctness, worked examples without Java |
+| `06-data-values-and-structures.md` | Conceptual | Not started | — | Teach now: Values, names, lists/maps as ideas, why structure matters |
+| `07-complexity-introduction.md` | Conceptual | Not started | — | Teach now: “How work grows,” linear vs nested loops as cost, not Big-O proofs |
+| `08-debugging-and-correctness.md` | Conceptual | Not started | — | Teach now: Bugs, expected vs actual, reading a failure, testing as checking |
+| `09-languages-and-why-java.md` | Conceptual | Not started | — | Teach now: Why languages exist; Java’s role (portable, typed, ecosystem) |
+| `10-worked-problem-walkthrough.md` | Conceptual | Not started | — | Teach now: One full problem: understand → plan → trace → check |
+| [Module assessment](assessments/module-assessments/00-programming-foundations-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `examples/beginner/hello-world` | `Hello, Java!` |
-| `examples/beginner/execution-order` | Ordered prints 1–6 as documented |
-| `examples/beginner/find-max` | `Maximum score: 91` |
-| `examples/beginner/scoreboard` | Names/scores + average `91.66666666666667` |
-| `examples/beginner/debug-off-by-one` | Bug `10`, fixed `15` |
-
-**Module 00 status:** Completed  
-**Next recommended chapter after M00:** Module 01 (Completed below)
+**Module 00 status:** Not started (10 planned chapters)  
+**Next recommended:** wait for map acceptance, then Module 00 chapter 01.
 
 ---
 
 ## Module 01 — Introduction to Java
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-jdk-jre-jvm-and-tooling.md](01-java-getting-started/01-jdk-jre-jvm-and-tooling.md) | Completed | Standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [02-installing-java-and-environment.md](01-java-getting-started/02-installing-java-and-environment.md) | Completed | Standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [03-ide-and-command-line-workflow.md](01-java-getting-started/03-ide-and-command-line-workflow.md) | Completed | Standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [04-first-java-program-deep-dive.md](01-java-getting-started/04-first-java-program-deep-dive.md) | Completed | Standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [05-project-structure-and-jshell.md](01-java-getting-started/05-project-structure-and-jshell.md) | Completed | Standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [Module assessment](assessments/module-assessments/01-java-getting-started-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| [01-what-is-java.md](01-java-getting-started/01-what-is-java.md) | Conceptual | Completed | Reviewer pass 2026-12-28; blockers patched. Verified on Oracle JDK 21.0.9 | — |
+| [02-history-and-design-philosophy.md](01-java-getting-started/02-history-and-design-philosophy.md) | Conceptual | Completed | Reviewer pass 2026-12-28; Java 1.0 date patched. Verified HistoryRuntime | — |
+| [03-java-versus-other-languages.md](01-java-getting-started/03-java-versus-other-languages.md) | Conceptual | Completed | Reviewer pass 2026-12-28. Verified JavaOnItsOwnTerms; other-language snippets Illustrative | — |
+| [04-jdk-jre-and-jvm.md](01-java-getting-started/04-jdk-jre-and-jvm.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified JdkRuntimeJvm + javap excerpt | — |
+| [05-installing-jdk-21.md](01-java-getting-started/05-installing-jdk-21.md) | Conceptual | Completed | Reviewer pass 2026-12-28. Verified install checks on Oracle JDK 21.0.9 | — |
+| [06-javac-java-and-jshell.md](01-java-getting-started/06-javac-java-and-jshell.md) | Technical | Completed | Reviewer pass 2026-12-28; JShell transcript patched. Verified compile/run + jshell | — |
+| [07-first-program-and-main.md](01-java-getting-started/07-first-program-and-main.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified FirstProgram with and without args | — |
+| [08-packages-classpath-and-project-layout.md](01-java-getting-started/08-packages-classpath-and-project-layout.md) | Technical | Completed | Reviewer pass 2026-12-28; sources taught, ternary removed. Verified packages-layout | — |
+| [09-compiler-errors-and-reading-programs.md](01-java-getting-started/09-compiler-errors-and-reading-programs.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified ReadPrograms + javac error transcripts | — |
+| [Module assessment](assessments/module-assessments/01-java-getting-started-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate | — |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `examples/beginner/runtime-info` | `java.version = 21.0.9`, `java.home` = jdk-21 |
-| `examples/beginner/args-echo` | 0 args tip; 3 args `hello`/`Java`/`21` |
-| `examples/beginner/main-deep-dive` | exits 1 / 2 / 0 as documented |
-| `examples/beginner/classpath-demo` | `Hello, Handbook!` with `-d out` / `-cp out` |
-
-**Module 01 status:** Completed  
-**Next recommended chapter after M01:** Module 02 (Completed below)
+**Module 01 status:** Completed (9 of 9 rewritten chapters + assessment)  
+**Next recommended:** Module 04 chapter 04 `04-varargs.md`
 
 ---
 
 ## Module 02 — Java Fundamentals
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-variables-and-types.md](02-java-fundamentals/01-variables-and-types.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | References, defaults, overflow, autoboxing |
-| [02-operators-and-expressions.md](02-java-fundamentals/02-operators-and-expressions.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | Precedence, short-circuit, `==`/`equals` |
-| [03-scope-naming-and-comments.md](02-java-fundamentals/03-scope-naming-and-comments.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | Shadowing, Javadoc, parameter scope |
-| [04-type-conversion-and-inference.md](02-java-fundamentals/04-type-conversion-and-inference.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | Widening ladder, `var` failures, casts |
-| [Module assessment](assessments/module-assessments/02-java-fundamentals-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| [01-identifiers-keywords-and-comments.md](02-java-fundamentals/01-identifiers-keywords-and-comments.md) | Conceptual | Completed | Reviewer pass 2026-12-28; char-literal and yield explain-before-use patched. Verified IdentifiersKeywordsComments + javac traps | — |
+| [02-primitive-types.md](02-java-fundamentals/02-primitive-types.md) | Technical | Completed | Reviewer pass 2026-12-28; cast/BYTES explain-before-use and type-table markdown patched. Verified PrimitiveTypes + javac errors | — |
+| [03-literals-and-variables.md](02-java-fundamentals/03-literals-and-variables.md) | Technical | Completed | Reviewer pass 2026-12-28; initialization vs assignment definitions patched. Verified LiteralsAndVariables + javac errors | — |
+| [04-numeric-types-and-overflow.md](02-java-fundamentals/04-numeric-types-and-overflow.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified NumericTypesOverflow + integer divide-by-zero runtime failure | — |
+| [05-booleans-chars-and-unicode.md](02-java-fundamentals/05-booleans-chars-and-unicode.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified BooleansCharsUnicode + javac traps | — |
+| [06-strings-introduction.md](02-java-fundamentals/06-strings-introduction.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified StringsIntroduction + null NPE + javac trap | — |
+| [07-type-conversion-and-casting.md](02-java-fundamentals/07-type-conversion-and-casting.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified TypeConversionCasting + parseInt failure + javac traps | — |
+| [08-operators-and-expressions.md](02-java-fundamentals/08-operators-and-expressions.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified OperatorsExpressions + javac traps | — |
+| [09-var-and-type-inference.md](02-java-fundamentals/09-var-and-type-inference.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified VarTypeInference + javac traps + array/for probes | — |
+| [10-final-and-constants.md](02-java-fundamentals/10-final-and-constants.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified FinalAndConstants + javac traps | — |
+| [11-scope-shadowing-and-blocks.md](02-java-fundamentals/11-scope-shadowing-and-blocks.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified ScopeShadowingBlocks + javac traps | — |
+| [12-console-input-and-output.md](02-java-fundamentals/12-console-input-and-output.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified ConsoleIo + probes + runtime/javac failures | — |
+| [13-wrapper-types-and-boxing.md](02-java-fundamentals/13-wrapper-types-and-boxing.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified WrapperBoxing + probes + unbox NPE + javac traps | — |
+| [14-statements-expressions-and-blocks.md](02-java-fundamentals/14-statements-expressions-and-blocks.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified StatementsExpressionsBlocks + if(false) + javac traps | — |
+| [Module assessment](assessments/module-assessments/02-java-fundamentals-assessment.md) | — | Completed | Rewritten for chapters 01–14; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `examples/core-java/primitives-demo` | All primitive samples + String printed |
-| `examples/core-java/operators-demo` | `a/b=3`, precedence 14/20, postfix/prefix `++` |
-| `examples/core-java/scope-demo` | Block/loop scope as documented |
-| `examples/core-java/conversion-demo` | widen 42.0; narrow 3; `5/2=2`; `5/2.0=2.5`; var |
-
-**Module 02 status:** Completed  
-**Next recommended chapter after M02:** Module 03 (Completed below)
+**Module 02 status:** Completed (14 of 14 rewritten chapters Completed; assessment written)  
+**Next recommended:** `04-methods-and-functions/04-varargs.md`
 
 ---
 
 ## Module 03 — Control Flow
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-conditionals.md](03-control-flow/01-conditionals.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | Grades, guards, ternary guidance |
-| [02-switch-and-switch-expressions.md](03-control-flow/02-switch-and-switch-expressions.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | Fall-through, exhaustiveness, `yield` |
-| [03-loops.md](03-control-flow/03-loops.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | Continue/break walk-through, labels |
-| [04-branching-and-pattern-matching.md](03-control-flow/04-branching-and-pattern-matching.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | Sealed Shape, `when`, dominance |
-| [Module assessment](assessments/module-assessments/03-control-flow-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| [01-boolean-conditions.md](03-control-flow/01-boolean-conditions.md) | Technical | Completed | Reviewer pass 2026-12-28; precedence and NaN cite patched. Verified BooleanConditions + javac traps + unbox NPE | — |
+| [02-if-else.md](03-control-flow/02-if-else.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified IfElse + javac traps | — |
+| [03-nested-and-else-if.md](03-control-flow/03-nested-and-else-if.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified NestedElseIf + javac traps | — |
+| [04-switch-statements.md](03-control-flow/04-switch-statements.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified SwitchStatements + javac traps + null selector NPE | — |
+| [05-switch-expressions.md](03-control-flow/05-switch-expressions.md) | Technical | Completed | Reviewer Needs revision, then re-review pass 2026-12-28; MatchException residual scoped to switch expressions and enhanced statements. Verified SwitchExpressions + javac traps + null selector NPE | — |
+| [06-while-and-do-while.md](03-control-flow/06-while-and-do-while.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified WhileDoWhile + javac traps | — |
+| [07-for-loops.md](03-control-flow/07-for-loops.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified ForLoops + javac traps | — |
+| [08-enhanced-for.md](03-control-flow/08-enhanced-for.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified EnhancedFor + javac traps + null array NPE | — |
+| [09-break-continue-and-labels.md](03-control-flow/09-break-continue-and-labels.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified BreakContinueLabels + javac traps | — |
+| [10-pattern-matching-in-switch-intro.md](03-control-flow/10-pattern-matching-in-switch-intro.md) | Technical | Completed | Reviewer pass 2026-12-28; `case null, default` ordering confirmed against JLS §14.11.1 and javac. Verified PatternMatchingSwitch + javac traps + null selector NPE | — |
+| [Module assessment](assessments/module-assessments/03-control-flow-assessment.md) | — | Completed | Rewritten for chapters 01–10; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `conditionals-demo` | score 85 → grade B |
-| `switch-demo` | MON → weekday; label two |
-| `loops-demo` | for/while/continue-break as documented |
-| `pattern-control-demo` | patterns + sealed shape areas |
-
-**Module 03 status:** Completed  
-**Next recommended chapter:** Module 04 (see below)
+**Module 03 status:** Completed (10 of 10 rewritten chapters Completed; assessment written)  
+**Next recommended:** `04-methods-and-functions/04-varargs.md`
 
 ---
 
-## Module 04 — Methods and Functions
+## Module 04 — Methods
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-methods-basics.md](04-methods-and-functions/01-methods-basics.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [02-overloading-varargs-and-recursion.md](04-methods-and-functions/02-overloading-varargs-and-recursion.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [03-pass-by-value-and-stack-frames.md](04-methods-and-functions/03-pass-by-value-and-stack-frames.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [04-static-instance-and-method-references.md](04-methods-and-functions/04-static-instance-and-method-references.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [Module assessment](assessments/module-assessments/04-methods-and-functions-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| [01-method-declarations.md](04-methods-and-functions/01-method-declarations.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified MethodDeclarations + javac traps | — |
+| [02-parameters-and-return-values.md](04-methods-and-functions/02-parameters-and-return-values.md) | Technical | Completed | Reviewer pass 2026-12-28. Verified ParametersAndReturns + javac traps | — |
+| [03-overloading.md](04-methods-and-functions/03-overloading.md) | Technical | Completed | Reviewer pass 2026-12-29. Verified Overloading + javac traps | — |
+| `04-varargs.md` | Technical | Not started | — | Teach now: `...`; array view; overload pitfalls |
+| `05-recursion.md` | Technical | Not started | — | Teach now: Base case, stack growth, when a loop is better |
+| `06-pass-by-value.md` | Technical | Not started | — | Teach now: Java is pass-by-value; primitives vs references |
+| `07-stack-frames-and-call-stack.md` | Technical | Not started | — | Teach now: Call stack, frames, `StackOverflowError` |
+| `08-static-and-instance-methods.md` | Technical | Not started | — | Teach now: `static` vs instance; calling rules; `main` is static |
+| `09-method-contracts-and-javadoc.md` | Technical | Not started | — | Teach now: Preconditions, Javadoc as contract |
+| `10-method-design.md` | Technical | Not started | — | Teach now: Small methods, naming, command vs query |
+| [Module assessment](assessments/module-assessments/04-methods-and-functions-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `methods-basics-demo` | greet Ada; sum 8; passing/failing; clamp 100/0 |
-| `overloading-demo` | max 9/9/2.25; join; factorial 120; sumTo 10 |
-| `pass-by-value-demo` | x=10; nums[0]=100; sb=Hi!; s=hello |
-| `static-instance-demo` | ids 1–2; ticks 2/1; ADA/LIN/ZOE; sum 6 |
-
-**Module 04 status:** Completed  
-**Next recommended chapter:** Module 05 (Completed below)
+**Module 04 status:** In progress (3 of 10 rewritten chapters Completed)  
+**Next recommended:** `04-methods-and-functions/04-varargs.md`
 
 ---
 
 ## Module 05 — Object-Oriented Programming
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-oop-fundamentals.md](05-object-oriented-programming/01-oop-fundamentals.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [02-encapsulation-and-abstraction.md](05-object-oriented-programming/02-encapsulation-and-abstraction.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [03-inheritance-and-polymorphism-intro.md](05-object-oriented-programming/03-inheritance-and-polymorphism-intro.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [04-composition-and-object-relationships.md](05-object-oriented-programming/04-composition-and-object-relationships.md) | Completed | standards-alignment pass 2026-11-10 Temurin re-verify | — |
-| [Module assessment](assessments/module-assessments/05-object-oriented-programming-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-object-oriented-programming.md` | Technical | Not started | — | Teach now: Why objects; vs only functions; Java’s OOP bias |
+| `02-objects-state-and-behavior.md` | Technical | Not started | — | Teach now: State + behavior; identity vs values |
+| `03-classes-as-blueprints.md` | Technical | Not started | — | Teach now: Class vs object; creating instances |
+| `04-messages-and-method-calls-on-objects.md` | Technical | Not started | — | Teach now: Calling behavior on a receiver; `this` preview |
+| `05-encapsulation-introduction.md` | Technical | Not started | — | Teach now: Hide internals; public surface |
+| `06-abstraction-introduction.md` | Technical | Not started | — | Teach now: What vs how; contracts |
+| `07-inheritance-introduction.md` | Technical | Not started | — | Teach now: “Is-a” idea and why it is easy to misuse |
+| `08-polymorphism-introduction.md` | Technical | Not started | — | Teach now: Same call, different runtime type |
+| `09-composition-and-relationships-introduction.md` | Technical | Not started | — | Teach now: Has-a; prefer composing objects |
+| [Module assessment](assessments/module-assessments/05-object-oriented-programming-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `oop-fundamentals-demo` | withdraw ok; Alice 85 cents; Bob 50; sameRef true |
-| `encapsulation-demo` | celsius 25.0; fahrenheit 77.0; absolute zero rejected |
-| `inheritance-poly-demo` | pays 50000/60000/40000; polymorphic 65000 |
-| `composition-demo` | Civic I4; Sherlock London; ORD-1 total 7500 cents |
-
-**Module 05 status:** Completed  
-**Next recommended chapter:** Module 06 (Completed below)
+**Module 05 status:** Not started (9 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
-## Module 06 — Classes and Object Design
+## Module 06 — Classes and Objects
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-initialization-and-constructors.md](06-classes-and-objects/01-initialization-and-constructors.md) | Completed | standards-alignment pass 2026-11-11 Temurin re-verify | `super()` subclass order (§5.2 → M07) |
-| [02-nested-and-inner-classes.md](06-classes-and-objects/02-nested-and-inner-classes.md) | Completed | standards-alignment pass 2026-11-11 Temurin re-verify | Lambda bytecode/compare (§5.4 → M09) |
-| [03-immutability-and-builders.md](06-classes-and-objects/03-immutability-and-builders.md) | Completed | standards-alignment pass 2026-11-11 Temurin re-verify | Record vs builder depth (§5.3; records module later) |
-| [04-equals-hashcode-and-tostring.md](06-classes-and-objects/04-equals-hashcode-and-tostring.md) | Completed | standards-alignment pass 2026-11-11 Temurin re-verify | Hash table resizing/load factor (§5.2 → M18) |
-| [Module assessment](assessments/module-assessments/06-classes-and-objects-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-class-declarations-and-members.md` | Technical | Not started | — | Teach now: Class body, members, access preview |
+| `02-fields-and-object-state.md` | Technical | Not started | — | Teach now: Fields, defaults, invariants preview |
+| `03-instance-methods-and-this.md` | Technical | Not started | — | Teach now: Instance methods, `this`, shadowing fields |
+| `04-constructors.md` | Technical | Not started | — | Teach now: Constructors, overloading, `this()` |
+| `05-initialization-order.md` | Technical | Not started | — | Teach now: Field init, constructor, static init order |
+| `06-static-members.md` | Technical | Not started | — | Teach now: Static fields/methods; shared state risk |
+| `07-nested-and-inner-classes.md` | Technical | Not started | — | Teach now: Static nested vs inner; enclosing instance |
+| `08-local-and-anonymous-classes.md` | Technical | Not started | — | Teach now: Local/anonymous; effectively final capture preview |
+| `09-immutability.md` | Technical | Not started | — | Teach now: Immutable objects; builders intro |
+| `10-object-identity-equals-and-hashcode.md` | Technical | Not started | — | Teach now: `==` vs `equals`; `hashCode` contract |
+| `11-tostring-and-object-methods.md` | Technical | Not started | — | Teach now: `toString`; `Object` methods preview |
+| `12-copying-and-defensive-copies.md` | Technical | Not started | — | Teach now: Shallow vs deep; leaking mutable internals |
+| [Module assessment](assessments/module-assessments/06-classes-and-objects-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `constructors-demo` | `ada/ada`, `lin/Lin`, `created=2`, `point=(3,4)` |
-| `nested-classes-demo` | StaticNested, inner, local, anonymous lines as documented |
-| `immutability-builder-demo` | `1250 USD`; GET request line |
-| `equals-hashcode-demo` | equals/hash true/false; `setSize=2` |
-
-**Module 06 status:** Completed  
-**Next recommended chapter:** Module 07 (Completed below)
+**Module 06 status:** Not started (12 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 07 — Inheritance and Polymorphism
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-inheritance-deep-dive.md](07-inheritance-and-polymorphism/01-inheritance-deep-dive.md) | Completed | Standards-alignment 2026-11-11; Technical L2–3; §5 mechanism | Interfaces in M08 |
-| [02-abstract-classes.md](07-inheritance-and-polymorphism/02-abstract-classes.md) | Completed | Standards-alignment 2026-11-11; Technical L2–3; §5 mechanism | default methods compare M08 |
-| [03-dynamic-dispatch-and-lsp.md](07-inheritance-and-polymorphism/03-dynamic-dispatch-and-lsp.md) | Completed | Standards-alignment 2026-11-11; dispatch/LSP Level 3; §5 mechanism | CHA / bytecode in later JVM module |
-| [04-sealed-classes.md](07-inheritance-and-polymorphism/04-sealed-classes.md) | Completed | Standards-alignment 2026-11-11; Technical L2–3; §5 mechanism | Module patterns in M15 |
-| [Module assessment](assessments/module-assessments/07-inheritance-and-polymorphism-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-extends-and-subclassing.md` | Technical | Not started | — | Teach now: `extends`; inherited members; single class inheritance |
+| `02-super-and-constructor-chaining.md` | Technical | Not started | — | Teach now: `super(...)`, `super.method`; construction order |
+| `03-overriding-versus-overloading.md` | Technical | Not started | — | Teach now: Override rules; `@Override`; hiding vs overriding |
+| `04-final-classes-and-methods.md` | Technical | Not started | — | Teach now: `final` types/methods; when to close extension |
+| `05-abstract-classes.md` | Technical | Not started | — | Teach now: Abstract types/methods; partial implementation |
+| `06-the-object-class.md` | Technical | Not started | — | Teach now: Root type; `equals`/`hashCode`/`toString` on hierarchies |
+| `07-dynamic-dispatch.md` | Technical | Not started | — | Teach now: Runtime selection of overrides; mechanism |
+| `08-liskov-substitution.md` | Technical | Not started | — | Teach now: Subtypes must honor contracts |
+| `09-sealed-classes-introduction.md` | Technical | Not started | — | Teach now: Why sealing exists; `sealed`/`permits` intro |
+| [Module assessment](assessments/module-assessments/07-inheritance-and-polymorphism-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples (Verified Temurin JDK 21.0.12.1, re-run 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `inheritance-deep-demo` | Savings line; balance 1200; withdraw 900 true / 1100 false |
-| `abstract-classes-demo` | REPORT Q1 pdf/csv blocks with END |
-| `dispatch-lsp-demo` | Rectangle 12; Square 25; poly area 4 |
-| `sealed-classes-demo` | ok/err lines; area=12.566370614359172 |
-
-**Module 07 status:** Completed (Technical profile; Ch.03 dispatch/LSP at Level 3)  
-**Next recommended chapter:** Module 08 (Completed below)
+**Module 07 status:** Not started (9 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 08 — Interfaces and Abstraction
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-interface-fundamentals.md](08-interfaces-and-abstraction/01-interface-fundamentals.md) | Completed | Standards-alignment 2026-11-11; Technical L2–3; §5 mechanism | Streams / `java.util.function` in M16 |
-| [02-default-static-and-private-methods.md](08-interfaces-and-abstraction/02-default-static-and-private-methods.md) | Completed | Standards-alignment 2026-11-11; Technical L2–3; §5 mechanism | JVM default resolution in later JVM module |
-| [03-functional-and-marker-interfaces.md](08-interfaces-and-abstraction/03-functional-and-marker-interfaces.md) | Completed | Standards-alignment 2026-11-11; Technical L2–3; §5 mechanism | Deep stream usage M16 |
-| [04-api-design-with-interfaces.md](08-interfaces-and-abstraction/04-api-design-with-interfaces.md) | Completed | Standards-alignment 2026-11-11; Technical L2–3; §5 mechanism | DI frameworks in later modules |
-| [Module assessment](assessments/module-assessments/08-interfaces-and-abstraction-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-interfaces.md` | Technical | Not started | — | Teach now: Contracts; multiple implementation |
+| `02-declaring-and-implementing-interfaces.md` | Technical | Not started | — | Teach now: `interface`, `implements`, public methods |
+| `03-multiple-interfaces.md` | Technical | Not started | — | Teach now: Many interfaces; conflicting defaults preview |
+| `04-default-methods.md` | Technical | Not started | — | Teach now: `default`; evolution of APIs; conflict resolution |
+| `05-static-and-private-interface-methods.md` | Technical | Not started | — | Teach now: Static helpers; private interface methods |
+| `06-functional-interfaces-introduction.md` | Technical | Not started | — | Teach now: SAM idea; `@FunctionalInterface` |
+| `07-marker-interfaces.md` | Technical | Not started | — | Teach now: Empty markers; vs annotations |
+| `08-interfaces-versus-abstract-classes.md` | Technical | Not started | — | Teach now: When to choose which |
+| `09-api-design-with-interfaces.md` | Technical | Not started | — | Teach now: Small interfaces; return types; testing seams |
+| [Module assessment](assessments/module-assessments/08-interfaces-and-abstraction-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples (Verified Temurin JDK 21.0.12.1, re-run 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `interfaces-fundamentals-demo` | card:1500; wallet:900; email:paid; audit=CARD-1 |
-| `interface-methods-demo` | hello Ada; HELLO ADA; *** team *** |
-| `functional-marker-demo` | add=5; mul=6; sum=10; entity=true |
-| `api-interfaces-demo` | created:ada; exists:ada; find=ada |
-
-**Module 08 status:** Completed (Technical profile; Levels 2–3)  
-**Next recommended chapter:** Module 09 (Completed below)
+**Module 08 status:** Not started (9 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 09 — Encapsulation and Design
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-access-control-and-api-boundaries.md](09-encapsulation-and-design/01-access-control-and-api-boundaries.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | JPMS deep dive in later modules |
-| [02-coupling-and-cohesion.md](09-encapsulation-and-design/02-coupling-and-cohesion.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Architectural metrics optional later |
-| [03-composition-versus-inheritance.md](09-encapsulation-and-design/03-composition-versus-inheritance.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Decorator pattern examples in M15+ |
-| [Module assessment](assessments/module-assessments/09-encapsulation-and-design-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-access-modifiers.md` | Technical | Not started | — | Teach now: `private`/`package`/`protected`/`public` |
+| `02-packages-and-visibility.md` | Technical | Not started | — | Teach now: Package as boundary; package-private design |
+| `03-invariants-and-encapsulation.md` | Technical | Not started | — | Teach now: Protect invariants in constructors/methods |
+| `04-immutability-and-api-boundaries.md` | Technical | Not started | — | Teach now: Don’t leak mutable state |
+| `05-coupling-and-cohesion.md` | Technical | Not started | — | Teach now: Coupling/cohesion with Java examples |
+| `06-composition-versus-inheritance.md` | Technical | Not started | — | Teach now: Prefer composition; when inheritance is honest |
+| `07-information-hiding-and-law-of-demeter.md` | Technical | Not started | — | Teach now: Don’t train-wreck; hide collaborators |
+| `08-package-design.md` | Technical | Not started | — | Teach now: Package by feature; cyclic deps |
+| [Module assessment](assessments/module-assessments/09-encapsulation-and-design-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `access-control-demo` | `balance=150`; `entries=2` |
-| `coupling-cohesion-demo` | `total=1050`; `ORD-9 => 1050 cents` |
-| `composition-vs-inheritance-demo` | `Sedan / 180hp`; `start=true`; audit log lines; `done:save` |
-
-**Module 09 status:** Completed  
-**Next recommended chapter:** Module 10 (Completed below)
+**Module 09 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 10 — Java Type System
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-static-and-strong-typing.md](10-java-type-system/01-static-and-strong-typing.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Generics depth in M13 |
-| [02-instanceof-and-pattern-matching.md](10-java-type-system/02-instanceof-and-pattern-matching.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Overlaps M03 Ch.04 by design |
-| [03-variance-wildcards-and-erasure-preview.md](10-java-type-system/03-variance-wildcards-and-erasure-preview.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Bridges/bounds in M13 |
-| [Module assessment](assessments/module-assessments/10-java-type-system-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-static-and-strong-typing.md` | Technical | Not started | — | Teach now: Compile-time types; no implicit nonsense |
+| `02-primitive-versus-reference-types.md` | Technical | Not started | — | Teach now: Values vs references; `null` lives on references |
+| `03-casts-and-conversion-in-the-type-system.md` | Technical | Not started | — | Teach now: Upcast/downcast; `ClassCastException` |
+| `04-autoboxing-and-unboxing.md` | Technical | Not started | — | Teach now: Boxing caches; NPE on unbox; `==` traps |
+| `05-instanceof-and-type-tests.md` | Technical | Not started | — | Teach now: `instanceof`; why not stringly types |
+| `06-pattern-matching-for-instanceof.md` | Technical | Not started | — | Teach now: Pattern variables; flow scoping |
+| `07-type-hierarchies-and-substitutability.md` | Technical | Not started | — | Teach now: Subtyping; arrays covariance hazard |
+| `08-null-in-the-type-system.md` | Technical | Not started | — | Teach now: Null as missing reference; defensive checks |
+| [Module assessment](assessments/module-assessments/10-java-type-system-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `typing-demo` | `3 items`; `number=42`; `runtime=Integer`; `len=5` |
-| `instanceof-patterns-demo` | `string:Ada`; `int:21`; `null`; `double:3.5`; `long=java` |
-| `variance-erasure-preview-demo` | `sum=3`; `first=1`; `objs=[7]`; `listClass=ArrayList` |
-
-**Module 10 status:** Completed
-**Next recommended chapter:** Module 11 (Completed below)
+**Module 10 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 11 — Arrays and Strings
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-arrays.md](11-arrays-and-strings/01-arrays.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | `List` depth in M12 |
-| [02-strings-and-immutability.md](11-arrays-and-strings/02-strings-and-immutability.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Grapheme/ICU in advanced appendix |
-| [03-stringbuilder-and-text-blocks.md](11-arrays-and-strings/03-stringbuilder-and-text-blocks.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | String templates stay preview-only |
-| [04-encoding-and-string-performance.md](11-arrays-and-strings/04-encoding-and-string-performance.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | NIO charset depth in M17 |
-| [Module assessment](assessments/module-assessments/11-arrays-and-strings-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-array-declaration-and-indexing.md` | Technical | Not started | — | Teach now: Arrays, length, bounds, `ArrayIndexOutOfBoundsException` |
+| `02-array-initialization-and-defaults.md` | Technical | Not started | — | Teach now: Initializers; default elements; reference arrays |
+| `03-multidimensional-arrays.md` | Technical | Not started | — | Teach now: Arrays of arrays; ragged arrays |
+| `04-arrays-utility-class.md` | Technical | Not started | — | Teach now: `Arrays` sort/copy/equals |
+| `05-arrays-versus-collections-preview.md` | Technical | Not started | — | Teach now: Fixed size vs growable; why lists exist |
+| `06-string-immutability.md` | Technical | Not started | — | Teach now: Why strings don’t change; sharing |
+| `07-string-pool-and-equality.md` | Technical | Not started | — | Teach now: Intern pool; `equals` vs `==` |
+| `08-common-string-operations.md` | Technical | Not started | — | Teach now: `substring`, `split`, search, `strip` |
+| `09-concatenation-and-performance.md` | Technical | Not started | — | Teach now: `+` in loops; when cost matters |
+| `10-stringbuilder-and-stringbuffer.md` | Technical | Not started | — | Teach now: Mutable builders; `StringBuffer` thread-safety note |
+| `11-text-blocks.md` | Technical | Not started | — | Teach now: Java 15+ text blocks; incidental whitespace |
+| `12-charsets-unicode-and-encoding.md` | Technical | Not started | — | Teach now: UTF-8; `Charset`; bytes vs chars |
+| [Module assessment](assessments/module-assessments/11-arrays-and-strings-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `arrays-demo` | `len=3`; `max=95`; `sorted=[85, 90, 95]`; `grid01=b` |
-| `strings-demo` | `a==b=true`; `a.equals(c)=true`; `upper=JAVA`; `sub=hand` |
-| `stringbuilder-textblock-demo` | `Hello Java!`; `jsonLines=4`; JSON block as documented |
-| `encoding-perf-demo` | `chars=4`; `utf8Bytes=5`; `roundtripOk=true`; `built=012` |
-
-**Module 11 status:** Completed
-**Next recommended chapter:** Module 12 (Completed below)
+**Module 11 status:** Not started (12 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 12 — Collections Framework
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-collection-hierarchy.md](12-collections-framework/01-collection-hierarchy.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Generics depth in M13 |
-| [02-lists.md](12-collections-framework/02-lists.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Concurrent lists in JUC modules |
-| [03-sets-and-queues.md](12-collections-framework/03-sets-and-queues.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | `BlockingQueue` in concurrency track |
-| [04-maps-and-hashing.md](12-collections-framework/04-maps-and-hashing.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | `ConcurrentHashMap` later |
-| [05-internals-and-choosing-structures.md](12-collections-framework/05-internals-and-choosing-structures.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | External cache libs out of scope |
-| [Module assessment](assessments/module-assessments/12-collections-framework-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-collections.md` | Technical | Not started | — | Teach now: Why not only arrays; interfaces vs implementations |
+| `02-collection-hierarchy-and-contracts.md` | Technical | Not started | — | Teach now: `Iterable`/`Collection`/`List`/`Set`/`Queue`/`Map` |
+| `03-iterators-and-iterable.md` | Technical | Not started | — | Teach now: Iterator; fail-fast; remove during iteration |
+| `04-arraylist-and-list-operations.md` | Technical | Not started | — | Teach now: `ArrayList` growth; indexed access |
+| `05-linkedlist-and-list-choice.md` | Technical | Not started | — | Teach now: `LinkedList` costs; rarely the default |
+| `06-hashset-and-set-contracts.md` | Technical | Not started | — | Teach now: Uniqueness; `equals`/`hashCode` |
+| `07-linkedhashset-treeset-and-ordering.md` | Technical | Not started | — | Teach now: Insertion vs sorted order; `Comparable` intro |
+| `08-queues-and-deques.md` | Technical | Not started | — | Teach now: `Queue`/`Deque`; `ArrayDeque` |
+| `09-hashmap-and-hashing.md` | Deep-dive | Not started | — | Teach now: Buckets, collisions, load factor; tree bins at high level |
+| `10-linkedhashmap-treemap-and-enummap.md` | Technical | Not started | — | Teach now: Ordered and enum maps |
+| `11-sequenced-collections.md` | Technical | Not started | — | Teach now: Java 21 sequenced lists/sets/maps |
+| `12-unmodifiable-and-immutable-collections.md` | Technical | Not started | — | Teach now: `List.of`; unmodifiable vs immutable |
+| `13-collections-utilities-and-sorting.md` | Technical | Not started | — | Teach now: `Collections`; `sort`; checked wrappers |
+| `14-choosing-collections.md` | Technical | Not started | — | Teach now: Decision table; fail-fast; null policies |
+| [Module assessment](assessments/module-assessments/12-collections-framework-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `collections-hierarchy-demo` | `collectionSize=2`; `listSize=2`; `setSize=2`; `containsY=true` |
-| `lists-demo` | `arrayList=[one, 1.5, two]`; `get1=1.5`; `linked=[head, tail]`; `poll=head`; `linkedAfter=[tail]` |
-| `sets-queues-demo` | `hashSize=2`; `linkedOrder=[b, a]`; `treeOrder=[a, b]`; `peek=1`; `poll=1`; `queue=[2]` |
-| `maps-hashing-demo` | `Ada=37`; `size=2`; `containsLin=true`; `keyedSize=1`; `keyedA=two` |
-| `collections-choice-demo` | `index2=3`; `kb=5`; `odds=[1, 3]` |
-
-**Module 12 status:** Completed
+**Module 12 status:** Not started (14 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 13 — Generics
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-generic-types-and-methods.md](13-generics/01-generic-types-and-methods.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Primitive generics (Valhalla) out of scope |
-| [02-bounds-and-wildcards.md](13-generics/02-bounds-and-wildcards.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Declaration-site variance (Kotlin) comparison only |
-| [03-type-erasure-and-restrictions.md](13-generics/03-type-erasure-and-restrictions.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Reified generics not in Java 21 |
-| [04-generic-api-design.md](13-generics/04-generic-api-design.md) | Completed | Standards alignment 2026-11-11; Temurin re-verify | Framework-specific DAO patterns later |
-| [Module assessment](assessments/module-assessments/13-generics-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-generics.md` | Technical | Not started | — | Teach now: Type safety; raw `List` pain |
+| `02-generic-classes-and-type-parameters.md` | Technical | Not started | — | Teach now: `class Box<T>`; type arguments |
+| `03-generic-methods.md` | Technical | Not started | — | Teach now: `<T>` methods; inference |
+| `04-raw-types-and-unchecked-warnings.md` | Technical | Not started | — | Teach now: Raw types; heap pollution preview |
+| `05-bounded-type-parameters.md` | Technical | Not started | — | Teach now: `extends` bounds; multiple bounds |
+| `06-wildcards-and-pecs.md` | Deep-dive | Not started | — | Teach now: `? extends` / `? super`; PECS |
+| `07-type-erasure.md` | Deep-dive | Not started | — | Teach now: Erasure; what remains at runtime |
+| `08-generic-restrictions-and-heap-pollution.md` | Technical | Not started | — | Teach now: No `new T[]`; primitive type args; pollution |
+| `09-bridges-and-overriding.md` | Deep-dive | Not started | — | Teach now: Bridge methods; overriding generic methods |
+| `10-generic-api-design.md` | Technical | Not started | — | Teach now: Designing generic APIs; `Comparator` |
+| [Module assessment](assessments/module-assessments/13-generics-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `generics-basics-demo` | `value=hello`; `first=1`; `pair=a:1` |
-| `generics-bounds-demo` | `sum=6.0`; `nums=[1, 2, 3]`; `producer0=1` |
-| `generics-erasure-demo` | `sameRawClass=true`; `s=hi`; `i=7`; `built=[a, b]` |
-| `generics-api-demo` | `found=Ada`; `missing=false`; `count=1` |
-
-**Module 13 status:** Completed
-**Next recommended chapter:** [16-lambdas-and-functional-programming/](16-lambdas-and-functional-programming/) (lambdas, functional interfaces)
+**Module 13 status:** Not started (10 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 14 — Exceptions and Error Handling
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-throwable-hierarchy.md](14-exceptions-and-error-handling/01-throwable-hierarchy.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | Virtual threads and structured concurrency cite later modules |
-| [02-try-catch-finally-and-try-with-resources.md](14-exceptions-and-error-handling/02-try-catch-finally-and-try-with-resources.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | try-with-resources on custom types only |
-| [03-custom-exceptions-and-design.md](14-exceptions-and-error-handling/03-custom-exceptions-and-design.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | Bean Validation / framework handlers in later modules |
-| [Module assessment](assessments/module-assessments/14-exceptions-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-errors-exceptions-and-throwable.md` | Technical | Not started | — | Teach now: `Throwable` tree; `Error` vs `Exception` |
+| `02-checked-versus-unchecked.md` | Technical | Not started | — | Teach now: Checked policy; when to use which |
+| `03-try-catch.md` | Technical | Not started | — | Teach now: `try`/`catch`; multi-catch; catch order |
+| `04-finally-and-cleanup.md` | Technical | Not started | — | Teach now: `finally`; return interactions |
+| `05-try-with-resources.md` | Technical | Not started | — | Teach now: `AutoCloseable`; suppressed exceptions |
+| `06-throw-and-throws.md` | Technical | Not started | — | Teach now: `throw` vs `throws`; rethrow |
+| `07-custom-exceptions.md` | Technical | Not started | — | Teach now: Domain exceptions; wrapping |
+| `08-exception-translation-and-chaining.md` | Technical | Not started | — | Teach now: Cause chains; don’t swallow |
+| `09-stack-traces-and-debugging-failures.md` | Technical | Not started | — | Teach now: Read a stack trace |
+| `10-exception-design.md` | Technical | Not started | — | Teach now: Fail fast; don’t use exceptions for control flow |
+| [Module assessment](assessments/module-assessments/14-exceptions-and-error-handling-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `throwable-demo` | `caughtUnchecked=bad-arg`; `caughtChecked=missing-file`; `runtimeIsUnchecked=true`; `errorIsThrowable=true` |
-| `try-with-resources-demo` | `ok-path`; `finally-ran`; `catch2=boom`; `finally2-ran`; `open=R1`; `data-R1`; `close=R1` |
-| `custom-exceptions-demo` | `balance=60`; `error=need 40 more`; `shortfall=40` |
-
-**Module 14 status:** Completed (standards alignment: profile, Mechanism, master checklist; demos re-verified Temurin 21.0.12.1)  
-**Next recommended chapter:** [16-lambdas-and-functional-programming/](16-lambdas-and-functional-programming/) (lambdas, functional interfaces)
+**Module 14 status:** Not started (10 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 15 — Enums, Records, and Sealed Types
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-enums.md](15-enums-records-and-sealed-types/01-enums.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | `EnumSet`/`EnumMap` advanced tuning in later collections notes |
-| [02-records.md](15-enums-records-and-sealed-types/02-records.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | JPA/serialization deep dives in later modules |
-| [03-sealed-types-and-patterns.md](15-enums-records-and-sealed-types/03-sealed-types-and-patterns.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | JPMS cross-module `permits` in advanced modules |
-| [Module assessment](assessments/module-assessments/15-enums-records-sealed-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-enum-basics.md` | Technical | Not started | — | Teach now: Enum constants; `switch`; `values` |
+| `02-enum-fields-methods-and-design.md` | Technical | Not started | — | Teach now: Fields, methods, constant-specific bodies |
+| `03-records.md` | Technical | Not started | — | Teach now: Record components; accessors; equality |
+| `04-record-constructors-and-design.md` | Technical | Not started | — | Teach now: Compact constructors; when not to use records |
+| `05-sealed-classes.md` | Technical | Not started | — | Teach now: Deepen M07 intro; permitted subclasses |
+| `06-sealed-interfaces.md` | Technical | Not started | — | Teach now: Sealed interfaces + records |
+| `07-pattern-matching-for-switch.md` | Technical | Not started | — | Teach now: Record/type patterns; guards; exhaustiveness |
+| `08-algebraic-data-modeling.md` | Technical | Not started | — | Teach now: Enums/records/sealed as domain model |
+| [Module assessment](assessments/module-assessments/15-enums-records-and-sealed-types-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `enums-demo` | `name=HIGH`; `ordinal=2`; `label=High`; `parse=LOW`; `isHigh=true` |
-| `records-demo` | `Point[x=3, y=4]`; `x=3`; `equals=true`; `hashEqual=true`; `contains3=true`; `contains9=false` |
-| `sealed-patterns-demo` | `eval=5`; `desc=const:7`; `descAdd=add` |
-
-**Module 15 status:** Completed (standards alignment: profile, Mechanism, master checklist; demos re-verified Temurin 21.0.12.1)  
-**Next recommended chapter:** [16-lambdas-and-functional-programming/](16-lambdas-and-functional-programming/) (lambdas, SAM types)
+**Module 15 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
-## Module 16 — Lambdas and Functional Programming
+## Module 16 — Lambdas and Functional Style
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-functional-fundamentals.md](16-lambdas-and-functional-programming/01-functional-fundamentals.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | Virtual-thread executors in later concurrency modules |
-| [02-lambdas-and-functional-interfaces.md](16-lambdas-and-functional-programming/02-lambdas-and-functional-interfaces.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | Custom SAM in framework modules as needed |
-| [03-method-references-and-composition.md](16-lambdas-and-functional-programming/03-method-references-and-composition.md) | Completed | Standards alignment Technical L2–3 2026-11-11 | — |
-| [Module assessment](assessments/module-assessments/16-lambdas-functional-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-functional-style-in-java.md` | Technical | Not started | — | Teach now: Behavior as values; Java is not a pure FP language |
+| `02-functional-interfaces.md` | Technical | Not started | — | Teach now: SAM; `java.util.function` overview |
+| `03-lambda-syntax.md` | Technical | Not started | — | Teach now: Expression vs block; parameter forms |
+| `04-target-typing.md` | Technical | Not started | — | Teach now: Target type; overload ambiguity |
+| `05-effectively-final-and-capture.md` | Technical | Not started | — | Teach now: Capture rules; no mutating locals |
+| `06-method-references.md` | Technical | Not started | — | Teach now: Static, instance, constructor refs |
+| `07-composition-and-predicates.md` | Technical | Not started | — | Teach now: `and`/`or`/`negate`; `andThen` |
+| `08-standard-functional-interfaces.md` | Technical | Not started | — | Teach now: `Function`/`Predicate`/`Consumer`/`Supplier` and primitives |
+| [Module assessment](assessments/module-assessments/16-lambdas-and-functional-programming-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `functional-fundamentals-demo` | `apply=15`; `sorted=[fig, kiwi, apple]`; `transformed=[10, 20, 30]` |
-| `lambdas-interfaces-demo` | `greeting=Hello`; `lenAda=3`; `nonBlankCount=2`; `mapped=[ADA, BOB]` |
-| `method-references-demo` | `normalized=[ADA, LIN]`; `pipeline=14`; `compose=14` |
-
-**Module 16 status:** Completed (standards alignment: profile, Mechanism, expanded teaching depth Ch.01–03, master checklist; demos re-verified Temurin 21.0.12.1)  
-**Next recommended chapter:** Module 17 (Completed below)
+**Module 16 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 17 — Stream API
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-stream-fundamentals.md](17-stream-api/01-stream-fundamentals.md) | Completed | Template pilot Technical L3 2026-11-10 | Reactive streams out of scope |
-| [02-intermediate-and-terminal-operations.md](17-stream-api/02-intermediate-and-terminal-operations.md) | Completed | Template pilot Technical L3 2026-11-10 | Primitive stream performance tuning in perf module |
-| [03-collectors-and-grouping.md](17-stream-api/03-collectors-and-grouping.md) | Completed | Template pilot Technical L3 2026-11-10 | `teeing` collector in advanced notes later |
-| [04-parallel-streams-and-pitfalls.md](17-stream-api/04-parallel-streams-and-pitfalls.md) | Completed | Template pilot Deep-dive L3–4 2026-11-10 | Custom `ForkJoinPool` wrapper in concurrency module |
-| [Module assessment](assessments/module-assessments/17-stream-api-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-stream-model.md` | Technical | Not started | — | Teach now: Pipeline; lazy; not a collection |
+| `02-creating-streams.md` | Technical | Not started | — | Teach now: From collections, arrays, `of`, generate |
+| `03-intermediate-operations.md` | Technical | Not started | — | Teach now: `map`/`filter`/`sorted`/`distinct`/`limit` |
+| `04-terminal-operations.md` | Technical | Not started | — | Teach now: `collect`/`reduce`/`forEach`/`find`/`match` |
+| `05-collectors.md` | Technical | Not started | — | Teach now: `toList`/`toMap`; collector contract intro |
+| `06-grouping-and-partitioning.md` | Technical | Not started | — | Teach now: `groupingBy`/`partitioningBy`/`mapping` |
+| `07-primitive-streams.md` | Technical | Not started | — | Teach now: `IntStream` etc.; boxing cost |
+| `08-parallel-streams-and-pitfalls.md` | Deep-dive | Not started | — | Teach now: When parallel hurts; shared mutation; ordering |
+| [Module assessment](assessments/module-assessments/17-stream-api-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `stream-fundamentals-demo` | `listCount=3`; `rangeSum=15`; lazy `filter:` Ada/Lin; `firstL=Lin` |
-| `stream-operations-demo` | `evensDouble=[8, 16, 20]`; `sum=32`; `max=10`; `anyBig=true` |
-| `collectors-grouping-demo` | `byDept={ops=[Zoe], eng=[Ada, Lin]}`; `csv=Ada, Lin, Zoe`; `counts={ops=1, eng=2}` |
-| `parallel-streams-demo` | `sequential`/`parallel` mapped lists; `sideEffect=5`; `badSize=5` (**not** proof of safety; anti-pattern documented) |
-
-**Module 17 status:** Completed (master-template pilot: Technical Ch.01–03, Deep-dive Ch.04; demos Verified Temurin 21.0.12.1)  
-**Next recommended chapter:** Module 18 (Completed below)
+**Module 17 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 18 — Optional and Null Handling
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-null-and-nullpointerexception.md](18-optional-and-null-handling/01-null-and-nullpointerexception.md) | Completed | Master-template align 2026-11-11 (Technical L2–3) | JSpecify/nullness annotations in advanced tooling module |
-| [02-optional-api.md](18-optional-and-null-handling/02-optional-api.md) | Completed | Master-template align 2026-11-11 (Technical L3) | — |
-| [03-optional-design-and-misuse.md](18-optional-and-null-handling/03-optional-design-and-misuse.md) | Completed | Master-template align 2026-11-11 (Technical L3) | Jackson Optional config in web modules |
-| [Module assessment](assessments/module-assessments/18-optional-null-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-null-as-a-design-problem.md` | Technical | Not started | — | Teach now: Deepen M10; API null policies |
+| `02-nullpointerexception.md` | Technical | Not started | — | Teach now: Helpful NPEs (Java 14+); common sources |
+| `03-optional-creation.md` | Technical | Not started | — | Teach now: `of`/`ofNullable`/`empty` |
+| `04-optional-operations.md` | Technical | Not started | — | Teach now: `map`/`flatMap`/`orElse`/`orElseGet`/`orElseThrow` |
+| `05-optional-in-apis.md` | Technical | Not started | — | Teach now: Return type, not fields/params typically |
+| `06-optional-misuse.md` | Technical | Not started | — | Teach now: `get` without check; `Optional` of collections |
+| [Module assessment](assessments/module-assessments/18-optional-and-null-handling-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `null-npe-demo` | `safe=unknown`; `npe=NullPointerException`; `user=Ada`; `display=<anonymous>` |
-| `optional-api-demo` | `present=Ada`; `emptyIsEmpty=true`; `upper=ADA`; `fromEmpty=fallback`; `len=2` |
-| `optional-design-demo` | `good=Ada`; `missing=unknown`; `hasUser1=true` |
-
-**Module 18 status:** Completed (master-template align: profile + mechanism + Review Checklist; demos re-Verified Temurin 21.0.12.1)  
-**Next recommended chapter:** Module 19 (Completed below)
+**Module 18 status:** Not started (6 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
-## Module 19 — Modern Java Features
+## Module 19 — Modern Java (Java 21 map)
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-java-21-feature-tour.md](19-modern-java-features/01-java-21-feature-tour.md) | Completed | Master-template align 2026-11-11 (Technical L3) | Carrier pinning ops detail in concurrency module |
-| [02-features-after-java-21.md](19-modern-java-features/02-features-after-java-21.md) | Completed | Master-template align 2026-11-11 (Technical L2–3) | Expand JEP table when appendix history grows |
-| [03-preview-and-incubator-features.md](19-modern-java-features/03-preview-and-incubator-features.md) | Completed | Master-template align 2026-11-11 (Technical L3) | Re-verify JEP phase on JDK upgrades |
-| [Module assessment](assessments/module-assessments/19-modern-java-features-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-lts-and-java-versions.md` | Conceptual | Not started | — | Teach now: LTS vs feature; handbook targets 21; 25 awareness |
+| `02-java-21-feature-map.md` | Technical | Not started | — | Teach now: What 21 includes and which module owns each feature |
+| `03-sequenced-collections-recap.md` | Technical | Not started | — | Teach now: Pointer to M12; any leftover API notes |
+| `04-virtual-threads-preview.md` | Technical | Not started | — | Teach now: What virtual threads are for |
+| `05-features-after-java-21.md` | Technical | Not started | — | Teach now: Labeled awareness of later releases; not the course target |
+| `06-preview-and-incubator.md` | Technical | Not started | — | Teach now: `--enable-preview`; structured concurrency status on 21 |
+| `07-reading-jeps-and-release-notes.md` | Conceptual | Not started | — | Teach now: How to read a JEP safely |
+| [Module assessment](assessments/module-assessments/19-modern-java-features-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `java21-features-demo` | `virtualThread=vt-ready`; `sequenced=head/tail`; `recordPattern=3+4=7`; `switchExpr=default`; `textBlockLines=2` |
-| `features-after-21-demo` | `feature=21`; `interim=0`; `update=12`; `handbookPrimary=21-LTS` |
-| `preview-incubator-demo` | `structuredConcurrency=scoped-result` (with `--enable-preview --release 21`) |
-
-**Module 19 status:** Completed (master-template align; preview flags documented; demos re-Verified Temurin 21.0.12.1)  
-**Next recommended chapter:** Module 20 (Completed below)
+**Module 19 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 20 — Java Standard Library
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-java-lang-and-java-util.md](20-java-standard-library/01-java-lang-and-java-util.md) | Completed | Master-template align 2026-11-11 (Technical L3) | — |
-| [02-io-nio-net-and-time-overview.md](20-java-standard-library/02-io-nio-net-and-time-overview.md) | Completed | Master-template align 2026-11-11 (Technical L2–3) | HTTP client depth in networking modules |
-| [03-reflection-annotations-and-process-apis.md](20-java-standard-library/03-reflection-annotations-and-process-apis.md) | Completed | Master-template align 2026-11-11 (Deep-dive L3–4) | Annotation processors in build module |
-| [Module assessment](assessments/module-assessments/20-java-standard-library-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-java-lang-overview.md` | Technical | Not started | — | Teach now: `Object`, `System`, `Math`, `String` already known |
+| `02-math-and-random.md` | Technical | Not started | — | Teach now: `Math`, `Random`, `RandomGenerator` |
+| `03-objects-and-utility-classes.md` | Technical | Not started | — | Teach now: `Objects`, `Arrays` recap |
+| `04-java-util-beyond-collections.md` | Technical | Not started | — | Teach now: `Scanner` recap, `UUID`, `Objects` helpers |
+| `05-process-api.md` | Technical | Not started | — | Teach now: `ProcessBuilder` |
+| `06-serviceloader.md` | Technical | Not started | — | Teach now: Service loading idea |
+| `07-annotations-introduction.md` | Technical | Not started | — | Teach now: Declaration vs use; retention preview |
+| `08-reflection-introduction.md` | Technical | Not started | — | Teach now: `Class`; inspect methods; costs/risks |
+| [Module assessment](assessments/module-assessments/20-java-standard-library-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `java-lang-util-demo` | `strip=Ada Lovelace`; `copyOf=[Bob, Ada, Lin]`; `first=Bob`; `join=Bob-Ada-Lin`; `hashConsistent=true` |
-| `stdlib-overview-demo` | `pathFileName=notes.txt`; `byteBufferPos=4`; `uriHost=example.com`; `instantEpoch=true` |
-| `reflection-annotations-process-demo` | `annotation=sample-bean`; `reflectInvoke=hello Ada`; `processRan=true`; `processArgs=[java, -version]` |
-
-**Module 20 status:** Completed (master-template align; demos re-Verified Temurin 21.0.12.1)  
-**Next recommended chapter:** Module 21 (Completed below)
+**Module 20 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 21 — File I/O and Serialization
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-files-and-streams.md](21-file-io-and-serialization/01-files-and-streams.md) | Completed | Master-template align 2026-11-11 (Technical L3) | WatchService in advanced I/O |
-| [02-nio2.md](21-file-io-and-serialization/02-nio2.md) | Completed | Master-template align 2026-11-11 (Technical L3) | — |
-| [03-serialization-and-data-formats.md](21-file-io-and-serialization/03-serialization-and-data-formats.md) | Completed | Master-template align 2026-11-11 (Deep-dive L3–4) | Jackson module cross-link later |
-| [Module assessment](assessments/module-assessments/21-file-io-serialization-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-io-streams-model.md` | Technical | Not started | — | Teach now: Byte vs character streams; decorator idea |
+| `02-byte-and-character-streams.md` | Technical | Not started | — | Teach now: `InputStream`/`Reader`; encoding |
+| `03-path-and-files.md` | Technical | Not started | — | Teach now: `Path`/`Files` read/write |
+| `04-directories-and-walking.md` | Technical | Not started | — | Teach now: List, walk, copy, delete |
+| `05-buffering-and-resource-closing.md` | Technical | Not started | — | Teach now: Buffered I/O; try-with-resources |
+| `06-nio-channels-and-buffers.md` | Technical | Not started | — | Teach now: Channels/buffers overview |
+| `07-java-serialization.md` | Deep-dive | Not started | — | Teach now: `Serializable`; why it is dangerous |
+| `08-data-formats-and-io-security.md` | Technical | Not started | — | Teach now: CSV/JSON as formats; path traversal |
+| [Module assessment](assessments/module-assessments/21-file-io-and-serialization-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `files-streams-demo` | `tempLines=3`; `bufferedTransform=ONE`/`TWO`; `readBytes=17` |
-| `nio2-demo` | `exists=true`; `size=9`; `read=nio2-line`; `listCount=2` |
-| `serialization-formats-demo` | `serializedBytes=99`; `deserialized=Ada:97`; `propertiesStored=true`; `jsonBytes=25` |
-
-**Module 21 status:** Completed (master-template align; demos re-Verified Temurin 21.0.12.1)  
-**Next recommended chapter:** Module 22 (Completed below)
+**Module 21 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 22 — Date, Time, and Internationalization
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-java-time.md](22-date-time-and-internationalization/01-java-time.md) | Completed | Third deepen EXPAND-PRESERVE 2026-11-11 (Technical L2–3; was ~93 → ~409) | `Clock` testing patterns in unit-test module |
-| [02-time-zones-and-formatting.md](22-date-time-and-internationalization/02-time-zones-and-formatting.md) | Completed | Third deepen EXPAND-PRESERVE 2026-11-11 (Technical L2–3; was ~57 → ~358) | More coded DST gap/overlap lab optional |
-| [03-locale-and-internationalization.md](22-date-time-and-internationalization/03-locale-and-internationalization.md) | Completed | Third deepen EXPAND-PRESERVE 2026-11-11 (Technical L2–3; was ~52 → ~356) | `MessageFormat` plural rules |
-| [Module assessment](assessments/module-assessments/22-date-time-i18n-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-java-time.md` | Technical | Not started | — | Teach now: Why `Date`/`Calendar` failed |
+| `02-instant-duration-and-period.md` | Technical | Not started | — | Teach now: Machine time vs amounts |
+| `03-local-date-time.md` | Technical | Not started | — | Teach now: `LocalDate`/`LocalTime`/`LocalDateTime` |
+| `04-zones-and-dst.md` | Technical | Not started | — | Teach now: `ZonedDateTime`/`ZoneId`; DST gaps/overlaps |
+| `05-formatting-and-parsing.md` | Technical | Not started | — | Teach now: `DateTimeFormatter` |
+| `06-locale.md` | Technical | Not started | — | Teach now: `Locale`; locale-sensitive formatting |
+| `07-resourcebundle-and-i18n.md` | Technical | Not started | — | Teach now: Message bundles; fallback |
+| [Module assessment](assessments/module-assessments/22-date-time-and-internationalization-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1 baseline; re-verified 2026-11-11 on Oracle JDK 21.0.9 — identical output; Temurin not on PATH this session):**
-
-| Example | Result |
-|---------|--------|
-| `java-time-demo` | `ageYears=36`; `durationMinutes=150`; `instantPlus=2026-11-10T10:00:00Z` |
-| `zones-formatting-demo` | `utc=15:30`; `yangon=22:00`; `formatted=2026-11-10 22:00 MMT` |
-| `locale-i18n-demo` | `usPrice=$1,999.50`; `greeting=Hello`; `usdCode=USD`; `deCurrency=EUR` |
-
-**Module 22 status:** Completed (third deepen pass 2026-11-11)  
-**Next recommended chapter:** Module 23 (Completed below)
+**Module 22 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 23 — Regular Expressions
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-regex-fundamentals.md](23-regular-expressions/01-regex-fundamentals.md) | Completed | Third deepen EXPAND-PRESERVE 2026-11-11 (Technical L2–3; was ~50 → ~342) | Unicode category flags deep dive |
-| [02-java-regex-api.md](23-regular-expressions/02-java-regex-api.md) | Completed | Third deepen EXPAND-PRESERVE 2026-11-11 (Technical L2–3; was ~61 → ~374) | `appendReplacement` hands-on in a dedicated log-pipeline demo |
-| [Module assessment](assessments/module-assessments/23-regular-expressions-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-regex-and-when-not.md` | Technical | Not started | — | Teach now: When regex helps; when a parser is better |
+| `02-literals-and-character-classes.md` | Technical | Not started | — | Teach now: Literals, classes, escapes |
+| `03-quantifiers-and-groups.md` | Technical | Not started | — | Teach now: Greedy/reluctant; capturing groups |
+| `04-pattern-and-matcher.md` | Technical | Not started | — | Teach now: Compile once; `find` vs `matches` |
+| `05-replace-split-and-flags.md` | Technical | Not started | — | Teach now: Replace, split, flags |
+| `06-performance-and-catastrophic-backtracking.md` | Technical | Not started | — | Teach now: Backtracking risk; timeouts as design |
+| [Module assessment](assessments/module-assessments/23-regular-expressions-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1 baseline; re-verified 2026-11-11 on Oracle JDK 21.0.9 — identical output; Temurin not on PATH this session):**
-
-| Example | Result |
-|---------|--------|
-| `regex-fundamentals-demo` | `emailValid=true`; `capturedId=1042`; `splitCount=3`; `secondWord=beta` |
-| `java-regex-api-demo` | `match=ENG-42/OPS-7`; `namedId=42`; `fullMatch=false`; `replaced=[ENG#42]` |
-
-**Module 23 status:** Completed (third deepen pass 2026-11-11)  
-**Next recommended chapter:** Module 24 (Completed below)
+**Module 23 status:** Not started (6 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 24 — Concurrency and Multithreading
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-threads-and-runnables.md](24-concurrency-and-multithreading/01-threads-and-runnables.md) | Completed | Third EXPAND-PRESERVE deepen 2026-11-11 (Deep-dive; ~189 → 360 lines) | — |
-| [02-synchronization-and-atomics.md](24-concurrency-and-multithreading/02-synchronization-and-atomics.md) | Completed | EXPAND-PRESERVE 2026-11-11 (Deep-dive L4 JMM; ~448 lines; left intact third pass) | `java.util.concurrent.locks` depth later |
-| [03-executors-and-futures.md](24-concurrency-and-multithreading/03-executors-and-futures.md) | Completed | Third EXPAND-PRESERVE deepen 2026-11-11 (Technical; ~123 → 361 lines) | `CompletableFuture` patterns in backend modules |
-| [04-concurrent-collections.md](24-concurrency-and-multithreading/04-concurrent-collections.md) | Completed | Third EXPAND-PRESERVE deepen 2026-11-11 (Technical; ~106 → 384 lines) | BlockingQueue hands-on in projects |
-| [05-virtual-threads-and-structured-concurrency.md](24-concurrency-and-multithreading/05-virtual-threads-and-structured-concurrency.md) | Completed | Third EXPAND-PRESERVE deepen 2026-11-11 (Deep-dive; ~109 → 438 lines; STS preview labeled) | Carrier pinning ops tuning in production notes |
-| [Module assessment](assessments/module-assessments/24-concurrency-multithreading-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-concurrency-versus-parallelism.md` | Technical | Not started | — | Teach now: Overlap vs simultaneous; why threads exist |
+| `02-threads-and-runnables.md` | Deep-dive | Not started | — | Teach now: `Thread`/`Runnable`; start/join |
+| `03-thread-lifecycle-and-interruption.md` | Technical | Not started | — | Teach now: States; interrupt; don’t swallow |
+| `04-race-conditions.md` | Deep-dive | Not started | — | Teach now: Shared mutable state; check-then-act |
+| `05-synchronized.md` | Deep-dive | Not started | — | Teach now: Intrinsic locks; monitor; reentrancy |
+| `06-volatile-wait-notify.md` | Deep-dive | Not started | — | Teach now: `volatile` visibility intro; `wait`/`notify` |
+| `07-atomics.md` | Deep-dive | Not started | — | Teach now: `AtomicInteger`; CAS idea |
+| `08-locks-and-conditions.md` | Technical | Not started | — | Teach now: `ReentrantLock`; `Condition` |
+| `09-executors-and-thread-pools.md` | Technical | Not started | — | Teach now: Pools; shutdown; rejection |
+| `10-futures-and-completablefuture.md` | Technical | Not started | — | Teach now: `Future`; `CompletableFuture` pipelines |
+| `11-concurrent-collections.md` | Technical | Not started | — | Teach now: `ConcurrentHashMap`; blocking queues; per-method atomicity |
+| `12-virtual-threads.md` | Deep-dive | Not started | — | Teach now: Java 21 virtual threads; pinning caveats; structured concurrency as **preview on 21** |
+| [Module assessment](assessments/module-assessments/24-concurrency-and-multithreading-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled / re-verified (Oracle JDK 21.0.9, 2026-11-11 third deepen pass; Temurin 21.0.12.1 not installed on this host; outputs match prior Temurin 21.0.12.1 recordings):**
-
-| Example | Result |
-|---------|--------|
-| `threads-runnable-demo` | `mainThread=main`; `daemonDefault=false`; `workerName=handbook-worker`; `workerAlive=true`; `afterJoinAlive=false` |
-| `synchronization-atomics-demo` | Prior Temurin: `unsafeCounter` varies; `atomicCounter=40000`; `syncCounter=40000` (not re-run this pass — Ch.02 untouched) |
-| `executors-futures-demo` | `futureResult=42`; `done=true`; `poolShutdown=ok` |
-| `concurrent-collections-demo` | `Ada=2`; `Lin=2`; `size=2` |
-| `virtual-threads-demo` | `isVirtual=true`; `vtName=` (empty); `executorVirtual=true`; `platformIsVirtual=false` |
-| `StructuredTaskScope` preview probe | **Verified** with `--enable-preview`: `a=A b=B` (not a shipped examples/ demo) |
-
-**Module 24 status:** Completed (third deepen pass 2026-11-11 on residual short chapters 01/03/04/05)  
-**Next recommended chapter:** Module 25 (Completed below)
+**Module 24 status:** Not started (12 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 25 — Java Memory Model
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-stack-heap-and-references.md](25-java-memory-model/01-stack-heap-and-references.md) | Completed | Third deepen pass 2026-11-11 EXPAND-PRESERVE (Deep-dive L3–4; was ~72 → textbook depth) | Off-heap / FFM in advanced modules |
-| [02-happens-before-and-visibility.md](25-java-memory-model/02-happens-before-and-visibility.md) | Completed | Third deepen pass 2026-11-11 EXPAND-PRESERVE (Deep-dive L4 JLS HB; was ~77 → textbook depth) | `VarHandle` explicit orders in advanced concurrency |
-| [03-safe-publication.md](25-java-memory-model/03-safe-publication.md) | Completed | Third deepen pass 2026-11-11 EXPAND-PRESERVE (Deep-dive L3–4; was ~48 → textbook depth) | — |
-| [Module assessment](assessments/module-assessments/25-java-memory-model-assessment.md) | Completed | Solutions separate; may need depth alignment after chapter expand | Spot-check assessment vs third deepen pass |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-stack-heap-and-references.md` | Deep-dive | Not started | — | Teach now: Frames vs heap objects; reachability preview |
+| `02-data-races-and-the-jmm.md` | Deep-dive | Not started | — | Teach now: What the JMM promises |
+| `03-happens-before.md` | Deep-dive | Not started | — | Teach now: HB rules that programmers actually use |
+| `04-visibility-and-reordering.md` | Deep-dive | Not started | — | Teach now: Why unsynchronized reads go stale |
+| `05-volatile-and-synchronized-in-the-jmm.md` | Deep-dive | Not started | — | Teach now: How locks/volatile create HB |
+| `06-safe-publication.md` | Deep-dive | Not started | — | Teach now: Publishing objects; unsafe publication |
+| `07-final-fields-and-initialization-safety.md` | Deep-dive | Not started | — | Teach now: Final field semantics |
+| [Module assessment](assessments/module-assessments/25-java-memory-model-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1 Verified outputs preserved; re-checked 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `stack-heap-references-demo` | `sameRef=false`; `equalContent=true` |
-| `happens-before-demo` | `payload=42`; `publishDone=true` |
-| `safe-publication-demo` | `finalFieldValue=99`; `published=true` |
-
-**Module 25 status:** Completed (third deepen pass 2026-11-11)
-**Next recommended chapter:** Module 26 (Completed below)
+**Module 25 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 26 — JVM Internals
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-jvm-architecture.md](26-jvm-internals/01-jvm-architecture.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~347 lines; was ~61) | JPMS deep dive in module 30+ |
-| [02-class-loading-and-linking.md](26-jvm-internals/02-class-loading-and-linking.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~332 lines; was ~58) | Custom class loaders in framework modules |
-| [03-bytecode-and-execution.md](26-jvm-internals/03-bytecode-and-execution.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~342 lines; was ~85) | ASM/bytebuddy in advanced tooling |
-| [04-runtime-data-areas.md](26-jvm-internals/04-runtime-data-areas.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~318 lines; was ~48) | — |
-| [05-diagnostics-and-agents.md](26-jvm-internals/05-diagnostics-and-agents.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~329 lines; was ~59) | Full JFR lab exercises later |
-| [Module assessment](assessments/module-assessments/26-jvm-internals-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-jvm-architecture.md` | Deep-dive | Not started | — | Teach now: Spec machine vs HotSpot |
+| `02-compilation-to-bytecode.md` | Deep-dive | Not started | — | Teach now: `javac` → class file |
+| `03-class-loading.md` | Deep-dive | Not started | — | Teach now: Loaders; parent delegation |
+| `04-linking-and-initialization.md` | Deep-dive | Not started | — | Teach now: Verify, prepare, resolve, `<clinit>` |
+| `05-bytecode-and-execution.md` | Deep-dive | Not started | — | Teach now: Stack machine; common opcodes |
+| `06-runtime-data-areas.md` | Deep-dive | Not started | — | Teach now: Heap, stacks, metaspace, PC |
+| `07-native-methods-and-jni-overview.md` | Deep-dive | Not started | — | Teach now: Native boundary; why FFM exists |
+| `08-jvm-diagnostics-introduction.md` | Deep-dive | Not started | — | Teach now: `jcmd`, thread dumps intro |
+| [Module assessment](assessments/module-assessments/26-jvm-internals-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `jvm-architecture-demo` | `javaVersion=21`; `jvmName=OpenJDK 64-Bit Server VM` |
-| `class-loading-demo` | `stringLoader=null`; `demoLoaded=true` |
-| `bytecode-demo` | `sum=42`; `javap` output recorded in Ch.03 |
-| `runtime-data-areas-demo` | `stackDepth=100` |
-| `diagnostics-demo` | `threadCount=7`; `threadsListed=7` |
-
-**Module 26 status:** Completed  
-**Next recommended chapter:** Module 27 (Completed below)
+**Module 26 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 27 — Garbage Collection
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-gc-fundamentals.md](27-garbage-collection/01-gc-fundamentals.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~326 lines; was ~71) | Unified logging cookbook |
-| [02-collectors-g1-zgc-shenandoah.md](27-garbage-collection/02-collectors-g1-zgc-shenandoah.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~298 lines; was ~65) | Compare ZGC vs G1 with measured logs |
-| [03-tuning-and-memory-leaks.md](27-garbage-collection/03-tuning-and-memory-leaks.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~289 lines; was ~58) | Heap dump walkthrough |
-| [Module assessment](assessments/module-assessments/27-garbage-collection-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-allocation-and-object-lifetime.md` | Deep-dive | Not started | — | Teach now: Allocation; why GC exists |
+| `02-reachability-and-gc-roots.md` | Deep-dive | Not started | — | Teach now: Roots; live vs garbage |
+| `03-generational-hypothesis.md` | Deep-dive | Not started | — | Teach now: Young/old; promotion |
+| `04-g1.md` | Deep-dive | Not started | — | Teach now: G1 regions, pauses, typical default |
+| `05-low-pause-collectors.md` | Deep-dive | Not started | — | Teach now: ZGC / Shenandoah orientation |
+| `06-gc-logs-and-tuning.md` | Deep-dive | Not started | — | Teach now: Read logs; heap sizing mindset |
+| `07-memory-leaks-and-cleaners.md` | Deep-dive | Not started | — | Teach now: Leak patterns; `Cleaner` vs finalizers |
+| [Module assessment](assessments/module-assessments/27-garbage-collection-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `gc-fundamentals-demo` | `gcBeanCount=3`; G1 collector MXBean names |
-| `collectors-overview-demo` | `vmVendor=Eclipse Adoptium`; `UseG1GC=true` flag verified |
-| `memory-leak-pattern-demo` | `leakListAfter=1`; `reachable=true` |
-
-**Module 27 status:** Completed  
-**Next recommended chapter:** Module 28 (Completed below)
+**Module 27 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 28 — JIT and Performance
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-hotspot-and-tiered-compilation.md](28-jit-and-performance/01-hotspot-and-tiered-compilation.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~290 lines; was ~56) | `PrintCompilation` walkthrough optional |
-| [02-jmh-and-benchmarking.md](28-jit-and-performance/02-jmh-and-benchmarking.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~297 lines; was ~68) | Runnable JMH sample in build module |
-| [03-profiling.md](28-jit-and-performance/03-profiling.md) | Completed | Deep-dive EXPAND-PRESERVE 2026-11-11 (~267 lines; was ~58) | JFR event catalog |
-| [Module assessment](assessments/module-assessments/28-jit-performance-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-interpreter-and-jit.md` | Deep-dive | Not started | — | Teach now: Why both exist |
+| `02-tiered-compilation.md` | Deep-dive | Not started | — | Teach now: Tiers; warmup |
+| `03-deoptimization.md` | Deep-dive | Not started | — | Teach now: Uncommon traps; why microbenchmarks lie |
+| `04-inlining-and-escape-analysis.md` | Deep-dive | Not started | — | Teach now: Inlining; scalar replacement as concepts |
+| `05-jmh.md` | Deep-dive | Not started | — | Teach now: JMH structure; blackholes; forks |
+| `06-profiling.md` | Deep-dive | Not started | — | Teach now: Sampling vs tracing; JFR intro |
+| `07-performance-method.md` | Technical | Not started | — | Teach now: Measure first; don’t micro-optimize |
+| [Module assessment](assessments/module-assessments/28-jit-and-performance-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `tiered-compilation-demo` | `result=124750`; `elapsedMs=6` (machine-specific) |
-| `jmh-awareness-demo` | `warmedSample=1806` |
-| `profiling-awareness-demo` | `cpuTimeSupported=true` |
-
-**Module 28 status:** Completed  
-**Next recommended chapter:** Module 29 (Completed below)
+**Module 28 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 29 — Build Tools and Dependency Management
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-classpath-jars-and-modules.md](29-build-tools-and-dependency-management/01-classpath-jars-and-modules.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~263 lines; was ~78) | Gradle wrapper lab optional |
-| [02-maven.md](29-build-tools-and-dependency-management/02-maven.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~219 lines; was ~72) | Multi-module POM later |
-| [03-gradle.md](29-build-tools-and-dependency-management/03-gradle.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~215 lines; was ~71) | Runnable Gradle project when wrapper added |
-| [04-java-platform-module-system.md](29-build-tools-and-dependency-management/04-java-platform-module-system.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~214 lines; was ~58) | jlink exercise later |
-| [Module assessment](assessments/module-assessments/29-build-tools-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-packages-compile-and-classpath.md` | Technical | Not started | — | Teach now: Multi-file compile; classpath |
+| `02-jars.md` | Technical | Not started | — | Teach now: JAR layout; manifest; runnable JAR |
+| `03-maven-introduction.md` | Technical | Not started | — | Teach now: POM, coordinates, `mvn` lifecycle |
+| `04-maven-dependencies-and-plugins.md` | Technical | Not started | — | Teach now: Scopes; BOMs intro; plugins |
+| `05-gradle.md` | Technical | Not started | — | Teach now: Gradle model vs Maven; Java plugin |
+| `06-java-platform-module-system.md` | Technical | Not started | — | Teach now: `module-info`; exports/requires |
+| `07-versioning-and-publishing.md` | Technical | Not started | — | Teach now: SemVer; snapshots; repositories |
+| `08-reproducible-builds.md` | Technical | Not started | — | Teach now: Locking versions; wrapper |
+| [Module assessment](assessments/module-assessments/29-build-tools-and-dependency-management-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `classpath-jars-demo` | `greet=Hello, Handbook!`; `fromJar=true` |
-| `maven-awareness-demo` | `mavenCompiled=ok`; `javaVersion=21.0.12.1` (Maven 3.9.6) |
-| `jpms-hello-demo` | `greeting=jpms-ok`; `module=app` |
-
-**Module 29 status:** Completed (EXPAND-PRESERVE L2–3, 2026-11-11)  
-**Next recommended chapter:** Module 30 (Completed below)
+**Module 29 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
-## Module 30 — Testing and Code Quality
+## Module 30 — Testing and Quality
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-testing-fundamentals.md](30-testing-and-quality/01-testing-fundamentals.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~205 lines; was ~59) | Parameterized tests expanded later |
-| [02-junit-and-mockito.md](30-testing-and-quality/02-junit-and-mockito.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~254 lines; was ~77) | Dedicated Mockito runnable module optional |
-| [03-static-analysis-and-ci.md](30-testing-and-quality/03-static-analysis-and-ci.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~202 lines; was ~62) | Sonar sample pipeline later |
-| [Module assessment](assessments/module-assessments/30-testing-quality-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-tests.md` | Technical | Not started | — | Teach now: Arrange/act/assert; what to test |
+| `02-junit-5.md` | Technical | Not started | — | Teach now: Tests, lifecycle, assertions |
+| `03-assertions-and-lifecycle.md` | Technical | Not started | — | Teach now: Assertions; setup/teardown |
+| `04-parameterized-tests.md` | Technical | Not started | — | Teach now: Tables of cases |
+| `05-test-design.md` | Technical | Not started | — | Teach now: Boundaries; naming; isolation |
+| `06-mockito.md` | Technical | Not started | — | Teach now: Mocks vs stubs; don’t mock types you own carelessly |
+| `07-integration-tests.md` | Technical | Not started | — | Teach now: Wider tests; Testcontainers idea |
+| `08-static-analysis-and-ci.md` | Technical | Not started | — | Teach now: Checkstyle/SpotBugs idea; CI runs tests |
+| [Module assessment](assessments/module-assessments/30-testing-and-quality-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `testing-fundamentals-demo` | three `pass:` lines; `allTests=ok` |
-| `h2-jdbc-demo` (exec) | `name=Ada`; `rowCount=1`; `jdbcH2=ok` (2026-11-11) |
-| `h2-jdbc-demo` (JUnit) | `mvn -q test` BUILD SUCCESS (Maven 3.9.6 validation host) |
-
-**Module 30 status:** Completed (EXPAND-PRESERVE L2–3, 2026-11-11)  
-**Next recommended chapter:** Module 31 (Completed below)
+**Module 30 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 31 — Debugging and Troubleshooting
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-ide-debugging.md](31-debugging-and-troubleshooting/01-ide-debugging.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~189 lines; was ~56) | Remote JDWP lab |
-| [02-dumps-and-flight-recorder.md](31-debugging-and-troubleshooting/02-dumps-and-flight-recorder.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~184 lines; was ~67) | Capture live `jcmd` excerpt in appendix |
-| [03-production-incidents.md](31-debugging-and-troubleshooting/03-production-incidents.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~178 lines; was ~51) | — |
-| [Module assessment](assessments/module-assessments/31-debugging-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-compiler-errors.md` | Technical | Not started | — | Teach now: Deepen M01 error reading |
+| `02-stack-traces.md` | Technical | Not started | — | Teach now: Deepen M14 traces; cause chains |
+| `03-ide-debugging.md` | Technical | Not started | — | Teach now: Breakpoints, step, watches |
+| `04-jdb.md` | Technical | Not started | — | Teach now: Command-line debugger |
+| `05-logging-for-diagnosis.md` | Technical | Not started | — | Teach now: `java.util.logging` / SLF4J idea |
+| `06-dumps-and-flight-recorder.md` | Deep-dive | Not started | — | Teach now: Heap/thread dumps; JFR |
+| `07-production-incidents.md` | Technical | Not started | — | Teach now: Reproduce, timeline, rollback mindset |
+| [Module assessment](assessments/module-assessments/31-debugging-and-troubleshooting-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `debug-target-demo` | `count=1`; `expectedCorrect=1` |
-| `diagnostics-awareness-demo` | `threadCount=7`; `jvmName=OpenJDK 64-Bit Server VM` |
-
-**Module 31 status:** Completed (EXPAND-PRESERVE L2–3, 2026-11-11)  
-**Next recommended chapter:** Module 32 (Completed below)
+**Module 31 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 32 — Networking and HTTP
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-sockets-and-tcp.md](32-networking-and-http/01-sockets-and-tcp.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~195 lines; was ~55) | NIO selector module later |
-| [02-http-and-httpclient.md](32-networking-and-http/02-http-and-httpclient.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~210 lines; was ~57) | HTTP/2 push notes optional |
-| [03-tls-and-resilience-basics.md](32-networking-and-http/03-tls-and-resilience-basics.md) | Completed | EXPAND-PRESERVE 2026-11-11 (~205 lines; was ~66) | Resilience4j hands-on in backend track |
-| [Module assessment](assessments/module-assessments/32-networking-http-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-network-model.md` | Technical | Not started | — | Teach now: IP, ports, TCP vs UDP orientation |
+| `02-tcp-sockets.md` | Technical | Not started | — | Teach now: `Socket`/`ServerSocket`; streams |
+| `03-udp.md` | Technical | Not started | — | Teach now: Datagrams; when UDP is used |
+| `04-http-model.md` | Technical | Not started | — | Teach now: Methods, status, headers, bodies |
+| `05-httpclient.md` | Technical | Not started | — | Teach now: Java 11+ `HttpClient` |
+| `06-jdk-http-server.md` | Technical | Not started | — | Teach now: `HttpServer` for teaching |
+| `07-tls.md` | Technical | Not started | — | Teach now: HTTPS; certificates at usage level |
+| `08-timeouts-and-resilience.md` | Technical | Not started | — | Teach now: Timeouts, retries caution |
+| [Module assessment](assessments/module-assessments/32-networking-and-http-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `tcp-loopback-demo` | `echo=echo:ping`; `port=19042` |
-| `http-client-demo` | `status=200`; `bodyStartsWith=true`; `headerServer=cloudflare` |
-
-**Module 32 status:** Completed (EXPAND-PRESERVE L2–3, 2026-11-11)  
-**Next recommended chapter:** Module 33 (Completed below)
+**Module 32 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 33 — Databases and JDBC
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-relational-and-sql-basics.md](33-databases-and-jdbc/01-relational-and-sql-basics.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | Testcontainers note in Spring modules |
-| [02-jdbc-fundamentals.md](33-databases-and-jdbc/02-jdbc-fundamentals.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | — |
-| [03-transactions-and-pooling.md](33-databases-and-jdbc/03-transactions-and-pooling.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | HikariCP numeric tuning lab |
-| [Module assessment](assessments/module-assessments/33-databases-jdbc-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-relational-model-for-java.md` | Technical | Not started | — | Teach now: Tables, rows, keys; why JDBC exists |
+| `02-jdbc-architecture.md` | Technical | Not started | — | Teach now: Driver, `Connection`, `DataSource` |
+| `03-statements.md` | Technical | Not started | — | Teach now: `Statement`; why it is unsafe for input |
+| `04-prepared-statements.md` | Technical | Not started | — | Teach now: Parameters; SQL injection defense |
+| `05-resultset-mapping.md` | Technical | Not started | — | Teach now: Read rows; null SQL values |
+| `06-jdbc-transactions.md` | Technical | Not started | — | Teach now: Commit/rollback; auto-commit |
+| `07-connection-pooling.md` | Technical | Not started | — | Teach now: Why pools; lifecycle |
+| `08-jdbc-pitfalls.md` | Technical | Not started | — | Teach now: Leaks, mapping bugs, injection |
+| [Module assessment](assessments/module-assessments/33-databases-and-jdbc-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1; H2 2.3.232; re-run 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `h2-jdbc-demo` | `name=Ada`; `rowCount=1`; `jdbcH2=ok` |
-
-**Module 33 status:** Completed (EXPAND-PRESERVE L3 depth 2026-11-11)  
-**Next recommended chapter:** Module 34 (Completed below)
+**Module 33 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 34 — SQL and Data Access
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-sql-for-java-developers.md](34-sql-and-data-access/01-sql-for-java-developers.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | Window function exercises |
-| [02-query-design-and-migrations.md](34-sql-and-data-access/02-query-design-and-migrations.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | Flyway sample in project track |
-| [Module assessment](assessments/module-assessments/34-sql-data-access-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-select-where-order.md` | Technical | Not started | — | Teach now: Query shape; filtering |
+| `02-joins.md` | Technical | Not started | — | Teach now: Inner/outer joins |
+| `03-aggregation.md` | Technical | Not started | — | Teach now: `GROUP BY`/`HAVING` |
+| `04-indexes-and-explain.md` | Technical | Not started | — | Teach now: Indexes; read a plan at intro level |
+| `05-query-design.md` | Technical | Not started | — | Teach now: Set-based vs row-by-row from Java |
+| `06-transactions-and-isolation.md` | Technical | Not started | — | Teach now: Isolation levels; anomalies |
+| `07-schema-migrations.md` | Technical | Not started | — | Teach now: Versioned schema change |
+| `08-sql-versus-orm.md` | Technical | Not started | — | Teach now: When SQL is clearer than ORM |
+| [Module assessment](assessments/module-assessments/34-sql-and-data-access-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 34 status:** Completed (EXPAND-PRESERVE L3 depth 2026-11-11; SQL via `h2-jdbc-demo` count query)  
-**Next recommended chapter:** Module 35 (Completed below)
+**Module 34 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 35 — Hibernate and JPA
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-orm-and-entities.md](35-hibernate-and-jpa/01-orm-and-entities.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | Spring Data in Module 36 |
-| [02-relationships-and-fetching.md](35-hibernate-and-jpa/02-relationships-and-fetching.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | Relationship demo module optional |
-| [03-transactions-caching-and-performance.md](35-hibernate-and-jpa/03-transactions-caching-and-performance.md) | Completed | EXPAND-PRESERVE L3 depth 2026-11-11 | 2LC tuning out of scope |
-| [Module assessment](assessments/module-assessments/35-hibernate-jpa-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-orm.md` | Technical | Not started | — | Teach now: Impedance mismatch; costs |
+| `02-entities-and-identity.md` | Technical | Not started | — | Teach now: `@Entity`, ids, lifecycle states |
+| `03-relationships.md` | Technical | Not started | — | Teach now: One-to-many etc.; owning side |
+| `04-fetching-and-n-plus-one.md` | Deep-dive | Not started | — | Teach now: Lazy/eager; N+1 |
+| `05-persistence-context.md` | Deep-dive | Not started | — | Teach now: Persistence context; flush; dirty checking |
+| `06-jpa-transactions.md` | Technical | Not started | — | Teach now: Transaction boundaries with JPA |
+| `07-caching.md` | Technical | Not started | — | Teach now: First-level vs second-level cache |
+| `08-jpa-performance-pitfalls.md` | Deep-dive | Not started | — | Teach now: Open session, cartesian products, DTO queries |
+| [Module assessment](assessments/module-assessments/35-hibernate-and-jpa-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1; Hibernate 6.6.4.Final; re-run 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `jpa-h2-demo` | `name=Lin`; `idNotNull=true`; `jpaH2=ok` |
-
-**Module 35 status:** Completed (EXPAND-PRESERVE L3 depth 2026-11-11)  
-**Next recommended chapter:** Module 36 (Completed below)
+**Module 35 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 36 — Spring Framework
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-ioc-and-dependency-injection.md](36-spring-framework/01-ioc-and-dependency-injection.md) | Completed | Headers + Mechanism §5 deepen 2026-11-11; Deep-dive L3+L4 | Composition root, bean definitions, constructor resolution |
-| [02-bean-lifecycle-and-aop.md](36-spring-framework/02-bean-lifecycle-and-aop.md) | Completed | Headers + Mechanism section titles deepen 2026-11-11; Deep-dive L3+L4 | Lifecycle stages, proxies, `@Transactional` |
-| [03-spring-data-mvc-security-overview.md](36-spring-framework/03-spring-data-mvc-security-overview.md) | Completed | Headers + Mechanism §5 deepen 2026-11-11; Deep-dive L3–4 preview | MVC pipeline, DTO/OSIV, security overview |
-| [Module assessment](assessments/module-assessments/36-spring-framework-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-inversion-of-control.md` | Deep-dive | Not started | — | Teach now: IoC idea before annotations |
+| `02-dependency-injection-styles.md` | Deep-dive | Not started | — | Teach now: Constructor vs setter vs field; prefer constructor |
+| `03-application-context.md` | Deep-dive | Not started | — | Teach now: Container, bean definitions, refresh |
+| `04-bean-lifecycle.md` | Deep-dive | Not started | — | Teach now: Init/destroy; aware callbacks |
+| `05-bean-scopes.md` | Technical | Not started | — | Teach now: Singleton vs prototype; request scope preview |
+| `06-aop-and-proxies.md` | Deep-dive | Not started | — | Teach now: JDK/CGLIB proxies; pointcuts |
+| `07-transactional-proxies.md` | Deep-dive | Not started | — | Teach now: `@Transactional` via proxies; self-invocation trap |
+| `08-spring-mvc-overview.md` | Technical | Not started | — | Teach now: DispatcherServlet idea; not Boot-first |
+| `09-spring-data-overview.md` | Technical | Not started | — | Teach now: Repository idea; what it generates |
+| `10-testing-spring-without-boot.md` | Technical | Not started | — | Teach now: Context tests; slice idea |
+| [Module assessment](assessments/module-assessments/36-spring-framework-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `manual-di-container` | `greet=Hello, Lin`; `diContainer=ok` |
-| `jdk-dynamic-proxy-demo` | `before=greet`; `result=Hello, Ada`; `proxyAop=ok` |
-
-**Module 36 status:** Completed (Chapter profile + Mechanism headings 2026-11-11; no full regenerate)  
-**Next recommended chapter:** Module 37 (Completed below)
+**Module 36 status:** Not started (10 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 37 — Spring Boot
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-spring-boot-fundamentals.md](37-spring-boot/01-spring-boot-fundamentals.md) | Completed | Chapter profile Deep-dive + Mechanism §5 title 2026-11-11 | `spring-boot-minimal` via `mvnw` |
-| [02-configuration-and-profiles.md](37-spring-boot/02-configuration-and-profiles.md) | Completed | Chapter profile Technical + Mechanism §5 title 2026-11-11 | — |
-| [03-web-layer-and-validation.md](37-spring-boot/03-web-layer-and-validation.md) | Completed | Chapter profile Technical + Mechanism §5 MVC 2026-11-11 | — |
-| [04-actuator-testing-and-production.md](37-spring-boot/04-actuator-testing-and-production.md) | Completed | Chapter profile Technical + Mechanism §5 probes 2026-11-11 | Testcontainers optional lab |
-| [Module assessment](assessments/module-assessments/37-spring-boot-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-boot-versus-spring.md` | Technical | Not started | — | Teach now: Boot accelerates; does not replace Spring |
+| `02-starters-and-autoconfiguration.md` | Deep-dive | Not started | — | Teach now: Starters; conditionals; failure analysis |
+| `03-boot-project-structure.md` | Technical | Not started | — | Teach now: Main class, packages, fat JAR |
+| `04-configuration-properties.md` | Technical | Not started | — | Teach now: `application.yml`; `@ConfigurationProperties` |
+| `05-profiles.md` | Technical | Not started | — | Teach now: Profiles; env-specific config |
+| `06-web-layer-and-validation.md` | Technical | Not started | — | Teach now: Controllers; Bean Validation |
+| `07-actuator.md` | Technical | Not started | — | Teach now: Health/metrics endpoints |
+| `08-boot-testing-and-packaging.md` | Technical | Not started | — | Teach now: `@SpringBootTest`; slices; packaging |
+| [Module assessment](assessments/module-assessments/37-spring-boot-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples verified (Temurin JDK 21.0.12.1):**
-
-| Example | Result |
-|---------|--------|
-| `rest-httpserver-demo` | `GET /users/1 status=200`; `POST /users status=201`; `restDemo=ok` |
-| `spring-boot-minimal` | `mvnw test`: 1 passed; fat JAR `GET /hello` → `{"message":"bootMinimal=ok"}` |
-
-**Module 37 status:** Completed (`spring-boot-minimal` verified with Maven Wrapper; headers/Mechanism deepen 2026-11-11)  
-**Next recommended chapter:** Module 38 (Completed below)
+**Module 37 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 38 — REST API Development
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-rest-design.md](38-rest-api-development/01-rest-design.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [02-dtos-errors-and-versioning.md](38-rest-api-development/02-dtos-errors-and-versioning.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [03-openapi-and-api-testing.md](38-rest-api-development/03-openapi-and-api-testing.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | springdoc optional Illustrative |
-| [Module assessment](assessments/module-assessments/38-rest-api-development-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-resources-and-representations.md` | Technical | Not started | — | Teach now: Resources, URIs, representations |
+| `02-http-semantics.md` | Technical | Not started | — | Teach now: Safe/idempotent methods; status codes |
+| `03-dtos-and-mapping.md` | Technical | Not started | — | Teach now: Don’t leak entities |
+| `04-validation.md` | Technical | Not started | — | Teach now: Request validation; 400s |
+| `05-error-model.md` | Technical | Not started | — | Teach now: Problem details; consistent errors |
+| `06-versioning-and-pagination.md` | Technical | Not started | — | Teach now: Versioning; page/cursor |
+| `07-openapi.md` | Technical | Not started | — | Teach now: Contract-first docs |
+| `08-api-testing.md` | Technical | Not started | — | Teach now: HTTP tests; contract tests intro |
+| [Module assessment](assessments/module-assessments/38-rest-api-development-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `rest-httpserver-demo` | `GET /users/1 status=200 body={"id":1,"name":"Lin"}`; `POST /users status=201`; `restDemo=ok` |
-
-**Module 38 status:** Completed (EXPAND-PRESERVE ~310 lines/chapter avg)  
-**Next recommended chapter:** Module 39 (Completed below)
+**Module 38 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 39 — Authentication and Authorization
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-authentication-and-authorization-basics.md](39-authentication-and-authorization/01-authentication-and-authorization-basics.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [02-sessions-jwt-and-oauth.md](39-authentication-and-authorization/02-sessions-jwt-and-oauth.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [03-spring-security-patterns.md](39-authentication-and-authorization/03-spring-security-patterns.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | Spring tests Illustrative |
-| [Module assessment](assessments/module-assessments/39-authentication-and-authorization-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-authentication-versus-authorization.md` | Technical | Not started | — | Teach now: Who vs what |
+| `02-password-hashing.md` | Technical | Not started | — | Teach now: Never store plaintext; adaptive hashes |
+| `03-sessions.md` | Technical | Not started | — | Teach now: Server sessions; cookies |
+| `04-jwt.md` | Technical | Not started | — | Teach now: Signed tokens; pitfalls |
+| `05-oauth2-and-oidc.md` | Technical | Not started | — | Teach now: Delegated auth orientation |
+| `06-spring-security-filter-chain.md` | Deep-dive | Not started | — | Teach now: Filter chain; security context |
+| `07-method-security.md` | Technical | Not started | — | Teach now: Method annotations; why they can be skipped |
+| `08-csrf-and-cors.md` | Technical | Not started | — | Teach now: Browser threats at API boundary |
+| [Module assessment](assessments/module-assessments/39-authentication-and-authorization-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 39 status:** Completed (EXPAND-PRESERVE ~297 lines/chapter avg)  
-**Next recommended chapter:** Module 40 (Completed below)
+**Module 39 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 40 — Backend Architecture
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-layered-and-hexagonal-architecture.md](40-backend-architecture/01-layered-and-hexagonal-architecture.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | ArchUnit sample optional |
-| [02-ddd-basics.md](40-backend-architecture/02-ddd-basics.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [03-modular-monolith-versus-microservices.md](40-backend-architecture/03-modular-monolith-versus-microservices.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | Spring Modulith Illustrative |
-| [Module assessment](assessments/module-assessments/40-backend-architecture-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-layered-architecture.md` | Technical | Not started | — | Teach now: Layers; dependency direction |
+| `02-hexagonal-architecture.md` | Technical | Not started | — | Teach now: Ports/adapters |
+| `03-ddd-basics.md` | Technical | Not started | — | Teach now: Ubiquitous language; entities vs values |
+| `04-bounded-contexts.md` | Technical | Not started | — | Teach now: Context maps intro |
+| `05-modular-monolith.md` | Technical | Not started | — | Teach now: Modules inside one deployable |
+| `06-microservices-tradeoffs.md` | Technical | Not started | — | Teach now: When not to split |
+| `07-application-services.md` | Technical | Not started | — | Teach now: Use cases; transactions |
+| `08-evolutionary-design.md` | Technical | Not started | — | Teach now: Change without big-bang rewrite |
+| [Module assessment](assessments/module-assessments/40-backend-architecture-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 40 status:** Completed (EXPAND-PRESERVE ~297 lines/chapter avg)  
-**Next recommended chapter:** Module 41 (Completed below)
+**Module 40 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 41 — Design Patterns
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-solid-and-principles.md](41-design-patterns/01-solid-and-principles.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [02-creational-patterns.md](41-design-patterns/02-creational-patterns.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [03-structural-and-behavioral-patterns.md](41-design-patterns/03-structural-and-behavioral-patterns.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [Module assessment](assessments/module-assessments/41-design-patterns-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-patterns.md` | Technical | Not started | — | Teach now: Patterns as named trade-offs |
+| `02-factory-and-singleton.md` | Technical | Not started | — | Teach now: Creation; singleton hazards |
+| `03-builder-and-prototype.md` | Technical | Not started | — | Teach now: Builders; copy |
+| `04-adapter-and-decorator.md` | Technical | Not started | — | Teach now: Wrapping APIs |
+| `05-facade-and-composite.md` | Technical | Not started | — | Teach now: Simplify; tree structures |
+| `06-strategy-and-template-method.md` | Technical | Not started | — | Teach now: Vary algorithm |
+| `07-observer-and-command.md` | Technical | Not started | — | Teach now: Events; commands |
+| `08-pattern-misuse.md` | Technical | Not started | — | Teach now: Pattern fever; need before name |
+| [Module assessment](assessments/module-assessments/41-design-patterns-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `creational-demo` | `factory=csv:rows`; `builder=Report{title=T,rows=2}`; `creational=ok` |
-| `structural-behavioral-demo` (`PatternsDemo`) | `adapter=v2:data`; `strategy=discount10`; `observer=events:2`; `patterns=ok` |
-
-**Module 41 status:** Completed (EXPAND-PRESERVE ~285 lines/chapter avg)  
-**Next recommended chapter:** Module 42 (Completed below)
+**Module 41 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 42 — Clean Code and SOLID
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-clean-code-practices.md](42-clean-code-and-solid/01-clean-code-practices.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [02-solid-deep-dive.md](42-clean-code-and-solid/02-solid-deep-dive.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [03-anti-patterns.md](42-clean-code-and-solid/03-anti-patterns.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [Module assessment](assessments/module-assessments/42-clean-code-and-solid-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-naming-and-readability.md` | Technical | Not started | — | Teach now: Names, layout, intent |
+| `02-functions-and-comments.md` | Technical | Not started | — | Teach now: Small functions; comments that earn their place |
+| `03-refactoring.md` | Technical | Not started | — | Teach now: Behavior-preserving change; tests first |
+| `04-solid-deep-dive.md` | Technical | Not started | — | Teach now: SOLID with Java examples; deepen M07 LSP |
+| `05-code-smells.md` | Technical | Not started | — | Teach now: Common smells |
+| `06-anti-patterns.md` | Technical | Not started | — | Teach now: God object, anemic model, etc. |
+| `07-code-review.md` | Technical | Not started | — | Teach now: Review for design, not taste |
+| [Module assessment](assessments/module-assessments/42-clean-code-and-solid-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `readability-demo` | `total=19.99`; `lineTotal=19.99`; `readability=ok` |
-
-**Module 42 status:** Completed (EXPAND-PRESERVE ~332 lines/chapter avg)  
-**Next recommended chapter:** Module 43 (Completed below)
+**Module 42 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 43 — Security
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-secure-coding-and-owasp.md](43-security/01-secure-coding-and-owasp.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [02-crypto-tls-and-secrets.md](43-security/02-crypto-tls-and-secrets.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [03-security-testing.md](43-security/03-security-testing.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [Module assessment](assessments/module-assessments/43-security-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-threat-modeling.md` | Technical | Not started | — | Teach now: Assets, attackers, trust boundaries |
+| `02-owasp-for-java.md` | Technical | Not started | — | Teach now: OWASP Top 10 mapped to Java apps |
+| `03-injection.md` | Technical | Not started | — | Teach now: SQL/command injection; parameterization |
+| `04-xss-csrf-ssrf.md` | Technical | Not started | — | Teach now: Browser and server request forgery |
+| `05-cryptography-basics.md` | Technical | Not started | — | Teach now: Hash vs encrypt; don’t invent crypto |
+| `06-tls-and-secrets.md` | Technical | Not started | — | Teach now: TLS usage; secret storage |
+| `07-deserialization-and-supply-chain.md` | Deep-dive | Not started | — | Teach now: Serialization risk; dependency CVEs |
+| `08-security-testing.md` | Technical | Not started | — | Teach now: Tests, scans, dependency checks |
+| [Module assessment](assessments/module-assessments/43-security-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `input-guard-demo` | `valid=true`; `invalid=false`; `input-guard=ok` |
-
-**Module 43 status:** Completed (EXPAND-PRESERVE ~288 lines/chapter avg)  
-**Next recommended chapter:** Module 44 (Completed below)
+**Module 43 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 44 — Microservices and Distributed Systems
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-distributed-fundamentals.md](44-microservices-and-distributed-systems/01-distributed-fundamentals.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [02-resilience-patterns.md](44-microservices-and-distributed-systems/02-resilience-patterns.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [03-consistency-and-sagas.md](44-microservices-and-distributed-systems/03-consistency-and-sagas.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [Module assessment](assessments/module-assessments/44-microservices-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-distributed-fallacies.md` | Technical | Not started | — | Teach now: Network is not reliable/local |
+| `02-service-boundaries.md` | Technical | Not started | — | Teach now: Split by capability |
+| `03-sync-versus-async-communication.md` | Technical | Not started | — | Teach now: HTTP vs messages |
+| `04-timeouts-retries-and-backoff.md` | Technical | Not started | — | Teach now: Retry storms |
+| `05-circuit-breakers.md` | Technical | Not started | — | Teach now: Fail fast; half-open |
+| `06-consistency-models.md` | Technical | Not started | — | Teach now: Strong vs eventual |
+| `07-sagas.md` | Technical | Not started | — | Teach now: Compensating actions |
+| `08-distributed-tracing-introduction.md` | Technical | Not started | — | Teach now: Trace ids across services |
+| [Module assessment](assessments/module-assessments/44-microservices-and-distributed-systems-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Temurin JDK 21.0.12.1, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `circuit-breaker-demo` | `fail state=CLOSED`; `OPEN fail-fast`; `circuit-breaker=ok` |
-
-**Module 44 status:** Completed (EXPAND-PRESERVE ~291 lines/chapter avg)  
-**Next recommended chapter:** Module 45 (Completed below)
+**Module 44 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 45 — Messaging and Event-Driven Systems
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-messaging-fundamentals.md](45-messaging-and-event-driven-systems/01-messaging-fundamentals.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [02-kafka-and-rabbitmq.md](45-messaging-and-event-driven-systems/02-kafka-and-rabbitmq.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | Broker labs Illustrative |
-| [03-delivery-guarantees-and-outbox.md](45-messaging-and-event-driven-systems/03-delivery-guarantees-and-outbox.md) | Completed | EXPAND-PRESERVE L3 2026-11-11 | — |
-| [Module assessment](assessments/module-assessments/45-messaging-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-messaging.md` | Technical | Not started | — | Teach now: Decouple time and availability |
+| `02-queues-versus-logs.md` | Technical | Not started | — | Teach now: Work queues vs event logs |
+| `03-kafka.md` | Technical | Not started | — | Teach now: Topics, partitions, consumer groups |
+| `04-rabbitmq.md` | Technical | Not started | — | Teach now: Exchanges/queues orientation |
+| `05-delivery-guarantees.md` | Technical | Not started | — | Teach now: At-most/least/exactly; duplicates |
+| `06-outbox-pattern.md` | Technical | Not started | — | Teach now: DB + outbox |
+| `07-idempotent-consumers.md` | Technical | Not started | — | Teach now: Dedup keys |
+| [Module assessment](assessments/module-assessments/45-messaging-and-event-driven-systems-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 45 status:** Completed (EXPAND-PRESERVE ~295 lines/chapter avg)  
-**Next recommended chapter:** Module 46 (Completed below)
+**Module 45 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 46 — Caching and Performance Engineering
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-caching-strategies.md](46-caching-and-performance/01-caching-strategies.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~266 → ~403) | — |
-| [02-redis-and-invalidation.md](46-caching-and-performance/02-redis-and-invalidation.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~225 → ~373) | Redis lab optional |
-| [03-load-testing-and-capacity.md](46-caching-and-performance/03-load-testing-and-capacity.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~200 → ~360) | — |
-| [Module assessment](assessments/module-assessments/46-caching-performance-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-why-cache.md` | Technical | Not started | — | Teach now: Hit/miss; stale data |
+| `02-local-caches.md` | Technical | Not started | — | Teach now: In-process caches; size/TTL |
+| `03-redis.md` | Technical | Not started | — | Teach now: Redis as remote cache |
+| `04-invalidation.md` | Technical | Not started | — | Teach now: TTL vs explicit invalidation |
+| `05-cache-stampede.md` | Technical | Not started | — | Teach now: Thundering herd |
+| `06-http-caching.md` | Technical | Not started | — | Teach now: Cache-Control, ETag |
+| `07-load-testing-and-capacity.md` | Technical | Not started | — | Teach now: Load vs stress; no fake numbers |
+| [Module assessment](assessments/module-assessments/46-caching-and-performance-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Oracle JDK 21.0.9 re-verify 2026-11-11; matches Temurin 21.0.12.1 baseline):**
-
-| Example | Result |
-|---------|--------|
-| `in-memory-cache-demo` | `user:2=miss`; `in-memory-cache=ok` |
-
-**Module 46 status:** Completed (fourth deepen 2026-11-11; demos re-verified Oracle 21.0.9)  
-**Next recommended chapter:** Module 47 (Completed below)
+**Module 46 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 47 — Observability and Monitoring
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-logging-metrics-and-tracing.md](47-observability-and-monitoring/01-logging-metrics-and-tracing.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~377) | — |
-| [02-opentelemetry-and-prometheus.md](47-observability-and-monitoring/02-opentelemetry-and-prometheus.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~350) | OTel collector lab optional |
-| [03-slos-and-incidents.md](47-observability-and-monitoring/03-slos-and-incidents.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~350+) | — |
-| [Module assessment](assessments/module-assessments/47-observability-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-logging.md` | Technical | Not started | — | Teach now: Structured logs; levels; PII |
+| `02-metrics.md` | Technical | Not started | — | Teach now: Counters/gauges/histograms |
+| `03-tracing.md` | Technical | Not started | — | Teach now: Spans; context propagation |
+| `04-correlation.md` | Technical | Not started | — | Teach now: Request ids across logs/metrics/traces |
+| `05-opentelemetry.md` | Technical | Not started | — | Teach now: OTel model for Java |
+| `06-prometheus.md` | Technical | Not started | — | Teach now: Pull metrics; Boot/Micrometer |
+| `07-slos-and-incidents.md` | Technical | Not started | — | Teach now: SLI/SLO; error budgets |
+| [Module assessment](assessments/module-assessments/47-observability-and-monitoring-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Oracle JDK 21.0.9 re-verify 2026-11-11; matches Temurin baseline fields):**
-
-| Example | Result |
-|---------|--------|
-| `structured-logging-demo` | `event=order.placed`; `structured-logging=ok` |
-
-**Module 47 status:** Completed (fourth deepen 2026-11-11)  
-**Next recommended chapter:** Module 48 (Completed below)
+**Module 47 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 48 — DevOps and Deployment
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-containers-and-the-jvm.md](48-devops-and-deployment/01-containers-and-the-jvm.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~362); diagnostics demo re-verified | Live docker smoke optional |
-| [02-ci-cd.md](48-devops-and-deployment/02-ci-cd.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~360) | Sample Actions workflow file optional |
-| [03-deployment-strategies.md](48-devops-and-deployment/03-deployment-strategies.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 (~355) | — |
-| [Module assessment](assessments/module-assessments/48-devops-deployment-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-packaging-the-jvm.md` | Technical | Not started | — | Teach now: JRE images; flags |
+| `02-containers-and-the-jvm.md` | Technical | Not started | — | Teach now: cgroups; heap vs container memory |
+| `03-continuous-integration.md` | Technical | Not started | — | Teach now: Build/test gates |
+| `04-continuous-delivery.md` | Technical | Not started | — | Teach now: Artifacts; environments |
+| `05-deployment-strategies.md` | Technical | Not started | — | Teach now: Rolling, blue/green, canary |
+| `06-config-and-secrets-in-deploy.md` | Technical | Not started | — | Teach now: 12-factor config |
+| `07-rollback.md` | Technical | Not started | — | Teach now: Forward fix vs rollback |
+| [Module assessment](assessments/module-assessments/48-devops-and-deployment-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 48 status:** Completed (fourth deepen 2026-11-11)  
-**Next recommended chapter:** Module 49 (Completed below)
+**Module 48 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 49 — Cloud and Containerization
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-cloud-native-java.md](49-cloud-and-containerization/01-cloud-native-java.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | — |
-| [02-kubernetes-basics-for-java.md](49-cloud-and-containerization/02-kubernetes-basics-for-java.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | kind/minikube lab optional |
-| [03-graalvm-and-native-image-concepts.md](49-cloud-and-containerization/03-graalvm-and-native-image-concepts.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | Native build CI optional |
-| [Module assessment](assessments/module-assessments/49-cloud-containerization-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-cloud-native-java.md` | Technical | Not started | — | Teach now: What “cloud native” means for JVM apps |
+| `02-twelve-factor.md` | Technical | Not started | — | Teach now: Config, logs, disposability |
+| `03-kubernetes-objects.md` | Technical | Not started | — | Teach now: Pod, Deployment, Service |
+| `04-probes-and-resources.md` | Technical | Not started | — | Teach now: Liveness/readiness; CPU/memory |
+| `05-service-networking.md` | Technical | Not started | — | Teach now: Ingress; service DNS |
+| `06-graalvm-native-image.md` | Deep-dive | Not started | — | Teach now: Closed-world; reflection config |
+| `07-cost-and-operations.md` | Technical | Not started | — | Teach now: Rightsizing; JVM in cloud |
+| [Module assessment](assessments/module-assessments/49-cloud-and-containerization-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 49 status:** Completed (fourth EXPAND-PRESERVE 2026-11-11; ~350+ lines/chapter where warranted)  
-**Next recommended chapter:** Module 50 (Completed below)
+**Module 49 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 50 — Advanced Java
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-reflection-proxies-and-annotations.md](50-advanced-java/01-reflection-proxies-and-annotations.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Deep-dive L3–4 | Demo re-verified Oracle 21.0.9 |
-| [02-method-handles-varhandles-and-ffm.md](50-advanced-java/02-method-handles-varhandles-and-ffm.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Deep-dive L3–4 | FFM preview flags on JDK 21 |
-| [03-bytecode-and-agents.md](50-advanced-java/03-bytecode-and-agents.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Deep-dive L3–4 | `agentDemo=ok` re-verified |
-| [Module assessment](assessments/module-assessments/50-advanced-java-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-reflection.md` | Deep-dive | Not started | — | Teach now: `Class`/`Method`; access; costs |
+| `02-annotations-and-processing.md` | Deep-dive | Not started | — | Teach now: Retention; processors overview |
+| `03-dynamic-proxies.md` | Deep-dive | Not started | — | Teach now: `Proxy`; invocation handlers |
+| `04-method-handles.md` | Deep-dive | Not started | — | Teach now: `MethodHandle`; lookup |
+| `05-varhandles.md` | Deep-dive | Not started | — | Teach now: VarHandle vs atomics |
+| `06-foreign-function-and-memory.md` | Deep-dive | Not started | — | Teach now: FFM on 21; arenas |
+| `07-bytecode-and-agents.md` | Deep-dive | Not started | — | Teach now: Instrumentation; `premain` |
+| `08-invokedynamic.md` | Deep-dive | Not started | — | Teach now: `invokedynamic`; lambdas/string concat |
+| [Module assessment](assessments/module-assessments/50-advanced-java-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Examples compiled (Oracle JDK 21.0.9, re-verified 2026-11-11):**
-
-| Example | Result |
-|---------|--------|
-| `reflection-annotations-demo` | `reflectionDemo=ok` |
-| `jdk-dynamic-proxy-demo` | `proxyAop=ok` |
-| `method-handles-varhandles-demo` | `methodHandlesDemo=ok` |
-| `ffm-arena-demo` | `ffmDemo=ok` (with `--enable-preview`) |
-| `java-agent-premain-demo` | `agentDemo=ok` (`loadedClasses=814` host-specific) |
-| `bytecode-demo` | `sum=42` |
-
-**Module 50 status:** Completed (fourth EXPAND-PRESERVE 2026-11-11; Deep-dive L3–4)  
-**Next recommended chapter:** Module 51 (Completed below)
+**Module 50 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
-## Module 51 — Enterprise and Large-Scale Engineering
+## Module 51 — Enterprise Java
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-large-codebases.md](51-enterprise-java/01-large-codebases.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | ArchUnit sample optional |
-| [02-compatibility-and-migrations.md](51-enterprise-java/02-compatibility-and-migrations.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | — |
-| [03-production-readiness.md](51-enterprise-java/03-production-readiness.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | — |
-| [Module assessment](assessments/module-assessments/51-enterprise-java-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-large-codebases.md` | Technical | Not started | — | Teach now: Ownership; build graph; boundaries |
+| `02-module-boundaries.md` | Technical | Not started | — | Teach now: API vs internals |
+| `03-compatibility.md` | Technical | Not started | — | Teach now: Binary vs source compatibility |
+| `04-migrations.md` | Technical | Not started | — | Teach now: JDK/Spring upgrades; expand-contract |
+| `05-release-engineering.md` | Technical | Not started | — | Teach now: Versioning; changelogs; support windows |
+| `06-production-readiness.md` | Technical | Not started | — | Teach now: Checklists: SLOs, backups, runbooks |
+| `07-governance.md` | Technical | Not started | — | Teach now: Dependencies; security review cadence |
+| [Module assessment](assessments/module-assessments/51-enterprise-java-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 51 status:** Completed (fourth EXPAND-PRESERVE 2026-11-11; Technical L2–3)  
-**Next recommended chapter:** Module 52 (Completed below)
+**Module 51 status:** Not started (7 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 52 — Interview Preparation
 
-| Chapter | Status | Review | Outstanding |
-|---------|--------|--------|-------------|
-| [01-core-java-interviews.md](52-interview-preparation/01-core-java-interviews.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | — |
-| [02-jvm-and-concurrency-interviews.md](52-interview-preparation/02-jvm-and-concurrency-interviews.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | — |
-| [03-spring-and-system-design-interviews.md](52-interview-preparation/03-spring-and-system-design-interviews.md) | Completed | Fourth EXPAND-PRESERVE deepen 2026-11-11; Technical L2–3 | — |
-| [Module assessment](assessments/module-assessments/52-interview-preparation-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-how-to-interview.md` | Conceptual | Not started | — | Teach now: How to explain, not recite |
+| `02-core-java-interviews.md` | Technical | Not started | — | Teach now: Types, strings, exceptions |
+| `03-oop-and-collections-interviews.md` | Technical | Not started | — | Teach now: equals/hashCode, collections, generics |
+| `04-concurrency-interviews.md` | Technical | Not started | — | Teach now: Races, locks, executors |
+| `05-jvm-and-gc-interviews.md` | Technical | Not started | — | Teach now: Class loading, GC, JIT |
+| `06-spring-and-backend-interviews.md` | Technical | Not started | — | Teach now: DI, transactions, REST |
+| `07-system-design-interviews.md` | Technical | Not started | — | Teach now: Scope, APIs, data, scale |
+| `08-behavioral-and-tradeoffs.md` | Technical | Not started | — | Teach now: Trade-off stories from real constraints |
+| [Module assessment](assessments/module-assessments/52-interview-preparation-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 52 status:** Completed (fourth EXPAND-PRESERVE 2026-11-11; progressive WHY depth)  
-**Next recommended chapter:** Module 53 (Completed below)
+**Module 52 status:** Not started (8 planned chapters)  
+**Next recommended:** planned after earlier modules in study order.
 
 ---
 
 ## Module 53 — Practical Projects
 
-| Item | Status | Review | Outstanding |
-|------|--------|--------|-------------|
-| [53-projects/README.md](53-projects/README.md) | Completed | EXPAND-PRESERVE 2026-11-11; standards note | — |
-| [projects/README.md](projects/README.md) | Completed | Aligned with Module 53 standards 2026-11-11 | — |
-| Beginner specs (×2) | Completed | 2026-11-10 | Reference implementations optional (learner-owned) |
-| Intermediate specs (×2) | Completed | 2026-11-10 | — |
-| Advanced specs (×2) | Completed | 2026-11-10 | — |
-| Expert specs (×2) | Completed | 2026-11-10 | — |
-| [Portfolio assessment](assessments/module-assessments/53-projects-assessment.md) | Completed | Solutions separate | — |
+| Chapter | Profile | Status | Review | Outstanding |
+|---------|---------|--------|--------|-------------|
+| `01-cli-expense-tracker.md` | Technical | Not started | — | Teach now: Files, collections, exceptions, CLI |
+| `02-student-gradebook-cli.md` | Technical | Not started | — | Teach now: OOP, validation, persistence to disk |
+| `03-library-catalog-jdbc.md` | Technical | Not started | — | Teach now: SQL + JDBC + transactions |
+| `04-bookmark-api-jdk-http.md` | Technical | Not started | — | Teach now: HTTP without Spring |
+| `05-concurrent-download-scheduler.md` | Technical | Not started | — | Teach now: Executors/virtual threads, timeouts |
+| `06-layered-inventory-service.md` | Technical | Not started | — | Teach now: Layers, tests, JDBC or JPA |
+| `07-modular-order-platform.md` | Technical | Not started | — | Teach now: Modules/boundaries, messaging optional |
+| `08-production-readiness-capstone.md` | Technical | Not started | — | Teach now: Security, observability, deploy checklist |
+| Module 53 specs / portfolio assessment | — | Not started | — | Rewrite specs after language and backend modules; old `projects/` files are historical |
 
-**Module 53 status:** Completed  
-**Next recommended:** Implement [projects/](projects/); re-take module assessments; maintain appendix and diagnostic sets.
+**Module 53 status:** Not started (8 planned specs)  
+**Next recommended:** wait for map acceptance, then Module 00 chapter 01 for Track A.
+
+---
+
+## After the map is accepted
+
+Track A first chapter: `00-programming-foundations/01-what-is-programming.md`.  
+One chapter at a time. No empty stubs.

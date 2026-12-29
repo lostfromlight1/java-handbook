@@ -1,20 +1,26 @@
 ---
-description: Depth gate, profiles, mechanism flow, verification labels, and citation rules for handbook markdown
-globs:
-  - "**/*.md"
+description: Textbook depth, runnable examples, citations, and cross-references for markdown docs
+globs: "**/*.md"
 alwaysApply: false
 ---
 
 # Documentation quality
 
 - Apply the **depth gate**, **chapter profiles**, and **Mandatory Depth Review (Levels 1–4)** in `DOCUMENTATION-STANDARDS.md`: topic coverage is not topic understanding.
-- Choose profile: Conceptual (1–2), Technical (2–3), Deep-dive (3–4). Do not force identical section sets across profiles.
+- Choose profile: Conceptual (1–2), Technical (2–3), Deep-dive (3–4). Do not force identical section sets across profiles; topic-driven headings are fine.
 - Sections are **conditional unless mandatory**; omit filler; record omissions in the review checklist.
 - For each major concept: motivation → definition → **Mechanism and Execution Flow** → contrast → progressive explained examples → limits/trade-offs → internals when needed.
-- Label examples **Verified** / **Compile-verified** / **Illustrative**; never invent Verified output.
+- **Markdown presentation is required:** ATX headings; metadata blockquote; fenced `java` / shell; GFM tables; valid `mermaid` only; markdown links. Broken presentation fails review even if prose is strong.
+- Label examples **Verified** / **Compile-verified** / **Illustrative**; never invent Verified output; keep header verification notes honest.
+- Qualify claims (typical/common; educational vs production). Prefer mental models and false-friend tables when they prevent misuse.
+- Code must be idiomatic Java 21, fenced with `java`, runnable from `examples/` when practical.
+- New/rewritten `examples/**/*.java` need detailed teaching comments per `.cursor/rules/example-teaching-comments.mdc`.
+- Cite official sources (JLS, JVMS, Java SE API, OpenJDK). Distinguish language/JVMS guarantees from HotSpot and framework details; name the JDK version for the latter.
 - Define terms on first use; explain unfamiliar syntax before examples; add shared terms to `GLOSSARY.md`.
-- Make each completed chapter independently understandable; links supplement, never replace teaching.
+- Make each completed chapter independently understandable; links supplement, never replace teaching. Deferred-topic lists only after local teaching.
 - Use diagrams when they teach complex flows; never force diagrams for simple topics; explain every diagram.
-- Cite via source hierarchy (JLS → JVMS → API → OpenJDK → framework → books); distinguish HotSpot/framework from language/JVM guarantees.
-- Solutions must explain reasoning, not only code.
-- Do not mark `Completed` without checklist, depth gate, and Levels 1–4 review.
+- Language comparisons (Go, C#, Python) when they teach; otherwise omit with a checklist note and link the appendix for long form.
+- Prefer tiered exercises and solutions that explain reasoning, not only code.
+- Do not mark `Completed` without checklist, depth gate, Levels 1–4 review, and valid markdown presentation.
+- Prefer the skill’s **default speed pipeline**: self-scope → draft → one Verified example → one blocker-focused review → patch in place. Blockers block `Completed`; nits do not force another review loop.
+- Do not treat pre-rebuild thin chapters as exemplars.

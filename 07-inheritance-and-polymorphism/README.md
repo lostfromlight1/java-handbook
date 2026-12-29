@@ -1,21 +1,29 @@
 # Module 07 — Inheritance and Polymorphism
 
-**Status:** Completed (all chapters + module assessment)
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Profile | Depth | Status |
-|---|---------|---------|-------|--------|
-| 01 | [Inheritance Deep Dive](01-inheritance-deep-dive.md) | Technical | Levels 2–3 | Completed |
-| 02 | [Abstract Classes](02-abstract-classes.md) | Technical | Levels 2–3 | Completed |
-| 03 | [Dynamic Dispatch and LSP](03-dynamic-dispatch-and-lsp.md) | Technical | Levels 2–3 (dispatch/LSP L3) | Completed |
-| 04 | [Sealed Classes](04-sealed-classes.md) | Technical | Levels 2–3 | Completed |
+**Prerequisites:** M05–M06.  
+**Planned chapters:** 9  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** [Module 05](../05-object-oriented-programming/README.md) (OOP intro); [Module 06](../06-classes-and-objects/README.md) (constructors, records preview, equals).
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Verification:** Chapter examples labeled **Verified** against **Temurin JDK 21.0.12.1** (standards-alignment pass 2026-11-11).
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-extends-and-subclassing.md` | Extends and Subclassing | Technical | Levels 2–3 | `extends`; inherited members; single class inheritance | Interfaces (M08) | Not started |
+| 02 | `02-super-and-constructor-chaining.md` | Super and Constructor Chaining | Technical | Levels 2–3 | `super(...)`, `super.method`; construction order | — | Not started |
+| 03 | `03-overriding-versus-overloading.md` | Overriding versus Overloading | Technical | Levels 2–3 | Override rules; `@Override`; hiding vs overriding | Bridges (M13) | Not started |
+| 04 | `04-final-classes-and-methods.md` | Final Classes and Methods | Technical | Levels 2–3 | `final` types/methods; when to close extension | Sealed (ch 09, M15) | Not started |
+| 05 | `05-abstract-classes.md` | Abstract Classes | Technical | Levels 2–3 | Abstract types/methods; partial implementation | vs interfaces (M08) | Not started |
+| 06 | `06-the-object-class.md` | The Object Class | Technical | Levels 2–3 | Root type; `equals`/`hashCode`/`toString` on hierarchies | — | Not started |
+| 07 | `07-dynamic-dispatch.md` | Dynamic Dispatch | Technical | Levels 2–3 | Runtime selection of overrides; mechanism | invokedynamic (M50) | Not started |
+| 08 | `08-liskov-substitution.md` | Liskov Substitution | Technical | Levels 2–3 | Subtypes must honor contracts | SOLID (M42) | Not started |
+| 09 | `09-sealed-classes-introduction.md` | Sealed Classes Introduction | Technical | Levels 2–3 | Why sealing exists; `sealed`/`permits` intro | Full sealed + patterns (M15) | Not started |
 
-**Examples:** `inheritance-deep-demo`, `abstract-classes-demo`, `dispatch-lsp-demo`, `sealed-classes-demo` in [examples/core-java/](../examples/core-java/)
+**Assessment:** write after all planned chapters in this module are `Completed`: [07-inheritance-and-polymorphism-assessment.md](../assessments/module-assessments/07-inheritance-and-polymorphism-assessment.md)
 
-**Assessment:** [07-inheritance-and-polymorphism-assessment.md](../assessments/module-assessments/07-inheritance-and-polymorphism-assessment.md)  
-**Solutions:** separate solutions file alongside assessment.
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
 
-**Next module:** [08-interfaces-and-abstraction](../08-interfaces-and-abstraction/README.md)
+**Next module in study order:** [08-interfaces-and-abstraction](../08-interfaces-and-abstraction/README.md)

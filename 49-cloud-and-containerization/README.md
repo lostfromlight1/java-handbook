@@ -1,18 +1,27 @@
 # Module 49 — Cloud and Containerization
 
-**Status:** Completed  
-**Last reviewed:** 2026-11-11  
-**Chapter profile:** Technical (module)  
-**Depth target:** Levels 2–3  
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Status |
-|---|---------|--------|
-| 01 | [Cloud-Native Java](01-cloud-native-java.md) | Completed |
-| 02 | [Kubernetes Basics for Java](02-kubernetes-basics-for-java.md) | Completed |
-| 03 | [GraalVM and Native Image Concepts](03-graalvm-and-native-image-concepts.md) | Completed |
+**Prerequisites:** M37–M40, M48.  
+**Planned chapters:** 7  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** Modules 37–40, 48.
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Assessment:** [49-cloud-containerization-assessment.md](../assessments/module-assessments/49-cloud-containerization-assessment.md)
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-cloud-native-java.md` | Cloud Native Java | Technical | Levels 2–3 | What “cloud native” means for JVM apps | — | Not started |
+| 02 | `02-twelve-factor.md` | Twelve Factor | Technical | Levels 2–3 | Config, logs, disposability | — | Not started |
+| 03 | `03-kubernetes-objects.md` | Kubernetes Objects | Technical | Levels 2–3 | Pod, Deployment, Service | Cluster admin | Not started |
+| 04 | `04-probes-and-resources.md` | Probes and Resources | Technical | Levels 2–3 | Liveness/readiness; CPU/memory | GC in containers (M27, M48) | Not started |
+| 05 | `05-service-networking.md` | Service Networking | Technical | Levels 2–3 | Ingress; service DNS | Mesh products | Not started |
+| 06 | `06-graalvm-native-image.md` | GraalVM Native Image | Deep-dive | Levels 3–4 | Closed-world; reflection config | M50 reflection | Not started |
+| 07 | `07-cost-and-operations.md` | Cost and Operations | Technical | Levels 2–3 | Rightsizing; JVM in cloud | — | Not started |
 
-**Depth note (2026-11-11, fourth EXPAND-PRESERVE):** Uniform textbook depth (~350–500+ lines where warranted). Mechanism sections for scale, K8s rollouts/probes, and native closed-world builds; Illustrative labels for Spring/K8s/Graal snippets without runnable cluster/native CI.
+**Assessment:** write after all planned chapters in this module are `Completed`: [49-cloud-and-containerization-assessment.md](../assessments/module-assessments/49-cloud-and-containerization-assessment.md)
+
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
+
+**Next module in study order:** [50-advanced-java](../50-advanced-java/README.md)

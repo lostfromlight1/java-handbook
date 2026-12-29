@@ -42,7 +42,7 @@ LibraryApp → BookService → JdbcBookRepository → H2
 
 ## Starter hints
 
-- Copy structure from [h2-jdbc-demo](../../examples/backend/h2-jdbc-demo/).
+- Keep JDBC setup in one place and close each connection with try-with-resources.
 - Use try-with-resources on `Connection`, `PreparedStatement`, `ResultSet`.
 
 ## Verification steps

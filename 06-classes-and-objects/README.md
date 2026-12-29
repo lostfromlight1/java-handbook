@@ -1,21 +1,32 @@
-# Module 06 — Classes and Object Design
+# Module 06 — Classes and Objects
 
-**Status:** Completed (all chapters + module assessment)
+**Status:** Not started  
+**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
-| # | Chapter | Profile | Depth | Status |
-|---|---------|---------|-------|--------|
-| 01 | [Initialization and Constructors](01-initialization-and-constructors.md) | Technical | Levels 2–3 | Completed |
-| 02 | [Nested and Inner Classes](02-nested-and-inner-classes.md) | Technical | Levels 2–3 | Completed |
-| 03 | [Immutability and Builders](03-immutability-and-builders.md) | Technical | Levels 2–3 | Completed |
-| 04 | [equals, hashCode, and toString](04-equals-hashcode-and-tostring.md) | Technical | Levels 2–3 | Completed |
+**Prerequisites:** M05.  
+**Planned chapters:** 12  
+**Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-**Prerequisites:** [Module 05 — Object-Oriented Programming](../05-object-oriented-programming/README.md); see [LEARNING-ROADMAP.md](../LEARNING-ROADMAP.md).
+Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
 
-**Verification:** Chapter examples labeled **Verified** against **Temurin JDK 21.0.12.1** (standards-alignment pass 2026-11-11).
+| # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
+|---|--------------|-------|---------|-------|-----------|-------|--------|
+| 01 | `01-class-declarations-and-members.md` | Class Declarations and Members | Technical | Levels 2–3 | Class body, members, access preview | Access rules (M09) | Not started |
+| 02 | `02-fields-and-object-state.md` | Fields and Object State | Technical | Levels 2–3 | Fields, defaults, invariants preview | Encapsulation design (M09) | Not started |
+| 03 | `03-instance-methods-and-this.md` | Instance Methods and This | Technical | Levels 2–3 | Instance methods, `this`, shadowing fields | — | Not started |
+| 04 | `04-constructors.md` | Constructors | Technical | Levels 2–3 | Constructors, overloading, `this()` | `super()` (M07) | Not started |
+| 05 | `05-initialization-order.md` | Initialization Order | Technical | Levels 2–3 | Field init, constructor, static init order | Class loading (M26) | Not started |
+| 06 | `06-static-members.md` | Static Members | Technical | Levels 2–3 | Static fields/methods; shared state risk | Concurrency (M24) | Not started |
+| 07 | `07-nested-and-inner-classes.md` | Nested and Inner Classes | Technical | Levels 2–3 | Static nested vs inner; enclosing instance | Lambdas (M16) | Not started |
+| 08 | `08-local-and-anonymous-classes.md` | Local and Anonymous Classes | Technical | Levels 2–3 | Local/anonymous; effectively final capture preview | Lambdas (M16) | Not started |
+| 09 | `09-immutability.md` | Immutability | Technical | Levels 2–3 | Immutable objects; builders intro | Records (M15) | Not started |
+| 10 | `10-object-identity-equals-and-hashcode.md` | Object Identity Equals and Hashcode | Technical | Levels 2–3 | `==` vs `equals`; `hashCode` contract | Hash maps (M12) | Not started |
+| 11 | `11-tostring-and-object-methods.md` | Tostring and Object Methods | Technical | Levels 2–3 | `toString`; `Object` methods preview | Full `Object` (M07) | Not started |
+| 12 | `12-copying-and-defensive-copies.md` | Copying and Defensive Copies | Technical | Levels 2–3 | Shallow vs deep; leaking mutable internals | Collections copies (M12) | Not started |
 
-**Assessment:** [06-classes-and-objects-assessment.md](../assessments/module-assessments/06-classes-and-objects-assessment.md)  
-**Solutions:** [06-classes-and-objects-assessment-solutions.md](../assessments/module-assessments/06-classes-and-objects-assessment-solutions.md)
+**Assessment:** write after all planned chapters in this module are `Completed`: [06-classes-and-objects-assessment.md](../assessments/module-assessments/06-classes-and-objects-assessment.md)
 
-**Examples:** `constructors-demo`, `nested-classes-demo`, `immutability-builder-demo`, `equals-hashcode-demo` in [examples/core-java/](../examples/core-java/)
+The existing assessment file, if present, is pre-rebuild history until the module is rewritten.
 
-**Next module:** [07-inheritance-and-polymorphism](../07-inheritance-and-polymorphism/README.md)
+**Next module in study order:** [07-inheritance-and-polymorphism](../07-inheritance-and-polymorphism/README.md)

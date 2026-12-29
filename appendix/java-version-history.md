@@ -212,7 +212,7 @@ Language-level rechecks during the 2026-11-10 documentation quality pass also ra
 | Java 21 feature tour | [19-modern-java-features/01-java-21-feature-tour.md](../19-modern-java-features/01-java-21-feature-tour.md) |
 | Features after 21 | [19-modern-java-features/02-features-after-java-21.md](../19-modern-java-features/02-features-after-java-21.md) |
 | Preview / incubator | [19-modern-java-features/03-preview-and-incubator-features.md](../19-modern-java-features/03-preview-and-incubator-features.md) |
-| JDK / JRE / JVM basics | [01-java-getting-started/01-jdk-jre-jvm-and-tooling.md](../01-java-getting-started/01-jdk-jre-jvm-and-tooling.md) |
+| JDK / JRE / JVM basics | [01-java-getting-started/04-jdk-jre-and-jvm.md](../01-java-getting-started/04-jdk-jre-and-jvm.md) |
 | Central bibliography | [REFERENCES.md](../REFERENCES.md) |
 
 ## References

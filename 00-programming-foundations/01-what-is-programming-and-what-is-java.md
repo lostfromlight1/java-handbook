@@ -615,7 +615,7 @@ Programming · source code · algorithm · compiler · bytecode · JDK · JRE ·
 - Go to Module 01 for JDK installation, environment variables, IDE vs CLI, and project structure—recommended next for most beginners after running HelloWorld:
 
 **Next chapter:** [02-how-computers-execute-programs.md](02-how-computers-execute-programs.md)  
-After Module 00: `01-java-getting-started/01-jdk-jre-jvm-and-tooling.md`
+After Module 00: [01-java-getting-started/01-what-is-java.md](../01-java-getting-started/01-what-is-java.md)
 
 ## Review Checklist
 

@@ -1,38 +1,45 @@
-# Assessment: Title
+# Module NN Assessment — Title
 
-> **Type:** Diagnostic | Module | Capstone | Coding | Debugging | Interview  
-> **Maps to:** Module NN / chapters …  
-> **Time guide:** …
-
-## Purpose
-
-This assessment is a **learning diagnostic**, not a measure of professional worth.
+> **Status:** Drafted  
+> **Module:** NN — Module Name  
+> **Prerequisites:** Link completed module chapters  
+> **Estimated time:** …  
+> **Solutions:** Keep in a separate `*-solutions.md` file. Attempt these problems before opening solutions.
 
 ## Instructions
 
-- Attempt without looking at solutions.
-- Solutions: `*-solutions.md`
+- Work without looking at solutions first.
+- Prefer writing and running real Java under `examples/` when a problem asks for implementation.
+- Record `java -version` and `javac -version` when checking outputs.
 
-## Part A — Conceptual
+## Part A — Conceptual Questions
 
-## Part B — Code reading / predict the output
+1. …
 
-## Part C — Debugging
+## Part B — Coding Challenges
 
-## Part D — Practical coding
+### B1. Beginner
 
-## Part E — Advanced (optional)
+### B2. Intermediate
 
-## Scoring guide
+### B3. Advanced
 
-| Score band | Suggested next steps |
-|------------|----------------------|
-| Strong | Continue to next module; skim Revision and Mastery |
-| Partial | Revise mapped chapters listed per missed item |
-| Weak | Re-read foundations chapters; re-attempt after practice |
+## Part C — Debugging Exercises
 
-## Chapter mapping
+### C1. …
 
-| Question | Chapter |
-|----------|---------|
-| … | … |
+## Part D — Advanced / Expert Problems
+
+## Scoring Guide (optional)
+
+| Part | Weight |
+|------|--------|
+| Conceptual | 25% |
+| Coding | 35% |
+| Debugging | 20% |
+| Advanced | 20% |
+
+## Related Materials
+
+- Module index
+- Chapter links

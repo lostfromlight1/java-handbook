@@ -126,22 +126,27 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Message** | Informal name for an instance method call sent to a receiver. | [Module 05 Ch.04](05-object-oriented-programming/04-messages-and-method-calls-on-objects.md) |
 | **Encapsulation** | Hiding representation and controlling access so invariants can be enforced. | [Module 05 Ch.05](05-object-oriented-programming/05-encapsulation-introduction.md) |
 | **Abstraction** | Exposing essential operations while hiding implementation details. | [Module 05 Ch.06](05-object-oriented-programming/06-abstraction-introduction.md) |
-| **Inheritance** | `extends` relationship where a subclass is-a specialized superclass. | [Module 05 Ch.07](05-object-oriented-programming/07-inheritance-introduction.md) |
+| **Inheritance** | `extends` relationship where a subclass is-a specialized superclass. | [Module 05 Ch.07](05-object-oriented-programming/07-inheritance-introduction.md); [Module 07 Ch.01](07-inheritance-and-polymorphism/01-extends-and-subclassing.md) |
+| **Subclass** | Class that extends another class and inherits its accessible members. | [Module 07 Ch.01](07-inheritance-and-polymorphism/01-extends-and-subclassing.md) |
+| **Superclass** | Class named by `extends`, or `Object` when a normal class omits `extends`. | [Module 07 Ch.01](07-inheritance-and-polymorphism/01-extends-and-subclassing.md) |
 | **Polymorphism** | Same call site; runtime type decides which overridden instance method runs. | [Module 05 Ch.08](05-object-oriented-programming/08-polymorphism-introduction.md) |
-| **Dynamic dispatch** | JVM selects the overridden instance method using the receiver object’s runtime class. | [Module 07 Ch.03](07-inheritance-and-polymorphism/03-dynamic-dispatch-and-lsp.md) |
-| **Liskov Substitution Principle (LSP)** | Subtypes must be replaceable for their supertypes without breaking caller expectations. | Module 07 Ch.03 |
-| **Abstract class** | Class declared `abstract`; may declare abstract methods; cannot be instantiated with `new`. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-abstract-classes.md) |
-| **Template method** | Superclass `final` algorithm invoking overridable hook methods in subclasses. | Module 07 Ch.02 |
-| **Sealed type** | Class or interface restricting which types may directly extend or implement it (`permits`). | [Module 07 Ch.04](07-inheritance-and-polymorphism/04-sealed-classes.md); [Module 15 Ch.03](15-enums-records-and-sealed-types/03-sealed-types-and-patterns.md) |
+| **Dynamic dispatch** | JVM selects the overridden instance method using the receiver object’s runtime class. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.07 (`07-dynamic-dispatch.md`, planned) |
+| **Liskov Substitution Principle (LSP)** | Subtypes must be replaceable for their supertypes without breaking caller expectations. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.08 (`08-liskov-substitution.md`, planned) |
+| **Abstract class** | Class declared `abstract`; may declare abstract methods; cannot be instantiated with `new`. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.05 (`05-abstract-classes.md`, planned) |
+| **Template method** | Superclass `final` algorithm invoking overridable hook methods in subclasses. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.05 (`05-abstract-classes.md`, planned) |
+| **Sealed type** | Class or interface restricting which types may directly extend or implement it (`permits`). | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.09 (`09-sealed-classes-introduction.md`, planned); [Module 15 Ch.03](15-enums-records-and-sealed-types/03-sealed-types-and-patterns.md) |
 | **Enum type** | Reference type whose instances are a fixed set of named constants, implicitly extending `Enum`. | [Module 15 Ch.01](15-enums-records-and-sealed-types/01-enums.md) |
 | **Record** | Immutable data class: compiler-generated accessors, `equals`, `hashCode`, and `toString` from the header components. | [Module 15 Ch.02](15-enums-records-and-sealed-types/02-records.md) |
 | **Record pattern** | Pattern that deconstructs record components in `switch` or `instanceof` (e.g. `case Point(var x, var y)`). | Module 15 Ch.03 |
 | **Exhaustive switch** | `switch` covering all possibilities; compiler-checked for sealed types and enum constants when complete. | Module 15 Ch.03 |
-| **`protected`** | Member visible to subclasses and same-package code; part of an inheritance extension API. | [Module 07 Ch.01](07-inheritance-and-polymorphism/01-inheritance-deep-dive.md) |
+| **`protected`** | Member visible to subclasses and same-package code; part of an inheritance extension API. | [Module 09](09-encapsulation-and-design/README.md) Ch.01 (`01-access-modifiers.md`, planned) |
 | **Composition** | Has-a design where an object uses/owns another object as a part or collaborator. | [Module 05 Ch.09](05-object-oriented-programming/09-composition-and-relationships-introduction.md) |
 | **Constructor** | Declaration named after its class that initializes a new instance during `new`. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md) |
 | **Default constructor** | No-argument constructor the compiler supplies when a class declares no constructors. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md) |
-| **Constructor chaining** | One constructor invoking another in the same class via `this(...)` as the first statement. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md) |
+| **Constructor chaining** | One constructor invoking another constructor, either in the same class via `this(...)` or in the direct superclass via `super(...)`. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md); [Module 07 Ch.02](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) |
+| **`super(...)`** | Explicit call to a constructor of the direct superclass; required when that class has no accessible no-argument constructor. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) |
+| **Implicit `super()`** | No-argument superclass constructor call inserted when a constructor names neither `this(...)` nor `super(...)`. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) |
+| **`super.method(...)`** | Call to a superclass method on the current object; search starts at the direct superclass. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) |
 | **Static initializer** | `static { }` block run once, in source order with static field initializers, when the class is initialized. | [Module 06 Ch.05](06-classes-and-objects/05-initialization-order.md) |
 | **Instance initializer** | Bare `{ }` block in a class body run for each new object before the constructor body. | [Module 06 Ch.05](06-classes-and-objects/05-initialization-order.md) |
 | **Static field** | Field declared `static` with one copy shared by the class; also called a class variable. | [Module 06 Ch.06](06-classes-and-objects/06-static-members.md) |

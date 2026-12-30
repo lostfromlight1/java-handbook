@@ -2,7 +2,7 @@
 
 **Target Java version:** 21 LTS  
 **Validation JDK (rebuild):** Oracle JDK 21.0.9 (`javac 21.0.9`)  
-**Last updated:** 2026-12-29 (Phase 3: Module 06 chapters 01–12 and assessment Completed on Oracle JDK 21.0.9. Next: Module 07 chapter 01.)
+**Last updated:** 2026-12-30 (Phase 3: Module 07 chapter 02 Completed on Oracle JDK 21.0.9. Next: Module 07 chapter 03.)
 
 ## Status values
 
@@ -24,7 +24,7 @@ Only mark `Completed` after the depth gate, Mandatory Depth Review, presentation
 | Cursor rules | Completed | 2026-12-28 rebuild workflow |
 | Cursor agents | Completed | curriculum-architect, java-instructor, java-internals-researcher, documentation-reviewer, backend-engineer |
 | java-documentation skill | Completed | 2026-12-28 speed pipeline and rebuild plan |
-| Rebuild plan | In progress | Phase 3/4: Modules 01–06 Completed; next Module 07 chapter 01 |
+| Rebuild plan | In progress | Phase 3/4: Modules 01–06 Completed; Module 07 chapters 01–02 Completed; next Module 07 chapter 03 |
 | Pre-rebuild chapters | Historical | Delete old chapter files as rewritten replacements land. Modules 01 and 02 old chapter files removed 2026-12-28. Later modules still have old files until rewritten |
 | Diagnostic framework | Completed | README + scoring + area index (pre-rebuild; remap after rewritten chapters exist) |
 | appendix/java-version-history.md | Completed | Pre-rebuild appendix; not rewritten in phase 2 |
@@ -96,7 +96,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/01-java-getting-started-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate | — |
 
 **Module 01 status:** Completed (9 of 9 rewritten chapters + assessment)  
-**Next recommended:** Module 07 chapter 01 `01-extends-and-subclassing.md`
+**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
 
 ---
 
@@ -121,7 +121,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/02-java-fundamentals-assessment.md) | — | Completed | Rewritten for chapters 01–14; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 02 status:** Completed (14 of 14 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
+**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
 
 ---
 
@@ -142,7 +142,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/03-control-flow-assessment.md) | — | Completed | Rewritten for chapters 01–10; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 03 status:** Completed (10 of 10 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
+**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
 
 ---
 
@@ -163,7 +163,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/04-methods-and-functions-assessment.md) | — | Completed | Rewritten for chapters 01–10; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 04 status:** Completed (10 of 10 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
+**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
 
 ---
 
@@ -183,7 +183,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/05-object-oriented-programming-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 05 status:** Completed (9 of 9 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
+**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
 
 ---
 
@@ -206,7 +206,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/06-classes-and-objects-assessment.md) | — | Completed | Rewritten for chapters 01–12; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 06 status:** Completed (12 of 12 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/01-extends-and-subclassing.md`
+**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
 
 ---
 
@@ -214,8 +214,8 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 
 | Chapter | Profile | Status | Review | Outstanding |
 |---------|---------|--------|--------|-------------|
-| `01-extends-and-subclassing.md` | Technical | Not started | — | Teach now: `extends`; inherited members; single class inheritance |
-| `02-super-and-constructor-chaining.md` | Technical | Not started | — | Teach now: `super(...)`, `super.method`; construction order |
+| [01-extends-and-subclassing.md](07-inheritance-and-polymorphism/01-extends-and-subclassing.md) | Technical | Completed | Reviewer pass 2026-12-30. Verified Subclassing + javac traps | — |
+| [02-super-and-constructor-chaining.md](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) | Technical | Completed | Reviewer pass 2026-12-30; static-context `super.method` claim patched. Verified SuperChaining + javac traps | — |
 | `03-overriding-versus-overloading.md` | Technical | Not started | — | Teach now: Override rules; `@Override`; hiding vs overriding |
 | `04-final-classes-and-methods.md` | Technical | Not started | — | Teach now: `final` types/methods; when to close extension |
 | `05-abstract-classes.md` | Technical | Not started | — | Teach now: Abstract types/methods; partial implementation |
@@ -225,8 +225,8 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | `09-sealed-classes-introduction.md` | Technical | Not started | — | Teach now: Why sealing exists; `sealed`/`permits` intro |
 | [Module assessment](assessments/module-assessments/07-inheritance-and-polymorphism-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
 
-**Module 07 status:** Not started (9 planned chapters)  
-**Next recommended:** planned after earlier modules in study order.
+**Module 07 status:** In progress (2 of 9 rewritten chapters Completed)  
+**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
 
 ---
 

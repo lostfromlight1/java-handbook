@@ -1,19 +1,19 @@
-    # Module 07 — Inheritance and Polymorphism
+# Module 07 — Inheritance and Polymorphism
 
-**Status:** Not started  
-**Rebuild:** 2026-12-28 curriculum map. Planned chapters are not written yet.  
+**Status:** In progress  
+**Rebuild:** 2026-12-30. Pre-rebuild chapter files removed. Chapters 01–02 Completed. Remaining chapters written one at a time.  
 **Chapter files:** listed below as `NN-short-topic.md`. Do not create empty stubs; write one chapter at a time in phase 3.
 
 **Prerequisites:** M05–M06.  
 **Planned chapters:** 9  
 **Profiles / depth:** Conceptual = Levels 1–2; Technical = Levels 2–3; Deep-dive = Levels 3–4.  
 
-Old chapter files from the pre-rebuild curriculum may still exist in this folder. They are historical. They are not the new standard and are not listed as current chapters.
+Pre-rebuild chapter files in this folder were removed. Remaining planned chapters are written one at a time.
 
 | # | Planned file | Title | Profile | Depth | Teach now | Defer | Status |
 |---|--------------|-------|---------|-------|-----------|-------|--------|
-| 01 | `01-extends-and-subclassing.md` | Extends and Subclassing | Technical | Levels 2–3 | `extends`; inherited members; single class inheritance | Interfaces (M08) | Not started |
-| 02 | `02-super-and-constructor-chaining.md` | Super and Constructor Chaining | Technical | Levels 2–3 | `super(...)`, `super.method`; construction order | — | Not started |
+| 01 | [Extends and subclassing](01-extends-and-subclassing.md) | Extends and subclassing | Technical | Levels 2–3 | `extends`; inherited members; single class inheritance | Interfaces (M08) | Completed |
+| 02 | [Super and Constructor Chaining](02-super-and-constructor-chaining.md) | Super and Constructor Chaining | Technical | Levels 2–3 | `super(...)`, `super.method`; construction order | — | Completed |
 | 03 | `03-overriding-versus-overloading.md` | Overriding versus Overloading | Technical | Levels 2–3 | Override rules; `@Override`; hiding vs overriding | Bridges (M13) | Not started |
 | 04 | `04-final-classes-and-methods.md` | Final Classes and Methods | Technical | Levels 2–3 | `final` types/methods; when to close extension | Sealed (ch 09, M15) | Not started |
 | 05 | `05-abstract-classes.md` | Abstract Classes | Technical | Levels 2–3 | Abstract types/methods; partial implementation | vs interfaces (M08) | Not started |

@@ -368,7 +368,7 @@ Composition · inheritance · delegation · has-a · is-a · fragile base class
 
 - Effective Java — Favor composition over inheritance; Item on inheritance
 - Gamma et al. — Decorator pattern
-- [Module 07 Ch.03](../07-inheritance-and-polymorphism/03-dynamic-dispatch-and-lsp.md) — LSP
+- [Module 07](../07-inheritance-and-polymorphism/README.md) — Liskov substitution, planned Chapter 08
 
 ## 26. Next Steps
 

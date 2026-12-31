@@ -459,12 +459,12 @@ A subclass of a formatter calls `super.format(value)` and then adds its own deco
 
 | Topic | Where it is taught |
 |-------|--------------------|
-| Override rules, `@Override`, and hiding | Chapter 03 (`03-overriding-versus-overloading.md`) |
+| Override rules, `@Override`, and hiding | [Chapter 03](03-overriding-versus-overloading.md) |
 | `final` methods | Chapter 04 |
 | Exceptions thrown from constructors | Module 14 |
 | Qualified `super` for enclosing instances | Later inheritance and nested-class use |
 
-Next: Chapter 03 (`03-overriding-versus-overloading.md`).
+Next: [Chapter 03](03-overriding-versus-overloading.md).
 
 ## 20. References and Further Reading
 

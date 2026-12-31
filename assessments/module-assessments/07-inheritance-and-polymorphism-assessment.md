@@ -1,93 +1,184 @@
 # Assessment: Module 07 — Inheritance and Polymorphism
 
-> **Type:** Module  
-> **Maps to:** Module 07 chapters 01–04  
-> **Time guide:** 60–90 minutes  
+> **Status:** Completed  
+> **Module:** 07 — Inheritance and Polymorphism  
+> **Prerequisites:** Rewritten Module 07 chapters 01–09  
+> **Estimated time:** 100–130 minutes  
 > **Solutions:** [07-inheritance-and-polymorphism-assessment-solutions.md](07-inheritance-and-polymorphism-assessment-solutions.md)
 
-## Purpose
-
-This assessment is a **learning diagnostic**, not a measure of professional worth.
+This assessment matches the rebuild curriculum. It covers `extends`, constructor chaining, overriding versus overloading, `final` classes and methods, abstract classes, `Object` on hierarchies, dynamic dispatch, Liskov substitution, and an introduction to sealed classes.
 
 ## Instructions
 
-- Attempt without looking at solutions.
-- Predict demo output on paper before running code.
-- Compile demos with Temurin JDK 21 if you verify predictions.
+- Work without looking at solutions first.
+- Compile and run real Java on JDK 21 when a problem asks for implementation.
+- Record `java -version` and `javac -version`.
+- Use tools from Modules 01–07. Do not use records, interfaces, lambdas, collections, or `try`/`catch`.
 
-## Part A — Conceptual
+## Part A — Conceptual Questions
 
-1. When must the first statement of a subclass constructor be `super(...)`?
-2. What visibility does `protected` grant that `private` does not (to subclasses)?
-3. Can a subclass override a `final` instance method? A `static` method with `@Override`?
-4. What is the **fragile base class** problem in one sentence?
-5. What is an **abstract class**? Can you invoke `new` on it?
-6. What is the **Template Method** pattern?
-7. When might an **abstract class** be preferable to an **interface** (Java 21)?
-8. What is **dynamic dispatch** for instance methods?
-9. State the **Liskov Substitution Principle** informally.
-10. Why is `class Square extends MutableRectangle` often a design smell?
-11. What does `sealed` restrict?
-12. What role does `permits` play?
-13. When is a `switch` on a sealed type **exhaustive** without `default`?
-14. Compare **sealed interface + records** vs **enum** for a fixed variant set with data.
+1. What does `extends` establish between two classes, and which members can a subclass object contain even when it cannot name them?
+2. When must a subclass constructor begin with an explicit `super(...)`?
+3. What is the difference between overriding an instance method and overloading a method name?
+4. Why does a `static` method with the same signature in a subclass hide rather than override the superclass method?
+5. What does `final` prevent on a class, and what does `final` prevent on an instance method?
+6. Why can an abstract class not be constructed with `new`?
+7. What is a template method, and why is it often `final`?
+8. Why is every class an `Object`, and why should hierarchy `equals` stay symmetric?
+9. For `Account value = new SavingsAccount(...); value.label();`, whose `label` runs, and what type decides that choice?
+10. State the Liskov substitution idea in terms of preconditions, postconditions, and invariants.
+11. Why can a compiling override still be a bad substitute for the superclass method?
+12. What does `sealed` restrict, and what does `permits` name?
+13. Which modifiers may a direct subclass of a sealed class use?
+14. Why can a `switch` on a sealed type omit `default` when every permitted direct subclass is covered?
 
-## Part B — Predict (InheritanceDeepDemo)
+## Part B — Coding Challenges
 
-15. After `new SavingsAccount("S-1", 1000, 50)` and `describe()`, first line of output?
-16. After `deposit(200)`, what is `balance()` via accessor used in describe?
-17. `canWithdraw(900)` after deposit — true or false (per demo rules)?
-18. `canWithdraw(1100)` after deposit — true or false?
-19. Which business rule besides `minBalance` blocks 1100 in the demo?
+### B1. Beginner
 
-## Part C — Predict (AbstractClassesDemo / DispatchLspDemo)
+Write `TicketDemo.java`.
 
-20. How many lines does `AbstractClassesDemo` print? What separates header and footer in `render()`?
-21. First two lines of `DispatchLspDemo` output?
-22. `Shape squareAsShape = new Square(2); squareAsShape.area()` — result?
-23. If `Rectangle` overrode `name()` but reference type stays `Shape`, which `name()` runs in the loop?
+- Write class `Ticket` with a `private` `title`, constructor `Ticket(String title)`, accessor `title()`, and `label()` that returns `ticket:` followed by the title.
+- Write class `Pass` that `extends Ticket`. Its constructor must call `super(title)`. Override `label()` so it returns `pass:` followed by `title()`.
+- In `main`, create `Ticket ticket = new Ticket("Open");` and `Ticket pass = new Pass("Gate");`.
+- Print `ticket=` followed by `ticket.label()`, then `pass=` followed by `pass.label()`.
 
-## Part D — Predict (SealedClassesDemo)
+### B2. Intermediate
 
-24. Output of `describe(new Ok(42))`?
-25. Output of `describe(new Err("boom"))`?
-26. `area(new Circle(2))` printed line (expect JDK `double` string)?
-27. If `Pending implements Result` is added to `permits` but `describe` is not updated, what happens at compile time?
+Write `DocumentDemo.java`.
 
-## Part E — Debugging / Design
+- Write abstract class `Document` with a `private` `title` and constructor `Document(String title)`.
+- Add `final String header()` that returns `header:`, the title, `:`, and the result of `body()`.
+- Declare `abstract String body()`.
+- Write `final class Memo extends Document`. `body()` returns `memo`.
+- In `main`, store `new Memo("Notes")` in a `Document` variable.
+- Print `header=` followed by `header()`, then `body=` followed by `body()`.
 
-28. Subclass forgot `super(id, balance)` — typical compile-time error message theme?
-29. `public class Evil extends Report { @Override String render() { return "x"; } }` — compiles?
-30. Calling `super.deposit` from subclass when `deposit` is package-private on `Account` — allowed from subclass in same package?
-31. Field hiding: `Parent p = new Child();` — which `x` prints if both declare `int x`?
-32. Adding `default` to exhaustive sealed switch on `Result` — what risk when a new variant is added?
+### B3. Advanced
 
-## Part F — Coding
+Write `PaymentDemo.java`.
 
-33. Write `sealed interface Expr permits Lit, Add {}` with `record Lit(int n)` and `record Add(Expr left, Expr right)`, plus `int eval(Expr e)` using switch.
-34. Write abstract `Exporter` with `final String export(Data d)` calling `protected abstract String formatBody(Data d)` and fixed header `"DATA\n"`.
-35. Write sibling classes `Circle extends Shape` with `final double radius` (immutable) demonstrating LSP-safe extension (sketch `area()` only).
+- Write `sealed abstract class PaymentResult permits Approved, Declined, Pending`.
+- Write `final class Approved` with a token, `final class Declined` with a reason, and `final class Pending` with no extra state.
+- Add `static String describe(PaymentResult result)` that uses an exhaustive `switch` with no `default`:
+  - `Approved` → `approved:` plus the token
+  - `Declined` → `declined:` plus the reason
+  - `Pending` → `pending`
+- In `main`, print `approved=`, `declined=`, and `pending=` for one object of each kind. Use token `pay-17` and reason `limit`.
 
-## Part G — Advanced
+## Part C — Debugging Exercises
 
-36. How does `invokevirtual` relate to overriding (one sentence, implementation-aware)?
-37. When use `non-sealed` on a permitted subclass?
-38. Covariant return on override — allowed?
+### C1. Missing superclass constructor
 
-## Scoring guide
+```java
+class Account {
+    Account(String owner) { }
+}
+class SavingsAccount extends Account {
+}
+```
 
-| Band | Next |
-|------|------|
-| Strong | Module 08 — Interfaces and Abstraction |
-| Partial | Re-read weak M07 chapters; rerun four demos |
-| Weak | Review Module 05 Ch.03 + Module 06 Ch.01 constructors first |
+### C2. Extending a closed type
 
-## Chapter mapping
+```java
+final class Token {
+}
+class GiftToken extends Token {
+}
+```
 
-| Q | Ch |
-|---|-----|
-| 1–4, 15–19, 28, 30–31 | 01 |
-| 5–7, 20, 29, 34 | 02 |
-| 8–10, 21–23, 35 | 03 |
-| 11–14, 24–27, 33, 32, 37–38 | 04 |
-| 36 | 03 (+ JVM later modules) |
+### C3. Almost an override
+
+```java
+class Account {
+    String label() { return "account"; }
+}
+class SavingsAccount extends Account {
+    String label(String prefix) { return prefix + ":savings"; }
+}
+```
+
+A caller holds `Account value = new SavingsAccount();` and writes `value.label()`. What prints, and why?
+
+### C4. Abstract construction
+
+```java
+abstract class ShapeNote {
+    abstract String kind();
+}
+ShapeNote note = new ShapeNote();
+```
+
+### C5. Weaker substitute
+
+```java
+class Account {
+    void deposit(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("amount");
+        }
+        // add amount to the balance
+    }
+}
+class BonusAccount extends Account {
+    @Override
+    void deposit(int amount) {
+        // add amount even when amount is 0
+    }
+}
+```
+
+A caller of `Account` rejects a non-positive deposit. Why is `BonusAccount` a poor substitute?
+
+### C6. Sealed subclass modifier
+
+```java
+sealed class Result permits Ok {
+}
+class Ok extends Result {
+}
+```
+
+## Part D — Advanced / Expert Problems
+
+1. Predict the output:
+
+```java
+class Base {
+    Base() { System.out.print("B "); }
+    String name() { return "base"; }
+    final String stamp() { return "stamp:" + name(); }
+}
+class Child extends Base {
+    Child() { System.out.print("C "); }
+    String name() { return "child"; }
+}
+public class PredictDemo {
+    public static void main(String[] args) {
+        Base value = new Child();
+        System.out.println(value.name());
+        System.out.println(value.stamp());
+    }
+}
+```
+
+2. `SavingsAccount.equals(Account)` compares owner and balance and returns `true` for a plain `Account` with the same owner and balance. `Account.equals(SavingsAccount)` returns `false` because the classes differ. Which `equals` contract fails, and what should a hierarchy equality design do instead?
+3. `Child` declares `static String greeting()` with the same signature as `Base.greeting()`. A variable `Base value = new Child();` calls `value.greeting()`. Which body runs, and why is that different from `value.name()` if `name` is an instance method?
+4. A sealed `Result` permits `Approved` and `Declined`. A `switch` expression on `Result` covers only `Approved`. What does the compiler do, and what are two honest ways to make the `switch` compile?
+5. `OpenAccount` is a `non-sealed` permitted subclass of sealed `Account`. `ExtraAccount` extends `OpenAccount` and is not listed in `Account`'s `permits` clause. Why is `ExtraAccount` legal, and how can a `switch` on `Account` still be exhaustive?
+
+## Scoring Guide
+
+| Part | Weight |
+|------|--------|
+| Conceptual | 30% |
+| Coding | 35% |
+| Debugging | 20% |
+| Advanced | 15% |
+
+## Related Materials
+
+- [Module 07 index](../../07-inheritance-and-polymorphism/README.md)
+- [examples/07-inheritance/](../../examples/07-inheritance/)
+- [01-extends-and-subclassing.md](../../07-inheritance-and-polymorphism/01-extends-and-subclassing.md)
+- [09-sealed-classes-introduction.md](../../07-inheritance-and-polymorphism/09-sealed-classes-introduction.md)

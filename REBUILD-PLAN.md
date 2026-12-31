@@ -25,7 +25,7 @@ Old chapter files and old `Completed` rows are **historical**. They are not the 
 | 1. Authoring system | **Done** (2026-12-28) | Rules, skill, agents, standards, templates, this plan |
 | 2. Curriculum | **Done** (2026-12-28); **accepted** | New `LEARNING-ROADMAP.md`, module READMEs, and `PROGRESS.md` list 455 planned chapters across folders 00–53. User accepted the map and chose to skip Module 00 for now. |
 | 3. Write chapters | **In progress** | User skipped Module 00. Start at **Module 01, chapter 01**. One chapter at a time, full depth, Verified example, documentation-reviewer, then `Completed`. |
-| 4. Assessments | **In progress** | Module 01 assessment rewritten 2026-12-28. Later modules: write the assessment after that module’s rewritten chapters are `Completed`. |
+| 4. Assessments | **In progress** | Modules 01–08 assessments rewritten after each module’s rewritten chapters were `Completed`. Later modules: write the assessment after that module’s rewritten chapters are `Completed`. |
 
 ## Phase 2 instructions (complete; accepted 2026-12-28)
 
@@ -56,8 +56,8 @@ When the user says `continue` or opens a new chat:
 - Module 04 chapters 01–10 and the Module 04 assessment are Completed. Pre-rebuild Module 04 chapter files were removed when rewriting began.
 - Module 05 chapters 01–09 and the Module 05 assessment are Completed. Pre-rebuild Module 05 chapter files were removed when rewriting began.
 - Module 06 chapters 01–12 and the Module 06 assessment are Completed. Pre-rebuild Module 06 chapter files were removed when rewriting began.
-- Module 07 rewriting has begun. Pre-rebuild Module 07 chapter files were removed. Chapters 01–02 are Completed.
-- Next file: `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`.
+- Module 07 chapters 01–09 and the Module 07 assessment are Completed. Pre-rebuild Module 07 chapter files were removed when rewriting began.
+- Module 08 chapters 01–09 and the Module 08 assessment are Completed. Pre-rebuild Module 08 chapter files were removed when rewriting began. Next: Module 09 chapter 01, unless the user asks otherwise.
 - Module 00 remains planned and `Not started`; rewrite it later unless the user asks sooner.
 - Pipeline per chapter: self-scope → draft → one Verified example on JDK 21 → one documentation-reviewer pass → patch blockers → `Completed` → update `PROGRESS.md`.
 - From Module 02 onward: one chapter at a time. No empty stubs.

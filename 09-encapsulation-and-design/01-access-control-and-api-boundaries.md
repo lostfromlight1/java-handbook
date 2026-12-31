@@ -39,7 +39,7 @@ After completing this chapter, you should be able to:
 - **Module 05 Ch.02** — encapsulation intro, `private` fields, guard methods.
 - **Module 06** — constructors, immutability, defensive copying preview.
 - **Module 07 Ch.01** — `protected` in inheritance hierarchies.
-- **Module 08 Ch.04** — depend on narrow **interfaces** at seams.
+- **Module 08 Ch.09** — depend on narrow **interfaces** at seams.
 
 Brief refresher: **encapsulation** hides representation and forces mutations through methods you control. **Access control** is the language mechanism that enforces which code is allowed to touch which members at **compile time**.
 

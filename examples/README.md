@@ -13,8 +13,9 @@ Runnable programs for the rewritten handbook chapters. Compile each program from
 | `05-oop/` | Module 05 — Object-Oriented Programming |
 | `06-classes/` | Module 06 — Classes and Objects |
 | `07-inheritance/` | Module 07 — Inheritance and Polymorphism |
+| `08-interfaces/` | Module 08 — Interfaces and Abstraction |
 
-Each example folder starts with its chapter number, so the folders stay in study order. For example, `07-inheritance/02-super-and-constructor-chaining/` belongs to Module 07 Chapter 02.
+Each example folder starts with its chapter number, so the folders stay in study order. For example, `08-interfaces/01-why-interfaces/` belongs to Module 08 Chapter 01.
 
 Pre-rebuild demo trees were removed on 2026-12-29. New examples are added when their rewritten chapter is written.
 

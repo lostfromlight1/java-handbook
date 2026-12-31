@@ -37,7 +37,7 @@ After completing this chapter, you should be able to:
 ## 2. Prerequisites
 
 - **Module 05 Ch.04** — composition.
-- **Module 08 Ch.04** — Dependency Inversion; depend on abstractions.
+- **Module 08 Ch.09** — API design with interfaces; depend on small contracts.
 - **Ch.01** — hide internals; expose small APIs.
 
 Brief refresher: **coupling** is about **dependencies between** classes or modules. **Cohesion** is about **how related** the duties inside one class are. Good designs **lower coupling** and **raise cohesion** without drowning in tiny classes.
@@ -366,7 +366,7 @@ Coupling · cohesion · loose coupling · tight coupling · SRP · god class
 ## 25. References and Further Reading
 
 - Robert C. Martin — SOLID principles (SRP, DIP)
-- [Module 08 Ch.04](../08-interfaces-and-abstraction/04-api-design-with-interfaces.md) — DIP in code
+- [Module 08 Chapter 09 — API Design with Interfaces](../08-interfaces-and-abstraction/09-api-design-with-interfaces.md)
 
 ## 26. Next Steps
 

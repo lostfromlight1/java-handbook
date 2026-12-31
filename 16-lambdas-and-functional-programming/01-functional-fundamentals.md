@@ -35,7 +35,7 @@ After completing this chapter, you should be able to:
 
 ## 2. Prerequisites
 
-- **Module 08 Ch.03** — functional interfaces and SAM (brief refresher below).
+- **Module 08 Ch.06** — functional interfaces and SAM (brief refresher below).
 - **Module 04** — methods, pass-by-value, references.
 - **Module 12** — `List`, `Comparator`, collections.
 
@@ -390,7 +390,7 @@ Functional interface · SAM · lambda · closure · effectively final · higher-
 
 - [JLS 9.8 — Functional Interfaces](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html#jls-9.8)
 - [JLS 15.27 — Lambda Expressions](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27)
-- [Module 08 Ch.03](../08-interfaces-and-abstraction/03-functional-and-marker-interfaces.md)
+- [Module 08 Chapter 06 — Functional Interfaces Introduction](../08-interfaces-and-abstraction/06-functional-interfaces-introduction.md)
 
 ## 26. Next Steps
 

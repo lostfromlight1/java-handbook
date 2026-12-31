@@ -35,7 +35,7 @@ After completing this chapter, you should be able to:
 
 ## 2. Prerequisites
 
-- **Module 07 Ch.04** — `sealed`, `permits`, `final`/`non-sealed` permitted subtypes, exhaustive switch intro.
+- **Module 07 Ch.09** — `sealed`, `permits`, `final`/`non-sealed` permitted subtypes, exhaustive switch intro.
 - **Module 03 Ch.04** — type patterns, `case null`, dominance rules.
 - **Module 15 Ch.01–02** — enums vs variant data; records as leaves.
 - **Module 10 Ch.02** — `instanceof` patterns.
@@ -126,7 +126,7 @@ A permitted subtype may be **`non-sealed`**, reopening inheritance below that br
 | **Sealed + records** | `Payment permits Card, Wallet` — different fields per method |
 | **Open class** | Framework extension points, plugin hosts |
 
-Module 07 Ch.04 asked “enum or sealed?” — answer by **shape of data**, not headcount of variants.
+Choose enum or sealed by **shape of data**, not headcount of variants. Module 07 Chapter 09 introduces the closed kind set; this chapter deepens the design choice.
 
 ### 4.7 Relating demos
 
@@ -378,7 +378,7 @@ Sealed type · permits · exhaustiveness · type pattern · record pattern · AD
 - [JLS 8.1.4, 8.1.6 — Sealed classes](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
 - [JEP 409: Sealed Classes](https://openjdk.org/jeps/409)
 - [JEP 441: Pattern Matching for switch](https://openjdk.org/jeps/441)
-- [Module 07](../07-inheritance-and-polymorphism/README.md) — sealed classes introduction, planned Chapter 09
+- [Module 07 Chapter 09 — Sealed Classes Introduction](../07-inheritance-and-polymorphism/09-sealed-classes-introduction.md)
 - [Module 03 control-flow index](../03-control-flow/README.md)
 
 ## 26. Next Steps

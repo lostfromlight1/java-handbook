@@ -1,86 +1,217 @@
 # Solutions: Module 07 — Inheritance and Polymorphism
 
-> **Assessment:** [07-inheritance-and-polymorphism-assessment.md](07-inheritance-and-polymorphism-assessment.md)
+> **Assessment:** [07-inheritance-and-polymorphism-assessment.md](07-inheritance-and-polymorphism-assessment.md)  
+> Attempt the assessment before reading these solutions.
 
-## Part A — Conceptual
+Verified solution programs were compiled and run on Oracle JDK 21.0.9 (`javac 21.0.9`) on 2026-12-31.
 
-1. When the superclass has no accessible no-arg constructor (or when you must chain to a specific superclass ctor); must be first statement if not chaining `this(...)`.
-2. Subclasses (even in other packages) may access `protected` members; `private` never.
-3. No to `final` method. `static` methods are not overridden—`@Override` on static should error; no dynamic dispatch.
-4. Superclass changes can break subclasses that rely on overridable hooks in unexpected call order.
-5. Type that may declare abstract methods; cannot instantiate with `new`.
-6. Fixed algorithm in `final` (or public) method calling overridable hooks in subclasses.
-7. Shared instance state / constructors / non-interface template workflow in one hierarchy.
-8. JVM selects overridden instance method based on runtime class of object.
-9. Subtypes must be substitutable for supertypes without surprising callers.
-10. Mutable width/height invariants conflict with square semantics—LSP breaks.
-11. Which types may directly extend/implement the sealed type.
-12. Lists those allowed direct subtypes.
-13. When cases cover every permitted subtype of the sealed domain.
-14. Enum when no per-variant fields; sealed+records when variants carry different data shapes.
+## Part A — Conceptual Questions
 
-## Part B
+1. `extends` makes the new class a subclass of the named superclass. The subclass object contains inherited state, including `private` superclass fields that subclass code cannot name.
+2. When the direct superclass has no accessible no-argument constructor, or when the subclass must choose a specific superclass constructor.
+3. Overriding replaces an accessible instance method with a matching signature. Overloading adds another method with the same name and a different parameter list.
+4. `static` methods belong to the class. Selection uses the compile-time type, so a matching subclass declaration hides the superclass method.
+5. A `final` class cannot be subclassed. A `final` instance method cannot be overridden.
+6. An abstract class may leave methods unimplemented. Construction is reserved for a concrete subclass that supplies those bodies.
+7. A template method is a superclass algorithm that calls steps subclasses supply. Making it `final` keeps subclasses from replacing the algorithm.
+8. A class that does not name a superclass extends `Object`. Equality that is true in one direction and false in the other breaks callers that expect `a.equals(b)` to match `b.equals(a)`.
+9. The `SavingsAccount` override runs. Dynamic dispatch uses the object's runtime class, not the variable's declared type.
+10. A subtype must remain usable wherever the supertype is expected: it may not strengthen preconditions, weaken postconditions, or break invariants that callers rely on.
+11. The compiler checks signatures and accessibility. It does not check that the override honors the documented contract.
+12. `sealed` closes the set of direct subclasses. `permits` names the classes allowed in that set.
+13. `final`, `sealed`, or `non-sealed`.
+14. The compiler knows the closed set of direct kinds. Covering each permitted subclass makes the `switch` exhaustive.
 
-15. `Savings(S-1) bal=1000 min=50`
-16. Balance `1200` after deposit.
-17. `true`
-18. `false`
-19. Per-transaction cap `amount <= 1000`.
+## Part B — Coding Challenges
 
-## Part C
-
-20. Six lines (two reports × three lines each: header, body, footer separated by newlines in one `println` each).
-21. `Rectangle area=12` then `Square area=25`
-22. `4`
-23. `Rectangle` then `Square` overrides — runtime class’s `name()`.
-
-## Part D
-
-24. `ok:42`
-25. `err:boom`
-26. `area=12.566370614359172` (Temurin 21.0.12.1; verify locally if JDK differs).
-27. Compile error — switch not exhaustive.
-
-## Part E
-
-28. Superclass constructor not invoked / no default constructor available.
-29. No — `render` is `final`.
-30. Yes if subclass in same package as `Account`; `protected`/`package` visibility rules apply.
-31. Parent’s field — compile-time type `Parent`.
-32. New variant might fall through `default` without compiler forcing an update.
-
-## Part F — Coding (representative)
-
-33.
+### B1
 
 ```java
-sealed interface Expr permits Lit, Add {}
-record Lit(int n) implements Expr {}
-record Add(Expr left, Expr right) implements Expr {}
-
-static int eval(Expr e) {
-    return switch (e) {
-        case Lit l -> l.n();
-        case Add a -> eval(a.left()) + eval(a.right());
-    };
-}
-```
-
-34.
-
-```java
-abstract class Exporter {
-    final String export(Data d) {
-        return "DATA\n" + formatBody(d);
+public class TicketDemo {
+    public static void main(String[] args) {
+        Ticket ticket = new Ticket("Open");
+        Ticket pass = new Pass("Gate");
+        System.out.println("ticket=" + ticket.label());
+        System.out.println("pass=" + pass.label());
     }
-    protected abstract String formatBody(Data d);
+}
+
+class Ticket {
+    private final String title;
+
+    Ticket(String title) {
+        this.title = title;
+    }
+
+    String title() {
+        return title;
+    }
+
+    String label() {
+        return "ticket:" + title;
+    }
+}
+
+class Pass extends Ticket {
+    Pass(String title) {
+        super(title);
+    }
+
+    @Override
+    String label() {
+        return "pass:" + title();
+    }
 }
 ```
 
-35. `class Circle extends Shape { private final double r; ... int area() { return (int)(Math.PI * r * r); } }` — immutable radius, no conflicting setters.
+**Verified output:**
 
-## Part G
+```text
+ticket=ticket:Open
+pass=pass:Gate
+```
 
-36. `invokevirtual` resolves virtual instance methods using runtime class (after override resolution).
-37. When one permitted branch must remain open to further unknown subclasses.
-38. Yes — return type may be a covariant subtype of superclass return.
+`pass.label()` uses the `Pass` override because `pass` refers to a `Pass` object.
+
+### B2
+
+```java
+public class DocumentDemo {
+    public static void main(String[] args) {
+        Document memo = new Memo("Notes");
+        System.out.println("header=" + memo.header());
+        System.out.println("body=" + memo.body());
+    }
+}
+
+abstract class Document {
+    private final String title;
+
+    Document(String title) {
+        this.title = title;
+    }
+
+    final String header() {
+        return "header:" + title + ":" + body();
+    }
+
+    abstract String body();
+}
+
+final class Memo extends Document {
+    Memo(String title) {
+        super(title);
+    }
+
+    @Override
+    String body() {
+        return "memo";
+    }
+}
+```
+
+**Verified output:**
+
+```text
+header=header:Notes:memo
+body=memo
+```
+
+`header()` is `final`, so `Memo` cannot replace the algorithm. Dispatch still selects `Memo.body()`.
+
+### B3
+
+```java
+public class PaymentDemo {
+    public static void main(String[] args) {
+        PaymentResult approved = new Approved("pay-17");
+        PaymentResult declined = new Declined("limit");
+        PaymentResult pending = new Pending();
+        System.out.println("approved=" + describe(approved));
+        System.out.println("declined=" + describe(declined));
+        System.out.println("pending=" + describe(pending));
+    }
+
+    static String describe(PaymentResult result) {
+        return switch (result) {
+            case Approved approved -> "approved:" + approved.token();
+            case Declined declined -> "declined:" + declined.reason();
+            case Pending pending -> "pending";
+        };
+    }
+}
+
+sealed abstract class PaymentResult permits Approved, Declined, Pending {
+}
+
+final class Approved extends PaymentResult {
+    private final String token;
+
+    Approved(String token) {
+        this.token = token;
+    }
+
+    String token() {
+        return token;
+    }
+}
+
+final class Declined extends PaymentResult {
+    private final String reason;
+
+    Declined(String reason) {
+        this.reason = reason;
+    }
+
+    String reason() {
+        return reason;
+    }
+}
+
+final class Pending extends PaymentResult {
+}
+```
+
+**Verified output:**
+
+```text
+approved=approved:pay-17
+declined=declined:limit
+pending=pending
+```
+
+Each permitted subclass is `final`. The `switch` covers the closed direct set, so `default` is unnecessary.
+
+## Part C — Debugging Exercises
+
+### C1
+
+`Account` declares `Account(String)` and therefore has no default constructor. `SavingsAccount` needs `SavingsAccount(String owner) { super(owner); }` or another explicit `super(...)` call.
+
+### C2
+
+`Token` is `final`, so `GiftToken` cannot extend it. Remove `final` only if subclassing is part of the design, or compose a `Token` instead of extending it.
+
+### C3
+
+It prints `account`. `label(String)` overloads the name. It does not override `label()`, so dispatch still selects `Account.label()`.
+
+### C4
+
+`ShapeNote` is abstract and cannot be constructed with `new`. Create a concrete subclass that implements `kind()`, then construct that subclass.
+
+### C5
+
+`BonusAccount` accepts a zero deposit that `Account` rejects. Callers of `Account` can no longer rely on the documented precondition, so the subclass is not a safe substitute.
+
+### C6
+
+A direct subclass of a sealed class must be `final`, `sealed`, or `non-sealed`. Declare `final class Ok extends Result`.
+
+## Part D — Advanced / Expert Problems
+
+1. `B C child` then `stamp:child`. Constructing `Child` prints the superclass constructor first. `value.name()` dispatches to `Child.name()`. `stamp()` is `final`, so `Base.stamp()` runs, and its call to `name()` still dispatches to `Child`. This output was verified.
+2. Symmetry fails. Hierarchy `equals` should treat two objects as equal only when both directions agree, typically by requiring the same runtime class or another rule that both classes share.
+3. `Base.greeting()` runs. Static hiding uses the compile-time type `Base`. An instance method such as `name()` uses the runtime class of the receiver.
+4. The compiler rejects the non-exhaustive `switch`. Cover `Declined` as well, or add `default` if the design allows a fallback.
+5. `permits` lists only direct subclasses of `Account`. `ExtraAccount` extends the reopened `OpenAccount` branch. A `switch` on `Account` can still be exhaustive because every `ExtraAccount` is an `OpenAccount` and matches `case OpenAccount`.

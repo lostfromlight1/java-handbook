@@ -95,7 +95,7 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Parameter** | Named variable declared in a method header that receives a value from the caller. | [Module 04 Ch.02](04-methods-and-functions/02-parameters-and-return-values.md) |
 | **Argument** | Value supplied at a method call and matched to a parameter by position. | [Module 04 Ch.02](04-methods-and-functions/02-parameters-and-return-values.md) |
 | **Early return** | A `return` placed before the end of a method body to finish a special case immediately. | [Module 04 Ch.02](04-methods-and-functions/02-parameters-and-return-values.md) |
-| **Overloading** | Multiple methods in the same class sharing a name but differing in parameter lists. | [Module 04 Ch.03](04-methods-and-functions/03-overloading.md) |
+| **Overloading** | Multiple methods sharing a name but differing in parameter lists, including methods a subclass adds beside inherited ones. | [Module 04 Ch.03](04-methods-and-functions/03-overloading.md); [Module 07 Ch.03](07-inheritance-and-polymorphism/03-overriding-versus-overloading.md) |
 | **Overload resolution** | Compile-time choice of one overloaded method from the argument count and the compile-time argument types. | [Module 04 Ch.03](04-methods-and-functions/03-overloading.md) |
 | **Varargs** | Trailing `Type... name` parameter accepting zero or more arguments as an array. | [Module 04 Ch.04](04-methods-and-functions/04-varargs.md) |
 | **Recursion** | A method calling itself (directly or indirectly) with a base case that stops the chain. | [Module 04 Ch.05](04-methods-and-functions/05-recursion.md) |
@@ -130,15 +130,16 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Subclass** | Class that extends another class and inherits its accessible members. | [Module 07 Ch.01](07-inheritance-and-polymorphism/01-extends-and-subclassing.md) |
 | **Superclass** | Class named by `extends`, or `Object` when a normal class omits `extends`. | [Module 07 Ch.01](07-inheritance-and-polymorphism/01-extends-and-subclassing.md) |
 | **Polymorphism** | Same call site; runtime type decides which overridden instance method runs. | [Module 05 Ch.08](05-object-oriented-programming/08-polymorphism-introduction.md) |
-| **Dynamic dispatch** | JVM selects the overridden instance method using the receiver object’s runtime class. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.07 (`07-dynamic-dispatch.md`, planned) |
-| **Liskov Substitution Principle (LSP)** | Subtypes must be replaceable for their supertypes without breaking caller expectations. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.08 (`08-liskov-substitution.md`, planned) |
-| **Abstract class** | Class declared `abstract`; may declare abstract methods; cannot be instantiated with `new`. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.05 (`05-abstract-classes.md`, planned) |
-| **Template method** | Superclass `final` algorithm invoking overridable hook methods in subclasses. | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.05 (`05-abstract-classes.md`, planned) |
-| **Sealed type** | Class or interface restricting which types may directly extend or implement it (`permits`). | [Module 07](07-inheritance-and-polymorphism/README.md) Ch.09 (`09-sealed-classes-introduction.md`, planned); [Module 15 Ch.03](15-enums-records-and-sealed-types/03-sealed-types-and-patterns.md) |
+| **Dynamic dispatch** | Runtime selection of an instance method body from the receiver object’s class. | [Module 07 Ch.07](07-inheritance-and-polymorphism/07-dynamic-dispatch.md) |
+| **Liskov Substitution Principle (LSP)** | Subtypes must be replaceable for their supertypes without breaking caller expectations. | [Module 07 Ch.08](07-inheritance-and-polymorphism/08-liskov-substitution.md) |
+| **Abstract class** | Class declared `abstract`; may declare abstract methods; cannot be instantiated with `new`. | [Module 07 Ch.05](07-inheritance-and-polymorphism/05-abstract-classes.md) |
+| **Abstract method** | Method with a signature and no body; a concrete subclass must implement it. | [Module 07 Ch.05](07-inheritance-and-polymorphism/05-abstract-classes.md) |
+| **Template method** | Superclass concrete algorithm, often `final`, that calls steps supplied by subclasses. | [Module 07 Ch.05](07-inheritance-and-polymorphism/05-abstract-classes.md) |
+| **Sealed type** | Class or interface restricting which types may directly extend or implement it (`permits`). | [Module 07 Ch.09](07-inheritance-and-polymorphism/09-sealed-classes-introduction.md); [Module 15 Ch.03](15-enums-records-and-sealed-types/03-sealed-types-and-patterns.md) |
 | **Enum type** | Reference type whose instances are a fixed set of named constants, implicitly extending `Enum`. | [Module 15 Ch.01](15-enums-records-and-sealed-types/01-enums.md) |
 | **Record** | Immutable data class: compiler-generated accessors, `equals`, `hashCode`, and `toString` from the header components. | [Module 15 Ch.02](15-enums-records-and-sealed-types/02-records.md) |
 | **Record pattern** | Pattern that deconstructs record components in `switch` or `instanceof` (e.g. `case Point(var x, var y)`). | Module 15 Ch.03 |
-| **Exhaustive switch** | `switch` covering all possibilities; compiler-checked for sealed types and enum constants when complete. | Module 15 Ch.03 |
+| **Exhaustive switch** | `switch` covering all possibilities; compiler-checked for sealed types and enum constants when complete. | [Module 07 Ch.09](07-inheritance-and-polymorphism/09-sealed-classes-introduction.md); [Module 15 Ch.03](15-enums-records-and-sealed-types/03-sealed-types-and-patterns.md) |
 | **`protected`** | Member visible to subclasses and same-package code; part of an inheritance extension API. | [Module 09](09-encapsulation-and-design/README.md) Ch.01 (`01-access-modifiers.md`, planned) |
 | **Composition** | Has-a design where an object uses/owns another object as a part or collaborator. | [Module 05 Ch.09](05-object-oriented-programming/09-composition-and-relationships-introduction.md) |
 | **Constructor** | Declaration named after its class that initializes a new instance during `new`. | [Module 06 Ch.04](06-classes-and-objects/04-constructors.md) |
@@ -147,6 +148,13 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **`super(...)`** | Explicit call to a constructor of the direct superclass; required when that class has no accessible no-argument constructor. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) |
 | **Implicit `super()`** | No-argument superclass constructor call inserted when a constructor names neither `this(...)` nor `super(...)`. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) |
 | **`super.method(...)`** | Call to a superclass method on the current object; search starts at the direct superclass. | [Module 07 Ch.02](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) |
+| **Overriding** | Subclass instance method that replaces an accessible superclass instance method with a matching signature. | [Module 07 Ch.03](07-inheritance-and-polymorphism/03-overriding-versus-overloading.md) |
+| **Hiding** | Subclass field or `static` method that redeclares a superclass name; selection uses the compile-time type. | [Module 07 Ch.03](07-inheritance-and-polymorphism/03-overriding-versus-overloading.md) |
+| **`@Override`** | Annotation that makes the compiler check that a method really overrides a supertype method. | [Module 06 Ch.10](06-classes-and-objects/10-object-identity-equals-and-hashcode.md); [Module 07 Ch.03](07-inheritance-and-polymorphism/03-overriding-versus-overloading.md) |
+| **Covariant return** | Override whose reference return type is a subtype of the overridden method's return type. | [Module 07 Ch.03](07-inheritance-and-polymorphism/03-overriding-versus-overloading.md) |
+| **`final` class** | Class that cannot be subclassed. | [Module 07 Ch.04](07-inheritance-and-polymorphism/04-final-classes-and-methods.md) |
+| **`final` method** | Method that a subclass cannot override or hide. | [Module 07 Ch.04](07-inheritance-and-polymorphism/04-final-classes-and-methods.md) |
+| **`Object`** | Root class of every Java class hierarchy; arrays are objects too. | [Module 06 Ch.11](06-classes-and-objects/11-tostring-and-object-methods.md); [Module 07 Ch.06](07-inheritance-and-polymorphism/06-the-object-class.md) |
 | **Static initializer** | `static { }` block run once, in source order with static field initializers, when the class is initialized. | [Module 06 Ch.05](06-classes-and-objects/05-initialization-order.md) |
 | **Instance initializer** | Bare `{ }` block in a class body run for each new object before the constructor body. | [Module 06 Ch.05](06-classes-and-objects/05-initialization-order.md) |
 | **Static field** | Field declared `static` with one copy shared by the class; also called a class variable. | [Module 06 Ch.06](06-classes-and-objects/06-static-members.md) |
@@ -164,14 +172,16 @@ Shared terminology for this handbook. Prefer linking here instead of redefining 
 | **Shallow copy** | Copy that creates a new outer object while sharing the objects its fields reference. | [Module 06 Ch.12](06-classes-and-objects/12-copying-and-defensive-copies.md) |
 | **Deep copy** | Copy that also duplicates the owned mutable objects reachable from the original. | [Module 06 Ch.12](06-classes-and-objects/12-copying-and-defensive-copies.md) |
 | **Defensive copy** | Copy taken on input or output to keep a class's mutable internal state private. | [Module 06 Ch.12](06-classes-and-objects/12-copying-and-defensive-copies.md) |
-| **Interface** | Reference type declaring operations (`implements`) that concrete classes must fulfill; enables multiple independent contracts per class. | [Module 08 Ch.01](08-interfaces-and-abstraction/01-interface-fundamentals.md) |
-| **Programming contract** | Obligations at a type boundary: syntactic signatures plus documented behavioral guarantees callers and implementors must honor. | Module 08 Ch.01 |
-| **`implements`** | Keyword declaring that a class satisfies one or more interface contracts. | Module 08 Ch.01 |
-| **Default method** | Interface instance method with a body; inherited by implementors unless overridden (Java 8+). | [Module 08 Ch.02](08-interfaces-and-abstraction/02-default-static-and-private-methods.md) |
-| **Functional interface** | Interface with exactly one abstract instance method (SAM); target type for lambdas and method references. | [Module 08 Ch.03](08-interfaces-and-abstraction/03-functional-and-marker-interfaces.md) |
-| **Single abstract method (SAM)** | The one abstract instance method a functional interface exposes to lambda implementations. | Module 08 Ch.03 |
-| **Marker interface** | Interface declaring no methods; tags a type for frameworks or domain rules (e.g. `Serializable`). | Module 08 Ch.03 |
-| **Dependency Inversion Principle (DIP)** | High-level modules depend on abstractions; concrete details implement those abstractions at wiring time. | [Module 08 Ch.04](08-interfaces-and-abstraction/04-api-design-with-interfaces.md) |
+| **Interface** | Reference type declaring operations (`implements`) that concrete classes must fulfill; enables multiple independent contracts per class. | [Module 08 Ch.01](08-interfaces-and-abstraction/01-why-interfaces.md) |
+| **Programming contract** | Obligations at a type boundary: syntactic signatures plus documented behavioral guarantees callers and implementors must honor. | [Module 08 Ch.01](08-interfaces-and-abstraction/01-why-interfaces.md) |
+| **`implements`** | Keyword declaring that a class satisfies one or more interface contracts. | [Module 08 Ch.02](08-interfaces-and-abstraction/02-declaring-and-implementing-interfaces.md) |
+| **Default method** | Interface instance method with a body; inherited by implementors unless overridden (Java 8+). | [Module 08 Ch.04](08-interfaces-and-abstraction/04-default-methods.md) |
+| **Functional interface** | Interface with exactly one abstract instance method (SAM); target type for lambdas and method references. | [Module 08 Ch.06](08-interfaces-and-abstraction/06-functional-interfaces-introduction.md) |
+| **Single abstract method (SAM)** | The one abstract instance method a functional interface exposes to lambda implementations. | [Module 08 Ch.06](08-interfaces-and-abstraction/06-functional-interfaces-introduction.md) |
+| **Marker interface** | Interface declaring no methods; tags a type for frameworks or domain rules (e.g. `Serializable`). | [Module 08 Ch.07](08-interfaces-and-abstraction/07-marker-interfaces.md) |
+| **Dependency Inversion Principle (DIP)** | High-level modules depend on abstractions; concrete details implement those abstractions at wiring time. | [Module 08 Ch.09](08-interfaces-and-abstraction/09-api-design-with-interfaces.md) |
+| **Testing seam** | Place where a collaborator can be replaced without rewriting the type that uses it, often an interface-typed constructor or method parameter. | [Module 08 Ch.09](08-interfaces-and-abstraction/09-api-design-with-interfaces.md) |
+| **Fake implementor** | Simple implementor written for a check; it honors the same contract and usually records calls or returns a fixed answer. | [Module 08 Ch.09](08-interfaces-and-abstraction/09-api-design-with-interfaces.md) |
 | **Public API** | Types and members intended for use outside the owning library or package; stable dependency surface. | [Module 09 Ch.01](09-encapsulation-and-design/01-access-control-and-api-boundaries.md) |
 | **Information hiding** | Concealing internal representation so callers cannot bypass invariants. | Module 09 Ch.01 |
 | **Coupling** | Degree of interdependence between software units; lower is usually easier to change. | [Module 09 Ch.02](09-encapsulation-and-design/02-coupling-and-cohesion.md) |

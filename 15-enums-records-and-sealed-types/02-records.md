@@ -37,7 +37,7 @@ After completing this chapter, you should be able to:
 
 - **Module 06 Ch.03–04** — immutability, `equals`/`hashCode` contracts.
 - **Module 05 Ch.02** — validation and `IllegalArgumentException`.
-- **Module 07 Ch.04** — records implementing sealed interfaces (intro).
+- **Module 07 Ch.09** — sealed classes and permitted subclasses. Records as permitted leaves wait until this module.
 - **Module 10 Ch.02** — type patterns preview on records (Ch.03 deepens).
 
 Brief refresher: a **record** is a special kind of **final** class whose **state is described by the record header** (`record Point(int x, int y)`). The compiler generates a **canonical constructor** assigning components to **private final** fields.
@@ -383,7 +383,7 @@ Record · component · compact constructor · canonical constructor · data carr
 - [JLS 8.10 — Record Classes](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10)
 - [JEP 395: Records](https://openjdk.org/jeps/395)
 - [Module 06 Chapter 09](../06-classes-and-objects/09-immutability.md) — immutability
-- [Module 07](../07-inheritance-and-polymorphism/README.md) — sealed classes are planned in Chapter 09
+- [Module 07 Chapter 09 — Sealed Classes Introduction](../07-inheritance-and-polymorphism/09-sealed-classes-introduction.md)
 
 ## 26. Next Steps
 

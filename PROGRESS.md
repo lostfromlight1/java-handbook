@@ -2,7 +2,7 @@
 
 **Target Java version:** 21 LTS  
 **Validation JDK (rebuild):** Oracle JDK 21.0.9 (`javac 21.0.9`)  
-**Last updated:** 2026-12-30 (Phase 3: Module 07 chapter 02 Completed on Oracle JDK 21.0.9. Next: Module 07 chapter 03.)
+**Last updated:** 2026-12-31 (Phase 3/4: Module 08 chapters 01–09 and assessment Completed on Oracle JDK 21.0.9. Next: Module 09 chapter 01.)
 
 ## Status values
 
@@ -24,8 +24,8 @@ Only mark `Completed` after the depth gate, Mandatory Depth Review, presentation
 | Cursor rules | Completed | 2026-12-28 rebuild workflow |
 | Cursor agents | Completed | curriculum-architect, java-instructor, java-internals-researcher, documentation-reviewer, backend-engineer |
 | java-documentation skill | Completed | 2026-12-28 speed pipeline and rebuild plan |
-| Rebuild plan | In progress | Phase 3/4: Modules 01–06 Completed; Module 07 chapters 01–02 Completed; next Module 07 chapter 03 |
-| Pre-rebuild chapters | Historical | Delete old chapter files as rewritten replacements land. Modules 01 and 02 old chapter files removed 2026-12-28. Later modules still have old files until rewritten |
+| Rebuild plan | In progress | Phase 3/4: Modules 01–08 Completed; next Module 09 chapter 01 |
+| Pre-rebuild chapters | Historical | Delete old chapter files as rewritten replacements land. Modules 01–08 old chapter files removed as each rewrite began. Later modules still have old files until rewritten |
 | Diagnostic framework | Completed | README + scoring + area index (pre-rebuild; remap after rewritten chapters exist) |
 | appendix/java-version-history.md | Completed | Pre-rebuild appendix; not rewritten in phase 2 |
 | Git initialized | Completed | Local only; no remote required |
@@ -51,7 +51,7 @@ Appendix files are out of scope for the rebuild until a later pass. Status below
 
 ## Pre-rebuild archive
 
-Before 2026-12-28, `PROGRESS.md` listed Modules 00–53 as `Completed` under the old thin curriculum (typically 2–5 chapters per module). Those old `Completed` rows are **historical**. Old chapter files are deleted as each rewritten replacement lands. Modules 00 and 03–53 still keep old files until that module is rewritten.
+Before 2026-12-28, `PROGRESS.md` listed Modules 00–53 as `Completed` under the old thin curriculum (typically 2–5 chapters per module). Those old `Completed` rows are **historical**. Old chapter files are deleted as each rewritten replacement lands. Modules 00 and 09–53 still keep old files until that module is rewritten.
 
 Do not copy old Completed rows forward. Rewrite each module one chapter at a time after the map is accepted.
 
@@ -96,7 +96,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/01-java-getting-started-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate | — |
 
 **Module 01 status:** Completed (9 of 9 rewritten chapters + assessment)  
-**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 
@@ -121,7 +121,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/02-java-fundamentals-assessment.md) | — | Completed | Rewritten for chapters 01–14; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 02 status:** Completed (14 of 14 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 
@@ -142,7 +142,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/03-control-flow-assessment.md) | — | Completed | Rewritten for chapters 01–10; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 03 status:** Completed (10 of 10 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 
@@ -163,7 +163,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/04-methods-and-functions-assessment.md) | — | Completed | Rewritten for chapters 01–10; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 04 status:** Completed (10 of 10 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 
@@ -183,7 +183,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/05-object-oriented-programming-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 05 status:** Completed (9 of 9 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 
@@ -206,7 +206,7 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 | [Module assessment](assessments/module-assessments/06-classes-and-objects-assessment.md) | — | Completed | Rewritten for chapters 01–12; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
 **Module 06 status:** Completed (12 of 12 rewritten chapters Completed; assessment written)  
-**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 
@@ -216,17 +216,17 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 |---------|---------|--------|--------|-------------|
 | [01-extends-and-subclassing.md](07-inheritance-and-polymorphism/01-extends-and-subclassing.md) | Technical | Completed | Reviewer pass 2026-12-30. Verified Subclassing + javac traps | — |
 | [02-super-and-constructor-chaining.md](07-inheritance-and-polymorphism/02-super-and-constructor-chaining.md) | Technical | Completed | Reviewer pass 2026-12-30; static-context `super.method` claim patched. Verified SuperChaining + javac traps | — |
-| `03-overriding-versus-overloading.md` | Technical | Not started | — | Teach now: Override rules; `@Override`; hiding vs overriding |
-| `04-final-classes-and-methods.md` | Technical | Not started | — | Teach now: `final` types/methods; when to close extension |
-| `05-abstract-classes.md` | Technical | Not started | — | Teach now: Abstract types/methods; partial implementation |
-| `06-the-object-class.md` | Technical | Not started | — | Teach now: Root type; `equals`/`hashCode`/`toString` on hierarchies |
-| `07-dynamic-dispatch.md` | Technical | Not started | — | Teach now: Runtime selection of overrides; mechanism |
-| `08-liskov-substitution.md` | Technical | Not started | — | Teach now: Subtypes must honor contracts |
-| `09-sealed-classes-introduction.md` | Technical | Not started | — | Teach now: Why sealing exists; `sealed`/`permits` intro |
-| [Module assessment](assessments/module-assessments/07-inheritance-and-polymorphism-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
+| [03-overriding-versus-overloading.md](07-inheritance-and-polymorphism/03-overriding-versus-overloading.md) | Technical | Completed | Reviewer pass 2026-12-31; §4.3 `label(String)` table row patched. Verified OverrideRules + javac traps | — |
+| [04-final-classes-and-methods.md](07-inheritance-and-polymorphism/04-final-classes-and-methods.md) | Technical | Completed | Reviewer pass 2026-12-31. Verified FinalExtension + javac traps | — |
+| [05-abstract-classes.md](07-inheritance-and-polymorphism/05-abstract-classes.md) | Technical | Completed | Reviewer pass 2026-12-31; PremiumAccount comment patched. Verified AbstractAccounts + javac traps | — |
+| [06-the-object-class.md](07-inheritance-and-polymorphism/06-the-object-class.md) | Technical | Completed | Reviewer pass 2026-12-31; contract restatement and transitivity wording patched. Verified ObjectHierarchy + javac trap | — |
+| [07-dynamic-dispatch.md](07-inheritance-and-polymorphism/07-dynamic-dispatch.md) | Technical | Completed | Reviewer pass 2026-12-31. Verified DispatchDemo + javap listing | — |
+| [08-liskov-substitution.md](07-inheritance-and-polymorphism/08-liskov-substitution.md) | Technical | Completed | Reviewer pass 2026-12-31. Verified SubstitutionDemo | — |
+| [09-sealed-classes-introduction.md](07-inheritance-and-polymorphism/09-sealed-classes-introduction.md) | Technical | Completed | Reviewer pass 2026-12-31. Verified SealedAccounts + javac traps | — |
+| [Module assessment](assessments/module-assessments/07-inheritance-and-polymorphism-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
-**Module 07 status:** In progress (2 of 9 rewritten chapters Completed)  
-**Next recommended:** `07-inheritance-and-polymorphism/03-overriding-versus-overloading.md`
+**Module 07 status:** Completed (9 of 9 rewritten chapters Completed; assessment written)  
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 
@@ -234,19 +234,19 @@ Do not copy old Completed rows forward. Rewrite each module one chapter at a tim
 
 | Chapter | Profile | Status | Review | Outstanding |
 |---------|---------|--------|--------|-------------|
-| `01-why-interfaces.md` | Technical | Not started | — | Teach now: Contracts; multiple implementation |
-| `02-declaring-and-implementing-interfaces.md` | Technical | Not started | — | Teach now: `interface`, `implements`, public methods |
-| `03-multiple-interfaces.md` | Technical | Not started | — | Teach now: Many interfaces; conflicting defaults preview |
-| `04-default-methods.md` | Technical | Not started | — | Teach now: `default`; evolution of APIs; conflict resolution |
-| `05-static-and-private-interface-methods.md` | Technical | Not started | — | Teach now: Static helpers; private interface methods |
-| `06-functional-interfaces-introduction.md` | Technical | Not started | — | Teach now: SAM idea; `@FunctionalInterface` |
-| `07-marker-interfaces.md` | Technical | Not started | — | Teach now: Empty markers; vs annotations |
-| `08-interfaces-versus-abstract-classes.md` | Technical | Not started | — | Teach now: When to choose which |
-| `09-api-design-with-interfaces.md` | Technical | Not started | — | Teach now: Small interfaces; return types; testing seams |
-| [Module assessment](assessments/module-assessments/08-interfaces-and-abstraction-assessment.md) | — | Not started | — | Write after rewritten chapters are Completed; existing file is historical |
+| [01-why-interfaces.md](08-interfaces-and-abstraction/01-why-interfaces.md) | Technical | Completed | Reviewer pass 2026-12-31; CashPayment constructor mismatch patched. Verified WhyInterfaces + javac traps | — |
+| [02-declaring-and-implementing-interfaces.md](08-interfaces-and-abstraction/02-declaring-and-implementing-interfaces.md) | Technical | Completed | Reviewer pass 2026-12-31; sealed-interface modifier rules patched. Verified DeclareImplement + javac traps | — |
+| [03-multiple-interfaces.md](08-interfaces-and-abstraction/03-multiple-interfaces.md) | Technical | Completed | Reviewer pass 2026-12-31; signature wording and AuditedCardPayment snippet patched. Verified MultipleInterfaces + javac traps | — |
+| [04-default-methods.md](08-interfaces-and-abstraction/04-default-methods.md) | Technical | Completed | Reviewer pass 2026-12-31; runtime lookup mechanism patched. Verified DefaultMethods + javac traps | — |
+| [05-static-and-private-interface-methods.md](08-interfaces-and-abstraction/05-static-and-private-interface-methods.md) | Technical | Completed | Reviewer pass 2026-12-31; static-call and same-signature claims patched. Verified StaticPrivateMethods + javac traps | — |
+| [06-functional-interfaces-introduction.md](08-interfaces-and-abstraction/06-functional-interfaces-introduction.md) | Technical | Completed | Reviewer pass 2026-12-31; MinimumAmount snippet patched. Verified FunctionalInterfaces + javac traps | — |
+| [07-marker-interfaces.md](08-interfaces-and-abstraction/07-marker-interfaces.md) | Technical | Completed | Reviewer pass 2026-12-31; annotation, Cloneable, and Chapter 06 citation patched. Verified MarkerInterfaces + javac traps | — |
+| [08-interfaces-versus-abstract-classes.md](08-interfaces-and-abstraction/08-interfaces-versus-abstract-classes.md) | Technical | Completed | Reviewer pass 2026-12-31. Verified InterfacesVsAbstract + javac traps | — |
+| [09-api-design-with-interfaces.md](08-interfaces-and-abstraction/09-api-design-with-interfaces.md) | Technical | Completed | Reviewer Needs revision; JLS §9.4 citation and Object-method visibility patched; re-review passed. Verified ApiDesign + javac traps | — |
+| [Module assessment](assessments/module-assessments/08-interfaces-and-abstraction-assessment.md) | — | Completed | Rewritten for chapters 01–09; solutions separate; coding solutions verified on Oracle JDK 21.0.9 | — |
 
-**Module 08 status:** Not started (9 planned chapters)  
-**Next recommended:** planned after earlier modules in study order.
+**Module 08 status:** Completed (9 of 9 rewritten chapters Completed; assessment written)  
+**Next recommended:** `09-encapsulation-and-design/01-access-modifiers.md`
 
 ---
 

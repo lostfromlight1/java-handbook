@@ -39,7 +39,7 @@ After completing this chapter, you should be able to:
 - **Module 10 Ch.01** — declared type vs runtime class.
 - **Module 03 Ch.04** — switch patterns and sealed `Shape` examples (control-flow angle).
 - **Module 02 Ch.04** — explicit casts and `ClassCastException`.
-- **Module 07 Ch.04** — sealed types limit permitted subtypes.
+- **Module 07 Ch.09** — sealed types limit permitted subtypes.
 
 Brief refresher: when a reference is typed as `Object` or a **supertype**, the compiler only knows the **supertype API**. To call **subtype-specific** methods, you must **narrow**—either with an explicit cast (risky) or with a **type test** that proves the runtime class.
 

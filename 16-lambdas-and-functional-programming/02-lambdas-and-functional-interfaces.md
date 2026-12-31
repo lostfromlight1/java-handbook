@@ -35,7 +35,7 @@ After completing this chapter, you should be able to:
 ## 2. Prerequisites
 
 - **Ch.01** — closures, higher-order methods, effectively final capture.
-- **Module 08 Ch.03** — functional interfaces, `default` methods, `@FunctionalInterface`.
+- **Module 08 Ch.06** — functional interfaces and `@FunctionalInterface`. **Module 08 Ch.04** — `default` methods.
 - **Module 12** — `List`, iteration; lambdas often replace inline `for` loops.
 - **Module 14** — unchecked exceptions from lambdas follow the SAM’s declared `throws`.
 

@@ -13,7 +13,7 @@ Learning diagnostic before Module 17 streams.
 
 - Attempt without solutions.
 - Predict demo output on paper, then verify with Temurin JDK 21 if needed.
-- Revisit Module 08 Ch.03 for SAM rules if Part A is weak.
+- Revisit Module 08 Chapter 06 for SAM rules if Part A is weak.
 
 ## Part A — Conceptual
 
@@ -56,4 +56,4 @@ Learning diagnostic before Module 17 streams.
 |-------|--------|
 | 85–100% | Proceed to Module 17 |
 | 60–84% | Re-read Ch.02 `java.util.function` |
-| Below 60% | Ch.01 + Module 08 Ch.03 |
+| Below 60% | Ch.01 + Module 08 Ch.06 |
